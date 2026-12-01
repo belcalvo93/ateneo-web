@@ -10,7 +10,8 @@
   - El pie toma el correo, las redes, la dirección y el mapa de data/sitio.js. Una red sin enlace no se muestra.
   - Lo que cada página trae escrito dentro de los contenedores es solo el respaldo por si esto no carga.
   - Botón «↑ Subir» (enlace a #inicio, el contenedor .aac-web): aparece después de bajar más de una pantalla,
-    sube con desplazamiento suave solo si no se pidió reducir el movimiento y deja el foco en «Saltar al contenido».
+    sube con desplazamiento suave solo si no se pidió reducir el movimiento y deja el foco al principio de la sección
+    (el siguiente Tab llega a «Saltar al contenido», que solo se ve con el teclado).
     Sin JavaScript es un enlace común; si la página no lo trae escrito, se crea acá.
 
   Necesita cargados antes: js/portada-logica.js (y data/sitio.js para el pie). Sin módulos ES.
@@ -231,7 +232,6 @@
       enlace.appendChild(document.createTextNode(' Subir'));
       raiz.appendChild(enlace);
     }
-    var saltar = raiz.querySelector('.saltar');
     var movimiento = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: no-preference)') : null;
 
     // Cuánto se bajó desde el principio de la sección del Ateneo (dentro de Elementor no es el tope de la página).
@@ -253,11 +253,9 @@
       var suave = movimiento !== null && movimiento.matches;
       var destino = raiz.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo({ top: Math.max(0, destino), behavior: suave ? 'smooth' : 'auto' });
-      var foco = saltar || raiz.querySelector('main');
-      if (foco) {
-        if (!saltar) foco.setAttribute('tabindex', '-1');
-        foco.focus({ preventScroll: true });
-      }
+      // Foco al principio de la sección, sin mostrar «Saltar al contenido»: el siguiente Tab llega a ese enlace.
+      if (!raiz.hasAttribute('tabindex')) raiz.setAttribute('tabindex', '-1');
+      raiz.focus({ preventScroll: true });
     });
   }
 

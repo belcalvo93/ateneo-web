@@ -107,9 +107,11 @@
 .aac-web .wrap { max-width: var(--ancho-contenido); margin: 0 auto; padding: 0 var(--esp-4); }
 .aac-web ::selection { background: var(--aac-llama); color: var(--utn-negro); }
 
-/* Saltar al contenido: primer enlace de la página, visible al recibir el foco */
+/* Saltar al contenido: primer enlace de la página, visible solo con foco de teclado */
 .aac-web .saltar { position: absolute; left: var(--esp-4); top: var(--esp-2); z-index: 10; transform: translateY(-200%); background: var(--aac-azul); color: var(--utn-blanco); font-weight: 700; padding: var(--esp-2) var(--esp-4); min-height: var(--objetivo-minimo); display: inline-flex; align-items: center; border-radius: var(--radio-chico); }
-.aac-web .saltar:focus { transform: none; }
+.aac-web .saltar:focus-visible { transform: none; }
+/* Punto de llegada del botón «Subir»: recibe el foco por script, no es un control */
+.aac-web[tabindex="-1"]:focus { outline: none; }
 .aac-web .saltar:hover { color: var(--utn-blanco); background: var(--aac-azul-hover); }
 /* Anclas: dejan aire arriba al llegar por un enlace (#proxima-charla, #proponer, #contacto) */
 .aac-web [id] { scroll-margin-top: var(--esp-5); }
