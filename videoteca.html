@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Videoteca — Ateneo Amigos de la Ciencia</title>
+<meta name="description" content="Todas las charlas del Ateneo Amigos de la Ciencia de la UTN FRM, con buscador por título o disertante y filtro por tema.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Solo para la vista local; no se pega en Elementor -->
@@ -24,10 +25,49 @@
     </ul></nav>
   </div></header>
 
-  <main id="contenido" class="wrap">
-    <h1>Videoteca</h1>
-    <p>La videoteca está en construcción. Mientras tanto, podés ver todas las charlas en <a href="https://www.youtube.com/@ateneoamigosdelasciencias" rel="noopener noreferrer" class="enlace-alto" data-aac="canal">nuestro canal de YouTube</a>.</p>
-    <p><a class="btn btn-azul" href="index.html">Volver al inicio</a></p>
+  <main id="contenido">
+    <section class="hero hero-pagina" aria-labelledby="titulo-videoteca">
+      <div class="wrap">
+        <h1 id="titulo-videoteca">Videoteca</h1>
+        <p class="hero-bajada">Todas las charlas del Ateneo, de la más nueva a la más vieja. Cada charla reúne sus partes y el debate en una sola ficha.</p>
+      </div>
+    </section>
+
+    <!-- Charla compartida (?charla=<id>): la completa js/videoteca.js -->
+    <section class="seccion compartida" aria-labelledby="titulo-compartida" data-aac="compartida" hidden>
+      <div class="wrap">
+        <h2 id="titulo-compartida">Charla compartida</h2>
+        <div class="grilla" data-aac="compartida-ficha"></div>
+        <p><a class="enlace-alto" href="videoteca.html" data-aac="ver-todas">Ver todas las charlas</a></p>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-charlas">
+      <div class="wrap">
+        <h2 id="titulo-charlas" class="solo-lectores">Todas las charlas</h2>
+        <!-- Respaldo sin JavaScript o si los datos no cargan -->
+        <div data-aac="respaldo">
+          <p>Para buscar y filtrar las charlas hace falta que la página termine de cargar. Mientras tanto, podés verlas todas en <a class="enlace-alto" href="https://www.youtube.com/@ateneoamigosdelasciencias" rel="noopener noreferrer" data-aac="canal">nuestro canal de YouTube</a>.</p>
+        </div>
+
+        <!-- Buscador, temas y resultados: los activa js/videoteca.js -->
+        <div class="videoteca" data-aac="videoteca" hidden>
+          <div class="buscador">
+            <label for="buscar-charla">Buscar por título o disertante</label>
+            <input id="buscar-charla" type="search" placeholder="Ej.: litio, Seltzer, sismo" autocomplete="off" spellcheck="false" data-aac="buscar">
+          </div>
+          <div class="chips" role="group" aria-label="Filtrar por tema" data-aac="chips"></div>
+          <p class="playlist" data-aac="playlist" hidden></p>
+          <p class="resultados" aria-live="polite" data-aac="resultados"></p>
+          <ul class="grilla lista-charlas" data-aac="lista"></ul>
+          <div class="sin-resultados" data-aac="sin-resultados" hidden>
+            <p data-aac="sin-resultados-texto"></p>
+            <button type="button" class="btn btn-azul" data-aac="limpiar">Ver todas las charlas</button>
+          </div>
+          <div class="fila ver-mas"><button type="button" class="btn btn-contorno" data-aac="ver-mas" hidden>Ver más charlas</button></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="pie" id="contacto" data-aac="pie"><div class="wrap">
@@ -45,9 +85,19 @@
   <a class="volver-arriba" href="#inicio" data-aac="volver-arriba" aria-label="Subir: volver al inicio de la página"><span aria-hidden="true">↑</span> Subir</a>
 </div>
 
-<!-- Datos y marco compartido -->
+<!-- Datos (se editan en data/) -->
+<script src="data/temas.js"></script>
+<script src="data/charlas.js"></script>
+<script src="data/charlas-nuevas.js"></script>
+<script src="data/archivo-charlas.js"></script>
+<script src="data/correcciones.js"></script>
 <script src="data/sitio.js"></script>
+<!-- Lógica -->
+<script src="js/aplicar-correcciones.js"></script>
 <script src="js/portada-logica.js"></script>
+<script src="js/buscador.js"></script>
 <script src="js/marco.js"></script>
+<script src="js/ficha.js"></script>
+<script src="js/videoteca.js"></script>
 </body>
 </html>

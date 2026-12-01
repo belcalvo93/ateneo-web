@@ -7,7 +7,7 @@
 > ## ✅ Roadmap validado tras la reunión del 11/11/2026
 > El Ateneo validó los mockups, las secciones y la plataforma (web de la UTN FRM, WordPress + Elementor; Google Sites descartado). El 16/11/2026 Agustina confirmó las 8 categorías de la videoteca y avisó que sumará 2 más. Fuente: reunión con el Ateneo del 11/11/2026 y documentos entregados por el Ateneo, `docs/PRD.md` v1.2 y `knowledge-base/09_decisiones_y_supuestos.md` (DD-13 a DD-20).
 >
-> - **C-01, C-02 y C-03 están cerrados.** Sigue el rediseño de la portada y la página «Quiénes somos» (C-03b, en propuesta) y después **C-04** (`videoteca`).
+> - **C-01 a C-04 están cerrados** (incluidos C-02b, C-02c, C-03b y C-03c). Sigue **C-05** (`responsive-a11y-carga-completa`).
 > - **C-03 a C-06 ya no están sujetos a validación**: se pueden proponer respetando las dependencias.
 > - **Pendientes externos que no bloquean**: los nombres de las 2 categorías nuevas (no inventarlos: `data/temas.js` sigue con 8), el enlace de Instagram (placeholder; el del Canal de Difusión de WhatsApp ya está, DD-14), y el alta de Belén como editora en la web de la FRM (afecta C-06).
 > - **Privacidad**: el repo es público. El listado interno de miembros del Ateneo nunca se copia ni se commitea, ni ningún correo o teléfono personal (DD-17).
@@ -16,7 +16,7 @@
 
 ## Cómo usar este documento
 
-1. Identificá el próximo change pendiente (`[ ]`) cuyas dependencias estén todas `[x]`. **Hoy: C-04** (C-01 a C-03c, C-02b y C-02c están cerrados).
+1. Identificá el próximo change pendiente (`[ ]`) cuyas dependencias estén todas `[x]`. **Hoy: C-05** (C-01 a C-04, C-02b, C-02c, C-03b y C-03c están cerrados).
 2. Leé los archivos de "Leer antes" de ese change en `knowledge-base/`.
 3. Ejecutá `/opsx:propose C-NN-nombre` (y después `/opsx:apply`). La lógica de buscador/filtro (C-04) va con **Strict TDD** (`node:test`, sin dependencias).
 4. Al terminar: verificá y `/opsx:archive`.
@@ -215,7 +215,7 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
 - **Leer antes**: `openspec/changes/c-02c-contador-proxima-charla/`
 
 ### [C-04] `videoteca`
-- **Estado**: `[ ]` pendiente — **validado el 11/11**
+- **Estado**: `[x]` cerrado (01/12/2026); archivado en `openspec/changes/archive/2026-12-01-c-04-videoteca/`
 - **Scope**:
   - **Strict TDD** con `node:test` (sin dependencias): `js/buscador.js` con funciones puras `normalizar`, `buscar`, `filtrarPorTema`, `combinar`; tests en `tests/buscador.test.js` escritos antes del código.
   - Tests esperados: normalización de mayúsculas y tildes, búsqueda por título o disertante (RN-BU-01/02), filtro por tema, combinación búsqueda + tema, «Todos los temas» por defecto, sin resultados, mínimo 2 casos por comportamiento.
@@ -296,7 +296,7 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
 | C-03c | `refinamiento-visual` | 2 | C-03b | BAJO | `[x]` | Cerrado |
 | C-02b | `archivo-y-quienes-somos` | 2 | C-02, C-03c | MEDIO | `[x]` | Cerrado |
 | C-02c | `contador-proxima-charla` | 2 | C-02b | BAJO | `[x]` | Cerrado |
-| C-04 | `videoteca` | 2 | C-02, C-03b | MEDIO | `[ ]` | Validado 11/11 |
+| C-04 | `videoteca` | 2 | C-02, C-03b | MEDIO | `[x]` | Cerrado |
 | C-05 | `responsive-a11y-carga-completa` | 3 | C-03, C-04 | MEDIO | `[ ]` | Validado 11/11 |
 | C-06 | `integracion-y-guia` | 3 | C-05 | ALTO | `[ ]` | Validado 11/11 |
 
@@ -320,4 +320,4 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
 
 ---
 
-**Próximo change**: `C-04` (`videoteca`, con TDD).
+**Próximo change**: `C-05` (`responsive-a11y-carga-completa`).

@@ -39,6 +39,9 @@ window.AAC_CORRECCIONES = {
   c002: { titulo: "Reciclado químico de residuos plásticos" },
   // c003: fecha confirmada por la autora (17/11/2026); disertantes tal como figuran en el archivo del sitio viejo.
   c003: { titulo: "La IH junto a la IA", disertante: "Antonio Álvarez; Adolfo Anunziata; Roberto Lauro y Alberto Salassa", fecha: "09/10/2026" },
+  // c136 y c165: las dos charlas de Luis López sobre uranio, confirmadas por la autora (17/11/2026).
+  c136: { titulo: "Los Recursos de Uranio para Generación Nucleoeléctrica en Argentina", fecha: "25/06/2021" },
+  c165: { titulo: "Situación mundial de los recursos de uranio y la generación nucleoeléctrica", disertante: "Luis López", fecha: "28/08/2020" },
   c181: { titulo: "Depósitos de litio" },
   c182: { titulo: "Teledetección y geología espectral", disertante: "Alejandro Caballero" }
 };

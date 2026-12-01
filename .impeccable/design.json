@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-17T09:01:49+00:00",
+  "generatedAt": "2026-11-18T01:18:33+00:00",
   "title": "Design System: Ateneo Amigos de la Ciencia",
   "extensions": {
     "colorMeta": {
@@ -138,6 +138,38 @@
           "#CACACA",
           "#EEEEEE"
         ]
+      },
+      "celeste-tema": {
+        "role": "surface",
+        "displayName": "Celeste de tema",
+        "canonical": "#DCE8F7",
+        "purpose": "Fondo de las tarjetas de temas (tinte de azul-ateneo); texto suave 6,1:1.",
+        "tonalRamp": [
+          "#0D2B50",
+          "#1F4677",
+          "#3A6299",
+          "#6189BA",
+          "#8FB0D6",
+          "#B9CFEA",
+          "#DCE8F7",
+          "#F1F6FC"
+        ]
+      },
+      "celeste-tema-hover": {
+        "role": "surface",
+        "displayName": "Celeste de tema (hover)",
+        "canonical": "#C7DAF1",
+        "purpose": "Hover de las tarjetas de temas; texto suave 5,3:1.",
+        "tonalRamp": [
+          "#0D2B50",
+          "#1F4677",
+          "#3A6299",
+          "#6189BA",
+          "#8FB0D6",
+          "#C7DAF1",
+          "#DCE8F7",
+          "#F1F6FC"
+        ]
       }
     },
     "typographyMeta": {
@@ -175,6 +207,11 @@
         "name": "elevada",
         "value": "0 2px 4px rgba(0,0,0,.08), 0 18px 40px rgba(0,0,0,.22)",
         "purpose": "Solo la tarjeta de la próxima charla."
+      },
+      {
+        "name": "suave",
+        "value": "0 6px 18px rgba(0,0,0,.12)",
+        "purpose": "Solo mientras el cursor está sobre una tarjeta de charla, junto con una subida de 2 px; nunca en reposo."
       }
     ],
     "motion": [
@@ -232,9 +269,9 @@
       "name": "Tarjeta de charla",
       "kind": "card",
       "refersTo": "duration-tag",
-      "description": "Sin caja: miniatura con la duración, tema, título subrayado y metadatos.",
-      "html": "<article class=\"ds-ficha\"><div class=\"ds-mini\"><span>2:27:31</span></div><p class=\"ds-tema\">Física y matemática</p><h3><a href=\"#\">Entrelazamiento cuántico</a></h3><p class=\"ds-meta\">2023 · 2 partes</p></article>",
-      "css": ".ds-ficha{max-width:320px;font-family:'Open Sans',sans-serif}.ds-mini{position:relative;aspect-ratio:16/9;background:#0D2B50;border-radius:12px}.ds-mini span{position:absolute;right:8px;bottom:8px;background:#000;color:#fff;font:700 16px 'Open Sans',sans-serif;padding:0 8px;border-radius:8px}.ds-tema{margin:16px 0 8px;font:600 16px 'Dosis',sans-serif;color:#004B95}.ds-ficha h3{margin:0;font:600 22px/1.12 'Source Serif 4',Georgia,serif}.ds-ficha h3 a{color:#1A1F26;text-decoration:underline;text-decoration-color:#004B95;text-underline-offset:.2em}.ds-ficha h3 a:hover{color:#004B95}.ds-ficha h3 a:focus-visible{outline:3px solid #F5D547;box-shadow:0 0 0 2px #000;outline-offset:2px}.ds-meta{margin:8px 0 0;font-size:16px;color:#4A5560}"
+      "description": "Sin caja: miniatura con la duración, tema, título sin subrayado y metadatos (disertante · fecha). Toda la tarjeta es el enlace; al pasar el cursor sube 2 px y el título pasa a azul (sin movimiento con movimiento reducido).",
+      "html": "<a class=\"ds-ficha\" href=\"#\"><span class=\"ds-miniatura\"><span class=\"ds-duracion\">1:10:57</span></span><span class=\"ds-tema\">Historia y cultura</span><span class=\"ds-titulo\">Pinceladas sanmartinianas</span><span class=\"ds-meta\">José María Amoretti · 25 de septiembre de 2026</span></a>",
+      "css": ".ds-ficha { display: flex; flex-direction: column; gap: 8px; width: 280px; color: var(--texto, #1A1F26); text-decoration: none; transition: transform 160ms ease; } .ds-miniatura { position: relative; aspect-ratio: 16 / 9; background: var(--superficie-media, #0D2B50); border-radius: 12px; transition: box-shadow 160ms ease; } .ds-duracion { position: absolute; right: 8px; bottom: 8px; background: #000; color: #fff; font: 700 1rem 'Open Sans', sans-serif; padding: 0 8px; border-radius: 8px; } .ds-tema { font: 600 1rem 'Dosis', sans-serif; color: var(--aac-azul, #004B95); } .ds-titulo { font: 600 1.375rem/1.12 'Source Serif 4', Georgia, serif; } .ds-meta { color: var(--texto-suave, #4A5560); font: 1rem 'Open Sans', sans-serif; } .ds-ficha:hover { transform: translateY(-2px); } .ds-ficha:hover .ds-miniatura { box-shadow: 0 6px 18px rgba(0,0,0,.12); } .ds-ficha:hover .ds-titulo { color: var(--aac-azul, #004B95); } .ds-ficha:focus-visible { outline: 3px solid #F5D547; outline-offset: 4px; border-radius: 12px; } @media (prefers-reduced-motion: reduce) { .ds-ficha, .ds-miniatura { transition: none; } .ds-ficha:hover { transform: none; } }"
     },
     {
       "name": "Próxima charla",
@@ -243,6 +280,14 @@
       "description": "El único elemento elevado: etiqueta, título, datos y acciones.",
       "html": "<article class=\"ds-proxima\"><span class=\"ds-etq\">Próxima charla</span><h2>La próxima charla se anunciará pronto</h2><p>Los viernes a las 18 hs</p><a href=\"#\">Inscribirme por correo</a></article>",
       "css": ".ds-proxima{max-width:420px;background:#fff;color:#1A1F26;border-radius:12px;padding:32px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.22);font:18px/1.6 'Open Sans',sans-serif}.ds-etq{display:inline-block;background:#F5D547;color:#000;font:700 16px 'Open Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:8px}.ds-proxima h2{margin:12px 0 8px;font:600 32px/1.12 'Source Serif 4',Georgia,serif}.ds-proxima p{margin:16px 0 0;padding-top:16px;border-top:1px solid #D9DEE6}.ds-proxima a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 24px;border-radius:8px;font:700 16px/1.3 'Open Sans',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background 160ms ease;margin-top:16px;background:#B90000;color:#fff}.ds-proxima a:hover{background:#8F0000}.ds-proxima a:focus-visible{outline:3px solid #F5D547;box-shadow:0 0 0 2px #000;outline-offset:2px}"
+    },
+    {
+      "name": "Tarjeta de tema",
+      "kind": "chip",
+      "refersTo": "celeste-tema",
+      "description": "Bloque de enlace a la videoteca filtrada: fondo celeste suave sin bordes ni subrayado, nombre en Source Serif, cantidad con flecha «→» decorativa; el fondo se oscurece al pasar el cursor.",
+      "html": "<a class=\"ds-tema-card\" href=\"#\"><span class=\"ds-tema-nombre\">Geología, minería y energía</span><small class=\"ds-tema-cant\">35 charlas <span aria-hidden=\"true\">→</span></small></a>",
+      "css": ".ds-tema-card { display: flex; flex-direction: column; gap: 8px; min-height: 44px; padding: 16px 16px 24px; border-radius: 12px; background: #DCE8F7; color: #1A1F26; text-decoration: none; transition: background 160ms ease; width: 240px; } .ds-tema-nombre { font: 600 1.375rem/1.2 'Source Serif 4', Georgia, serif; } .ds-tema-cant { color: #4A5560; font: 1rem 'Open Sans', sans-serif; } .ds-tema-cant span { color: #004B95; font-weight: 700; } .ds-tema-card:hover { background: #C7DAF1; } .ds-tema-card:hover .ds-tema-nombre { color: #004B95; } .ds-tema-card:focus-visible { outline: 3px solid #F5D547; outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -278,7 +323,7 @@
       "**Do** usar Source Serif 4 para todo título y Open Sans para todo texto corrido.",
       "**Do** mantener 44 px como alto mínimo de cualquier enlace o botón, incluso los que están dentro de un texto.",
       "**Do** dejar la próxima charla como lo primero útil de la portada y como único elemento con sombra.",
-      "**Do** subrayar los títulos que son enlaces, para que se reconozcan sin mouse.",
+      "**Do** hacer reconocibles los enlaces sin depender solo del color: subrayado en el texto corrido; formato de tarjeta (miniatura o fondo celeste) y flecha «→» en las tarjetas.",
       "**Do** tomar colores, fuentes y espaciados solo de las variables de `design-system/tokens.css`."
     ],
     "donts": [

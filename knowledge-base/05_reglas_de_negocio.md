@@ -4,15 +4,16 @@ Códigos `RN-{DOMINIO}-{NN}`. Todas derivadas de `docs/PRD.md`; las marcadas **(
 
 ## Dominio: Videoteca (RN-VI)
 - **RN-VI-01**: Una charla es **una sola ficha** aunque esté partida en 2–4 videos (partes, debate). — PRD «Observaciones».
-- **RN-VI-02**: Cada ficha muestra miniatura, título, disertante, año y enlaces a cada parte en YouTube (RF-02).
+- **RN-VI-02**: Cada ficha muestra miniatura, título, disertante, fecha (o año si no hay fecha exacta) y enlaces a cada parte en YouTube (RF-02).
 - **RN-VI-03**: Título con formato común propuesto *Tema – Disertante (año)* (los del canal no tienen formato).
 - **RN-VI-04**: Cada charla pertenece a exactamente un tema de los 8 propuestos (validación del Ateneo pendiente).
-- **RN-VI-05 (Mockup)**: Si la charla tiene un solo video el botón dice «Charla · duración»; si tiene varios, «Parte N · duración».
-- **RN-VI-06 (Mockup)**: La videoteca informa «Mostrando N charlas» con el resultado del filtro/búsqueda.
+- **RN-VI-05 (C-04)**: Si la charla tiene un solo video el botón dice «Ver charla · duración»; si tiene varios, «Parte N · duración». Una parte cuyo título de YouTube dice «debate» o «preguntas» se llama «Debate · duración» (o «Parte N y debate · duración» si el título trae número de parte).
+- **RN-VI-06 (C-04)**: La videoteca informa «Mostrando N charlas» («Mostrando 24 de 186 charlas» mientras quedan por ver) y muestra de a 24 fichas con «Ver más charlas». El orden es por fecha, de la más nueva a la más vieja; sin fecha exacta, por año (la misma regla que «Últimas charlas»).
+- **RN-VI-07 (C-04)**: `videoteca.html?tema=<id>` abre filtrada por ese tema y `videoteca.html?charla=<id>` muestra esa charla destacada arriba, para compartirla. Ids inexistentes se ignoran.
 
 ## Dominio: Búsqueda y filtro (RN-BU)
 - **RN-BU-01**: La búsqueda es por título **o** disertante (RF-03).
-- **RN-BU-02**: La búsqueda no distingue mayúsculas ni tildes (RF-03).
+- **RN-BU-02**: La búsqueda no distingue mayúsculas ni tildes y pide que aparezcan todas las palabras escritas, en cualquier orden (RF-03).
 - **RN-BU-03**: El filtro por tema se combina con la búsqueda; «Todos los temas» es el estado por defecto (Mockup).
 
 ## Dominio: Próxima charla (RN-PC)

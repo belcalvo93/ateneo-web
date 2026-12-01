@@ -6,6 +6,8 @@
     etiquetasDeTema   { idDeTema: "Etiqueta" }  para mostrar el tema arriba del título
     puesto            número de puesto (1, 2, 3…) que se muestra junto al título, fuera de la imagen («Las más vistas»)
     conVistas         true para agregar la línea de visualizaciones
+    partes            [{ texto, url }] botones de las partes debajo de la tarjeta (videoteca; ver AAC_buscador.nombresDePartes).
+                      Quedan fuera de la zona enlazada (miniatura y título), así no hay enlaces dentro de enlaces.
 
   - Un solo enlace por tarjeta (el título), extendido a toda la tarjeta.
   - La miniatura muestra la duración total de la charla; si tiene varias partes, la tarjeta dice cuántas.
@@ -81,10 +83,11 @@
     } else {
       cuerpo.appendChild(h3);
     }
+    var conPartes = Array.isArray(opt.partes) && opt.partes.length > 0;
     var meta = unir([
       L.disertanteVisible(charla),
       L.fechaDeCharla(charla),
-      L.textoPartes(charla)
+      conPartes ? null : L.textoPartes(charla) // con botones, ya se ve cuántas partes hay
     ], ' · ');
     if (meta) cuerpo.appendChild(crear('p', 'meta', meta));
     if (opt.conVistas) {
@@ -92,6 +95,24 @@
       if (vistas) cuerpo.appendChild(crear('p', 'meta', vistas));
     }
     tarjeta.appendChild(cuerpo);
+    if (conPartes) {
+      // Un botón por parte. Para lectores de pantalla, cada uno dice de qué charla es y que abre una pestaña nueva.
+      var ul = crear('ul', 'partes');
+      ul.setAttribute('aria-label', 'Partes de la charla');
+      opt.partes.forEach(function (p) {
+        var enlace = L.enlaceSeguro(p.url);
+        if (enlace === null) return;
+        var li = crear('li');
+        var b = crear('a', 'btn-parte', p.texto);
+        b.href = enlace;
+        b.target = '_blank';
+        b.rel = 'noopener noreferrer';
+        b.appendChild(crear('span', 'solo-lectores', ' de «' + titulo + '» (se abre en una pestaña nueva)'));
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      if (ul.children.length > 0) tarjeta.appendChild(ul);
+    }
     return tarjeta;
   }
 

@@ -302,3 +302,21 @@ test('resolverConSubida: sin datos de subida devuelve el mismo resultado', () =>
   assert.equal(r.dudosas.length, 1);
   assert.deepEqual(r.porSubida, []);
 });
+
+test('generarReporte: marca las dudosas y sin par ya confirmadas con esa fecha en correcciones.js', () => {
+  const { generarReporte } = require('../scripts/lib/archivo.js');
+  const resultado = {
+    seguras: [],
+    dudosas: [
+      { entrada: entrada('28/08/2020', 'Situación mundial de los recursos de uranio', 'Luis López'), candidatos: [{ id: 'c165', anio: 2021, titulo_original: 'x', puntaje: 1.5 }] },
+      { entrada: entrada('17/04/2020', 'Neurociencia', 'Alicia Seltzer'), candidatos: [{ id: 'c032', anio: 2024, titulo_original: 'y', puntaje: 1.5 }] }
+    ],
+    sinPar: [entrada('09/10/2026', 'La IH junto a la IA', 'Varios')],
+    ignoradas: []
+  };
+  const md = generarReporte(resultado, { c165: { fecha: '28/08/2020' }, c003: { fecha: '09/10/2026' } }, []);
+  assert.match(md, /Ya confirmadas en data\/correcciones\.js: 2/);
+  assert.match(md, /28\/08\/2020 — Situación mundial[^\n]*✓ ya confirmada en data\/correcciones\.js \(c165\)/);
+  assert.match(md, /09\/10\/2026 — La IH junto a la IA[^\n]*✓ ya confirmada en data\/correcciones\.js \(c003\)/);
+  assert.doesNotMatch(md, /17\/04\/2020 — Neurociencia[^\n]*✓/);
+});

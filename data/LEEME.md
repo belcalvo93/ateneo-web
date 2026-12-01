@@ -175,6 +175,15 @@ Cualquier otro nombre de campo es un error (el validador lo avisa). Una correcci
 - **`revisar`**: lista de campos de esa charla que conviene confirmar, por ejemplo `["titulo", "disertante"]`. Se limpia solo cuando completás ese dato en `correcciones.js`, o escribiendo `confirmados: ["titulo"]` si ya está bien.
 - **Año aproximado**: el campo `anio` salió de «hace X años» al 06/11/2026, así que es aproximado en todas las charlas. Se corrige en `correcciones.js` cuando el Ateneo confirme la fecha real.
 
+## Compartir una charla o un tema
+
+La videoteca acepta dos agregados en la dirección, útiles para mandar por WhatsApp o publicar en Instagram:
+
+- **Un tema**: `videoteca.html?tema=geologia` abre la videoteca con ese tema elegido (los ids de los temas están en `temas.js`). Al tocar un tema en la página, la dirección cambia sola: se puede copiar y compartir.
+- **Una charla**: `videoteca.html?charla=c084` muestra esa charla destacada arriba de todo. El id (`c084`) es el de la charla en `charlas.js` o `charlas-nuevas.js`.
+
+Dentro de la web de la UTN, se agregan al final de la dirección de la página de la videoteca (si la dirección ya tiene un `?`, se agrega con `&`, por ejemplo `…?page_id=123&charla=c084`).
+
 ## Comprobar que no se rompió nada
 
 Con Node 22 o superior instalado, desde la carpeta del proyecto:

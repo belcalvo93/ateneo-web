@@ -322,8 +322,16 @@ function generarReporte(resultado, correcciones, charlas) {
   l.push('# Cruce del archivo de charlas 2020–2026 con el catálogo', '');
   const porSubida = resultado.porSubida || [];
   l.push(`- Seguras: ${seguras.length} (guardadas en data/archivo-charlas.js; ${porSubida.length} resueltas por la fecha de subida a YouTube)`);
+  // Una entrada ya está resuelta a mano si alguna corrección tiene su misma fecha.
+  const confirmadaEn = (entrada) => Object.keys(corr).filter((id) => corr[id] && corr[id].fecha === entrada.fecha)[0] || null;
+  const marca = (entrada) => {
+    const id = confirmadaEn(entrada);
+    return id ? ` — ✓ ya confirmada en data/correcciones.js (${id})` : '';
+  };
+  const yaConfirmadas = dudosas.filter((d) => confirmadaEn(d.entrada)).length + sinPar.filter((e) => confirmadaEn(e)).length;
   l.push(`- Dudosas: ${dudosas.length} (abajo, para decidir)`);
   l.push(`- Sin par en el canal: ${sinPar.length}`);
+  l.push(`- Ya confirmadas en data/correcciones.js: ${yaConfirmadas} (marcadas con ✓; no hace falta revisarlas)`);
   l.push(`- Proyecciones ignoradas: ${ignoradas.length}`, '');
 
   const conflictos = [];
@@ -354,7 +362,7 @@ function generarReporte(resultado, correcciones, charlas) {
   dudosas.forEach(({ entrada, candidatos, motivo }) => {
     const a = entrada.fecha.slice(6);
     if (a !== anio) { anio = a; l.push(`### ${a}`, ''); }
-    l.push(`- **${lineaDeEntrada(entrada)}** (línea ${entrada.linea})${motivo ? ` — ${motivo}` : ''}`);
+    l.push(`- **${lineaDeEntrada(entrada)}** (línea ${entrada.linea})${motivo ? ` — ${motivo}` : ''}${marca(entrada)}`);
     candidatos.forEach((c) => l.push(`  - ${c.id} (año aprox. ${c.anio}, puntaje ${c.puntaje}): ${c.titulo_original}`));
     const ej = candidatos[0] ? candidatos[0].id : 'cNNN';
     const campos = [`fecha: "${entrada.fecha}"`];
@@ -363,7 +371,7 @@ function generarReporte(resultado, correcciones, charlas) {
     l.push(`  - Ejemplo: \`${ej}: { ${campos.join(', ')} },\``);
   });
   l.push('', '## Sin par en el canal', '');
-  sinPar.forEach((e) => l.push(`- ${lineaDeEntrada(e)} (línea ${e.linea})`));
+  sinPar.forEach((e) => l.push(`- ${lineaDeEntrada(e)} (línea ${e.linea})${marca(e)}`));
   l.push('', '## Proyecciones ignoradas', '');
   ignoradas.forEach((e) => l.push(`- ${lineaDeEntrada(e)} (línea ${e.linea})`));
   l.push('');
