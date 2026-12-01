@@ -303,7 +303,7 @@ test('resolverConSubida: sin datos de subida devuelve el mismo resultado', () =>
   assert.deepEqual(r.porSubida, []);
 });
 
-test('generarReporte: marca las dudosas y sin par ya confirmadas con esa fecha en correcciones.js', () => {
+test('generarReporte: saca de dudosas y sin par las ya confirmadas con esa fecha en correcciones.js', () => {
   const { generarReporte } = require('../scripts/lib/archivo.js');
   const resultado = {
     seguras: [],
@@ -315,8 +315,38 @@ test('generarReporte: marca las dudosas y sin par ya confirmadas con esa fecha e
     ignoradas: []
   };
   const md = generarReporte(resultado, { c165: { fecha: '28/08/2020' }, c003: { fecha: '09/10/2026' } }, []);
-  assert.match(md, /Ya confirmadas en data\/correcciones\.js: 2/);
-  assert.match(md, /28\/08\/2020 — Situación mundial[^\n]*✓ ya confirmada en data\/correcciones\.js \(c165\)/);
-  assert.match(md, /09\/10\/2026 — La IH junto a la IA[^\n]*✓ ya confirmada en data\/correcciones\.js \(c003\)/);
-  assert.doesNotMatch(md, /17\/04\/2020 — Neurociencia[^\n]*✓/);
+  assert.match(md, /Ya resueltas en data\/correcciones\.js: 2/);
+  const dudosas = md.slice(md.indexOf('## Dudosas'), md.indexOf('## Sin par'));
+  const sinPar = md.slice(md.indexOf('## Sin par'), md.indexOf('## Ya resueltas'));
+  assert.doesNotMatch(dudosas, /Situación mundial/);
+  assert.doesNotMatch(sinPar, /La IH junto a la IA/);
+  assert.match(dudosas, /17\/04\/2020 — Neurociencia/);
+  assert.match(md, /## Ya resueltas en data\/correcciones\.js \(2\)\n\n- 28\/08\/2020 — Situación mundial[^\n]* → c165\n- 09\/10\/2026 — La IH junto a la IA[^\n]* → c003/);
+});
+
+test('generarReporte: las dudosas cuya charla revisó la autora (corrección sin esa fecha, o charla unida) van a una sección corta aparte', () => {
+  const { generarReporte } = require('../scripts/lib/archivo.js');
+  const resultado = {
+    seguras: [],
+    dudosas: [
+      { entrada: entrada('11/03/2022', 'Soluciones tecnológicas', 'Norberto M. Nigro'), candidatos: [{ id: 'c115', anio: 2022, titulo_original: 'x', puntaje: 1.5 }, { id: 'c116', anio: 2022, titulo_original: 'y', puntaje: 1 }] },
+      { entrada: entrada('17/04/2020', 'Neurociencia', 'Alicia Seltzer'), candidatos: [{ id: 'c032', anio: 2024, titulo_original: 'z', puntaje: 1.5 }] }
+    ],
+    sinPar: [], ignoradas: []
+  };
+  const md = generarReporte(resultado, { c115: { unir: ['c115', 'c116'], titulo: 'Soluciones' }, c032: { titulo: 'Solo el título' } }, []);
+  const dudosas = md.slice(md.indexOf('## Dudosas'), md.indexOf('## Sin par'));
+  assert.doesNotMatch(dudosas, /Soluciones tecnológicas/);
+  assert.match(md, /## Revisadas a mano, sin fecha confirmada \(1\)\n\n[^\n]*\n\n- 11\/03\/2022 — Soluciones tecnológicas — Norberto M\. Nigro → c115/);
+});
+
+test('generarReporte: avisa si una resuelta por fecha de subida fue corregida a mano', () => {
+  const { generarReporte } = require('../scripts/lib/archivo.js');
+  const resultado = { seguras: [], dudosas: [], sinPar: [], ignoradas: [], porSubida: [
+    { id: 'c055', entrada: entrada('24/11/2023', 'Trenes', 'Graciela Moretti'), subida: '15/12/2023' },
+    { id: 'c109', entrada: entrada('27/05/2022', 'Redes', 'Roberto Lauro'), subida: '28/05/2022' }
+  ] };
+  const md = generarReporte(resultado, { c055: { fecha: '03/11/2023', disertante: 'Paola Figueroa' } }, []);
+  assert.match(md, /- c055 ← 24\/11\/2023 — Trenes[^\n]*— corregida a mano en data\/correcciones\.js/);
+  assert.doesNotMatch(md, /- c109 ←[^\n]*corregida/);
 });

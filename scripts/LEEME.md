@@ -71,6 +71,10 @@ Cómo decide el tema de cada charla:
 - Sin la foto de las listas (por ejemplo, en otra computadora), `node scripts/derivar-datos.js` conserva los temas del `data/charlas.js` vigente.
 - Un tema de `data/correcciones.js` manda sobre el de las listas (y el reporte avisa la diferencia). Las charlas nuevas llevan el tema a mano; el reporte avisa si no coincide con su lista.
 
+Un video que es copia de otro (por ejemplo, subido dos veces, uno no listado) se anota en `scripts/videos-duplicados.json` con el id del video que sí está en el catálogo: el reporte lo muestra en «Duplicados confirmados» y no vuelve a aparecer como video fuera del catálogo.
+
+Si Agustina corrige un título en YouTube, el id del video no cambia: al regenerar se conserva el mismo enlace en la misma charla (se informa como «título cambiado») y no se duplica nada. Lo que se ve en la web sale de `data/correcciones.js`.
+
 El reporte lista: cambios de tema, charlas sin lista, videos de las listas que no están en el catálogo (si es una charla nueva, se agrega a mano en `data/charlas-nuevas.js`), listas sin tema (una lista nueva: se agrega su tema en `data/temas.js`), temas sin lista, charlas con partes en listas distintas y temas a mano que difieren de las listas. Nada de eso se resuelve solo.
 
 ## El reporte de dudosos (`scripts/salida/reporte-cruce.md`)

@@ -322,16 +322,42 @@ function generarReporte(resultado, correcciones, charlas) {
   l.push('# Cruce del archivo de charlas 2020–2026 con el catálogo', '');
   const porSubida = resultado.porSubida || [];
   l.push(`- Seguras: ${seguras.length} (guardadas en data/archivo-charlas.js; ${porSubida.length} resueltas por la fecha de subida a YouTube)`);
-  // Una entrada ya está resuelta a mano si alguna corrección tiene su misma fecha.
+  // Una entrada ya está resuelta a mano si alguna corrección tiene su misma fecha: sale de dudosas y sin par.
   const confirmadaEn = (entrada) => Object.keys(corr).filter((id) => corr[id] && corr[id].fecha === entrada.fecha)[0] || null;
-  const marca = (entrada) => {
-    const id = confirmadaEn(entrada);
-    return id ? ` — ✓ ya confirmada en data/correcciones.js (${id})` : '';
+  // Una dudosa está revisada a mano si alguna de sus charlas candidatas tiene una decisión que la identifica
+  // (disertante, fecha, unión u orden de partes; un título solo no alcanza) o fue unida a otra.
+  const unidaA = {};
+  Object.keys(corr).forEach((id) => {
+    const u = corr[id] && corr[id].unir;
+    if (Array.isArray(u)) u.forEach((x) => { if (x !== id) unidaA[x] = id; });
+  });
+  const revisadaEn = (candidatos) => {
+    for (const c of candidatos) {
+      const id = unidaA[c.id] || c.id;
+      const decision = corr[id];
+      if (decision && (decision.disertante || decision.fecha || decision.unir || decision.orden_partes)) return id;
+    }
+    return null;
   };
-  const yaConfirmadas = dudosas.filter((d) => confirmadaEn(d.entrada)).length + sinPar.filter((e) => confirmadaEn(e)).length;
-  l.push(`- Dudosas: ${dudosas.length} (abajo, para decidir)`);
-  l.push(`- Sin par en el canal: ${sinPar.length}`);
-  l.push(`- Ya confirmadas en data/correcciones.js: ${yaConfirmadas} (marcadas con ✓; no hace falta revisarlas)`);
+  const resueltas = [];
+  const revisadas = [];
+  const pendientes = [];
+  dudosas.forEach((d) => {
+    const id = confirmadaEn(d.entrada);
+    if (id) resueltas.push({ entrada: d.entrada, id });
+    else if (revisadaEn(d.candidatos)) revisadas.push({ entrada: d.entrada, id: revisadaEn(d.candidatos) });
+    else pendientes.push(d);
+  });
+  const sinParPendientes = [];
+  sinPar.forEach((e) => {
+    const id = confirmadaEn(e);
+    if (id) resueltas.push({ entrada: e, id });
+    else sinParPendientes.push(e);
+  });
+  l.push(`- Dudosas: ${pendientes.length} (abajo, para decidir)`);
+  l.push(`- Sin par en el canal: ${sinParPendientes.length}`);
+  l.push(`- Ya resueltas en data/correcciones.js: ${resueltas.length} (no hace falta revisarlas)`);
+  l.push(`- Revisadas a mano, sin fecha confirmada: ${revisadas.length}`);
   l.push(`- Proyecciones ignoradas: ${ignoradas.length}`, '');
 
   const conflictos = [];
@@ -353,16 +379,21 @@ function generarReporte(resultado, correcciones, charlas) {
   if (porSubida.length) {
     l.push('## Resueltas por la fecha de subida a YouTube', '');
     l.push('Una sola charla candidata se subió entre el día anterior y los 30 días siguientes a la fecha del archivo y coincide en el título o en el disertante. Ya están en data/archivo-charlas.js; si alguna está mal, corregila en data/correcciones.js.', '');
-    porSubida.forEach((x) => l.push(`- ${x.id} ← ${lineaDeEntrada(x.entrada)} (subida el ${x.subida})`));
+    // Si la corrección a mano de esa charla dice otra fecha u otro disertante, manda la corrección: se avisa.
+    const corregida = (x) => {
+      const c = corr[unidaA[x.id] || x.id];
+      return !!c && ((c.fecha && c.fecha !== x.entrada.fecha) || (c.disertante && x.entrada.disertante && c.disertante !== x.entrada.disertante));
+    };
+    porSubida.forEach((x) => l.push(`- ${x.id} ← ${lineaDeEntrada(x.entrada)} (subida el ${x.subida})${corregida(x) ? ' — corregida a mano en data/correcciones.js' : ''}`));
     l.push('');
   }
   l.push('## Dudosas', '');
   l.push('Para confirmar una, copiá su línea de ejemplo en data/correcciones.js con el id correcto.', '');
   let anio = null;
-  dudosas.forEach(({ entrada, candidatos, motivo }) => {
+  pendientes.forEach(({ entrada, candidatos, motivo }) => {
     const a = entrada.fecha.slice(6);
     if (a !== anio) { anio = a; l.push(`### ${a}`, ''); }
-    l.push(`- **${lineaDeEntrada(entrada)}** (línea ${entrada.linea})${motivo ? ` — ${motivo}` : ''}${marca(entrada)}`);
+    l.push(`- **${lineaDeEntrada(entrada)}** (línea ${entrada.linea})${motivo ? ` — ${motivo}` : ''}`);
     candidatos.forEach((c) => l.push(`  - ${c.id} (año aprox. ${c.anio}, puntaje ${c.puntaje}): ${c.titulo_original}`));
     const ej = candidatos[0] ? candidatos[0].id : 'cNNN';
     const campos = [`fecha: "${entrada.fecha}"`];
@@ -371,7 +402,12 @@ function generarReporte(resultado, correcciones, charlas) {
     l.push(`  - Ejemplo: \`${ej}: { ${campos.join(', ')} },\``);
   });
   l.push('', '## Sin par en el canal', '');
-  sinPar.forEach((e) => l.push(`- ${lineaDeEntrada(e)} (línea ${e.linea})${marca(e)}`));
+  sinParPendientes.forEach((e) => l.push(`- ${lineaDeEntrada(e)} (línea ${e.linea})`));
+  l.push('', `## Ya resueltas en data/correcciones.js (${resueltas.length})`, '');
+  resueltas.forEach((x) => l.push(`- ${lineaDeEntrada(x.entrada)} → ${x.id}`));
+  l.push('', `## Revisadas a mano, sin fecha confirmada (${revisadas.length})`, '');
+  l.push('La autora ya revisó la charla (título, disertante o unión), pero esta fecha del archivo no está confirmada. Si se confirma, va en data/correcciones.js.', '');
+  revisadas.forEach((x) => l.push(`- ${lineaDeEntrada(x.entrada)} → ${x.id}`));
   l.push('', '## Proyecciones ignoradas', '');
   ignoradas.forEach((e) => l.push(`- ${lineaDeEntrada(e)} (línea ${e.linea})`));
   l.push('');

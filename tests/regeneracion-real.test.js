@@ -172,3 +172,20 @@ test('CLI: una corrección que fija un enlace a mano se respeta al regenerar con
     fs.rmSync(base, { recursive: true, force: true });
   }
 });
+
+test('si Agustina corrige títulos en YouTube (mismos ids), regenerar no cambia enlaces ni duplica charlas', () => {
+  // Erratas que la autora pidió corregir en el canal (01/12/2026); en la web ya se ven bien por data/correcciones.js.
+  const arreglos = {
+    iWDjetGAb5g: (t) => t.replace('CUBIC', 'QUBIC'),
+    yGzq2aphY9Q: (t) => t.replace('industdria', 'industria'),
+    EaXS0ktZPbk: (t) => t.replace('LOA MIEDOS', 'LOS MIEDOS'),
+    '1Mn3QherQvI': (t) => t.replace('ciudaddes', 'ciudades'),
+    Ctaz70pnhyw: (t) => t.replace('NUÉRICOS', 'NUMÉRICOS')
+  };
+  const videos = fotoSintetica().map((v) => (arreglos[v.id] ? { ...v, title: arreglos[v.id](v.title) } : v));
+  assert.equal(videos.filter((v, i) => v.title !== fotoSintetica()[i].title).length, 5);
+  const r = regenerar({ borrador, temas, videos, previas: clon(versionadas), correcciones: {}, nuevas: [] });
+  assert.deepEqual(compararCatalogos(versionadas, r.charlas), []);
+  assert.equal(r.videosNuevos.length, 0);
+  assert.deepEqual(r.tituloCambiado.map((t) => t.video_id).sort(), Object.keys(arreglos).sort());
+});

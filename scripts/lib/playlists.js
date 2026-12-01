@@ -109,9 +109,9 @@ function asignarTemas(charlas, mapa) {
   return { charlas: salida, cambios, sinLista, partesEnListasDistintas };
 }
 
-// Videos de las listas que no usa ninguna charla del catálogo ni de las nuevas.
-function videosFueraDelCatalogo(listas, catalogo, nuevas) {
-  const usados = new Set();
+// Videos de las listas que no usa ninguna charla del catálogo ni de las nuevas (sin los duplicados confirmados).
+function videosFueraDelCatalogo(listas, catalogo, nuevas, duplicados) {
+  const usados = new Set(Object.keys(esObjeto(duplicados) ? duplicados : {}));
   for (const c of [...(catalogo || []), ...(nuevas || [])]) {
     for (const p of esObjeto(c) && Array.isArray(c.partes) ? c.partes : []) {
       const v = idDeVideo(esObjeto(p) ? p.url : null);
@@ -166,6 +166,7 @@ function generarReporteTemas(info) {
   seccion('Listas sin tema', info.listasSinTema, (l) => '- ' + l.id + ' · «' + l.titulo + '» · ' + l.videos.length + ' videos (agregar el tema en data/temas.js con su playlist_url)');
   seccion('Temas sin lista', info.temasSinLista, (t) => '- ' + t);
   seccion('Charlas con partes en listas distintas', info.partesEnListasDistintas, (c) => '- ' + c.charla + ' · ' + c.titulo + ' · queda con ' + lista(c.tema));
+  seccion('Duplicados confirmados', info.duplicados || [], (d) => '- ' + d.video + ' · duplicado confirmado de ' + d.de + (d.nota ? ' (' + d.nota + ')' : '') + ': no se suma');
   seccion('Temas a mano que difieren de las listas', info.manuales, (d) => '- ' + d.charla + ' · ' + d.archivo + ' dice ' + lista(d.manual) + ', las listas dicen ' + lista(d.listas) + ' (manda el archivo a mano)');
   return L.join('\n').replace(/\n+$/, '\n');
 }

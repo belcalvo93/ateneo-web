@@ -94,7 +94,11 @@ test('data/correcciones.js y data/charlas-nuevas.js: cargan bien, no tocan el ca
   const antes = JSON.stringify(versionadas);
   const combinada = aplicarCorrecciones(versionadas, correcciones, nuevas);
   assert.equal(JSON.stringify(versionadas), antes);
-  assert.deepEqual(combinada.map((c) => c.id), versionadas.map((c) => c.id).concat(['c187']));
+  // Las charlas partidas que se unieron (unir) desaparecen como fichas propias y redirigen a la que queda.
+  const { redireccionesDeUniones } = require('../js/aplicar-correcciones.js');
+  const absorbidas = redireccionesDeUniones(correcciones);
+  assert.equal(Object.keys(absorbidas).length, 19);
+  assert.deepEqual(combinada.map((c) => c.id), versionadas.map((c) => c.id).filter((id) => !(id in absorbidas)).concat(['c187']));
   assert.deepEqual(combinada.find((c) => c.id === 'c187').tema, ['ia-tecnologia']);
   for (const id of Object.keys(correcciones)) {
     const charla = combinada.find((c) => c.id === id);
@@ -105,7 +109,7 @@ test('data/correcciones.js y data/charlas-nuevas.js: cargan bien, no tocan el ca
   }
   const r = validar({ temas, charlas: versionadas, correcciones, nuevas, proxima });
   assert.deepEqual(r.errores, []);
-  assert.equal(r.resumen.charlas, 187); // 186 del catálogo + c187
+  assert.equal(r.resumen.charlas, 168); // 186 del catálogo + c187 - 19 unidas a otra charla
 });
 
 test('data/charlas.js generado: tiene la marca ARCHIVO GENERADO con fecha y cantidad de videos de la foto', () => {

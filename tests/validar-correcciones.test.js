@@ -234,3 +234,43 @@ test('validar: fecha es una marca válida en confirmados', () => {
   d.correcciones = { c001: { confirmados: ['fecha'] } };
   assert.deepEqual(validar(d, OPC).errores, []);
 });
+
+// ---- unir y orden_partes (C-04c) ----
+
+const camposDe = (d) => validar(d, OPC).errores.map((x) => [x.charla, x.campo]);
+
+test('validar: una unión correcta no da errores y las partes se cuentan sobre la ficha unida', () => {
+  const d = datos();
+  d.correcciones = { c001: { unir: ['c002', 'c001'], partes: { 3: { url: null } }, orden_partes: [1] }, c002: { orden_partes: [2, 1] } };
+  assert.deepEqual(camposDe(d), []);
+});
+
+test('validar: unir mal escrito, con un id inexistente, sin la clave o con la clave que no es la más baja', () => {
+  for (const unir of ['c002', ['c001'], ['c001', 'c999'], ['c002', 'c002'], [5, 'c001']]) {
+    const d = datos();
+    d.correcciones = { c001: { unir } };
+    assert.deepEqual(camposDe(d), [['c001', 'unir']], JSON.stringify(unir));
+  }
+  const d = datos();
+  d.correcciones = { c002: { unir: ['c001', 'c002'] } };
+  assert.deepEqual(camposDe(d), [['c002', 'unir']]);
+});
+
+test('validar: una charla en dos uniones, o una corrección a una charla absorbida, es error', () => {
+  const d = datos();
+  d.nuevas = [nueva()];
+  d.correcciones = { c001: { unir: ['c001', 'c002'] }, c002: { titulo: 'x' } };
+  const e = validar(d, OPC).errores;
+  assert.deepEqual(e.map((x) => [x.charla, x.campo]), [['c002', 'charla']]);
+  assert.match(e[0].mensaje, /c001/);
+  d.correcciones = { c001: { unir: ['c001', 'c003'] }, c002: { unir: ['c002', 'c003'] } };
+  assert.deepEqual(camposDe(d), [['c002', 'unir']]);
+});
+
+test('validar: orden_partes tiene que ser una permutación de las partes de la charla', () => {
+  for (const orden of [[1], [1, 1], [1, 3], '2,1', [2, 1, 3]]) {
+    const d = datos();
+    d.correcciones = { c002: { orden_partes: orden } };
+    assert.deepEqual(camposDe(d), [['c002', 'orden_partes']], JSON.stringify(orden));
+  }
+});

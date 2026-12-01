@@ -129,6 +129,8 @@ Separá cada charla de la siguiente con una coma (la última no lleva coma). Qu�
 - **destacada**: `true` fija la charla como destacada en la portada. Las «más vistas» se arman solas a partir de las vistas.
 - **confirmados**: lista de marcas de `revisar` que ya revisaste y están bien como están (`titulo`, `disertante`, `vistas`, `partes`, `fecha`). Sirve, por ejemplo, para un título que está todo en mayúsculas y es correcto.
 - **partes**: el enlace de una parte. El número es el de «Parte N» que ve el público (`1`, `2`…). Con `url: null` la parte queda sin enlace (para anular uno automático equivocado).
+- **unir**: junta en una sola ficha una charla que quedó partida en varias (por ejemplo, la parte 1 en `c051` y la parte 2 en `c052`). Se escribe en el id **más bajo** y lista los ids en el orden de sus partes: `c051: { unir: ["c051", "c052"] }`. Si la parte 1 tiene el id más alto, igual va en el más bajo: `c128: { unir: ["c129", "c128"] }`. Las charlas absorbidas ya no se corrigen aparte (todo va en la que queda) y sus enlaces (`videoteca.html?charla=c052`) llevan a la ficha unida.
+- **orden_partes**: reordena las partes de una charla, por ejemplo `[2, 1]` si la parte 1 quedó segunda. Se aplica antes de `unir`.
 
 Cualquier otro nombre de campo es un error (el validador lo avisa). Una corrección mal escrita no rompe el sitio: simplemente se ignora hasta que la arregles.
 

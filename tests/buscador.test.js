@@ -84,19 +84,56 @@ test('ordenarPorFecha: a igual año, las nuevas sin fecha van primero', () => {
 
 // ---- 1.4 paginar y contador ----
 
-test('paginar: las primeras n y cuántas quedan', () => {
+test('paginaDe: 24 por página, con rango y total de páginas', () => {
   const lista = Array.from({ length: 50 }, (_, i) => i);
-  assert.deepEqual(B.paginar(lista, 24), { visibles: lista.slice(0, 24), quedan: 26 });
-  assert.deepEqual(B.paginar(lista, 48).quedan, 2);
-  assert.deepEqual(B.paginar(lista, 100), { visibles: lista, quedan: 0 });
-  assert.deepEqual(B.paginar([], 24), { visibles: [], quedan: 0 });
+  assert.deepEqual(B.paginaDe(lista, 1), { visibles: lista.slice(0, 24), pagina: 1, totalPaginas: 3, desde: 1, hasta: 24, total: 50 });
+  assert.deepEqual(B.paginaDe(lista, 3), { visibles: lista.slice(48), pagina: 3, totalPaginas: 3, desde: 49, hasta: 50, total: 50 });
+  assert.deepEqual(B.paginaDe([], 1), { visibles: [], pagina: 1, totalPaginas: 1, desde: 0, hasta: 0, total: 0 });
 });
 
-test('textoResultados: singular, parcial y total', () => {
-  assert.equal(B.textoResultados(1, 1), 'Mostrando 1 charla');
-  assert.equal(B.textoResultados(24, 186), 'Mostrando 24 de 186 charlas');
-  assert.equal(B.textoResultados(186, 186), 'Mostrando 186 charlas');
-  assert.equal(B.textoResultados(0, 0), 'Mostrando 0 charlas');
+test('paginaDe: una página fuera de rango muestra la última; una inválida, la primera', () => {
+  const lista = Array.from({ length: 50 }, (_, i) => i);
+  assert.equal(B.paginaDe(lista, 99).pagina, 3);
+  for (const mala of [0, -2, 1.5, NaN, null, undefined, 'abc']) assert.equal(B.paginaDe(lista, mala).pagina, 1, String(mala));
+});
+
+test('numerosDePagina: hasta 7 páginas, todas', () => {
+  assert.deepEqual(B.numerosDePagina(1, 1), [1]);
+  assert.deepEqual(B.numerosDePagina(4, 7), [1, 2, 3, 4, 5, 6, 7]);
+});
+
+test('numerosDePagina: estilo Mercado Libre (primera, última, actual y vecinas, «…» en los saltos)', () => {
+  assert.deepEqual(B.numerosDePagina(1, 8), [1, 2, 3, '…', 8]);
+  assert.deepEqual(B.numerosDePagina(2, 8), [1, 2, 3, '…', 8]);
+  assert.deepEqual(B.numerosDePagina(5, 10), [1, '…', 4, 5, 6, '…', 10]);
+  assert.deepEqual(B.numerosDePagina(8, 8), [1, '…', 6, 7, 8]);
+  // si el salto es de una sola página, se muestra el número en lugar de «…»
+  assert.deepEqual(B.numerosDePagina(4, 8), [1, 2, 3, 4, 5, '…', 8]);
+  assert.deepEqual(B.numerosDePagina(6, 8), [1, '…', 5, 6, 7, 8]);
+});
+
+test('textoResultados: rango de la página, todas si entran en una, singular', () => {
+  const lista = (n) => Array.from({ length: n }, (_, i) => i);
+  assert.equal(B.textoResultados(B.paginaDe(lista(187), 2)), 'Mostrando 25–48 de 187 charlas');
+  assert.equal(B.textoResultados(B.paginaDe(lista(187), 8)), 'Mostrando 169–187 de 187 charlas');
+  assert.equal(B.textoResultados(B.paginaDe(lista(20), 1)), 'Mostrando 20 charlas');
+  assert.equal(B.textoResultados(B.paginaDe(lista(1), 1)), 'Mostrando 1 charla');
+  assert.equal(B.textoResultados(B.paginaDe([], 1)), 'Mostrando 0 charlas');
+});
+
+test('leerDireccion y direccionCon: ?pagina= (solo se escribe si es mayor que 1)', () => {
+  assert.deepEqual(B.leerDireccion('?tema=geologia&pagina=2', ['geologia'], []), { tema: 'geologia', charla: null, pagina: 2 });
+  assert.equal(B.leerDireccion('?pagina=abc', [], []).pagina, 1);
+  assert.equal(B.leerDireccion('?pagina=0', [], []).pagina, 1);
+  assert.equal(B.leerDireccion('?pagina=99', [], []).pagina, 99); // se acota al dibujar (paginaDe)
+  assert.equal(B.direccionCon({ tema: 'geologia', pagina: 2 }), '?tema=geologia&pagina=2');
+  assert.equal(B.direccionCon({ tema: 'geologia', pagina: 1 }), '?tema=geologia');
+  assert.equal(B.direccionCon({ pagina: 3 }, '?page_id=7&pagina=2'), '?page_id=7&pagina=3');
+});
+
+test('leerDireccion: el id de una charla unida a otra lleva a la que queda', () => {
+  assert.equal(B.leerDireccion('?charla=c052', [], ['c051'], { c052: 'c051' }).charla, 'c051');
+  assert.equal(B.leerDireccion('?charla=c052', [], ['c051']).charla, null);
 });
 
 // ---- 1.5 dirección ----
@@ -104,18 +141,18 @@ test('textoResultados: singular, parcial y total', () => {
 test('leerDireccion: tema y charla válidos, inválidos ignorados', () => {
   const temas = ['geologia', 'ia-tecnologia'];
   const charlas = ['c084', 'c181'];
-  assert.deepEqual(B.leerDireccion('?tema=geologia', temas, charlas), { tema: 'geologia', charla: null });
-  assert.deepEqual(B.leerDireccion('?charla=c084', temas, charlas), { tema: null, charla: 'c084' });
-  assert.deepEqual(B.leerDireccion('?tema=quimica&charla=c999', temas, charlas), { tema: null, charla: null });
-  assert.deepEqual(B.leerDireccion('tema=ia-tecnologia&charla=c181', temas, charlas), { tema: 'ia-tecnologia', charla: 'c181' });
-  assert.deepEqual(B.leerDireccion('?tema=ia%2Dtecnologia', temas, charlas), { tema: 'ia-tecnologia', charla: null });
-  assert.deepEqual(B.leerDireccion('', temas, charlas), { tema: null, charla: null });
-  assert.deepEqual(B.leerDireccion(undefined, temas, charlas), { tema: null, charla: null });
+  assert.deepEqual(B.leerDireccion('?tema=geologia', temas, charlas), { tema: 'geologia', charla: null, pagina: 1 });
+  assert.deepEqual(B.leerDireccion('?charla=c084', temas, charlas), { tema: null, charla: 'c084', pagina: 1 });
+  assert.deepEqual(B.leerDireccion('?tema=quimica&charla=c999', temas, charlas), { tema: null, charla: null, pagina: 1 });
+  assert.deepEqual(B.leerDireccion('tema=ia-tecnologia&charla=c181', temas, charlas), { tema: 'ia-tecnologia', charla: 'c181', pagina: 1 });
+  assert.deepEqual(B.leerDireccion('?tema=ia%2Dtecnologia', temas, charlas), { tema: 'ia-tecnologia', charla: null, pagina: 1 });
+  assert.deepEqual(B.leerDireccion('', temas, charlas), { tema: null, charla: null, pagina: 1 });
+  assert.deepEqual(B.leerDireccion(undefined, temas, charlas), { tema: null, charla: null, pagina: 1 });
 });
 
 test('direccionCon: arma ?tema= y ?charla= y quita los vacíos', () => {
   assert.equal(B.direccionCon({ tema: 'geologia' }), '?tema=geologia');
-  assert.equal(B.direccionCon({ tema: null, charla: 'c084' }), '?charla=c084');
+  assert.equal(B.direccionCon({ tema: null, charla: 'c084', pagina: 1 }), '?charla=c084');
   assert.equal(B.direccionCon({}), '');
 });
 

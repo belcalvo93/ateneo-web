@@ -67,28 +67,73 @@
     return L.ultimasCharlas(todas, todas.length, idsNuevas);
   }
 
-  function paginar(items, visibles) {
-    var todos = Array.isArray(items) ? items : [];
-    var n = typeof visibles === 'number' && visibles > 0 ? visibles : POR_PAGINA;
-    return { visibles: todos.slice(0, n), quedan: Math.max(0, todos.length - n) };
+  // ---- paginación numerada (C-04c) ----
+
+  // Número de página válido (entero ≥ 1) o 1.
+  function numeroDePagina(x) {
+    var n = typeof x === 'string' && /^\d+$/.test(x) ? Number(x) : x;
+    return Number.isInteger(n) && n >= 1 ? n : 1;
   }
 
-  function textoResultados(visibles, total) {
+  // Las charlas de una página (POR_PAGINA por página), con la página acotada a 1…total y el rango que muestra.
+  function paginaDe(charlas, pagina) {
+    var todas = Array.isArray(charlas) ? charlas : [];
+    var totalPaginas = Math.max(1, Math.ceil(todas.length / POR_PAGINA));
+    var actual = Math.min(numeroDePagina(pagina), totalPaginas);
+    var inicio = (actual - 1) * POR_PAGINA;
+    var visibles = todas.slice(inicio, inicio + POR_PAGINA);
+    return {
+      visibles: visibles, pagina: actual, totalPaginas: totalPaginas,
+      desde: visibles.length ? inicio + 1 : 0, hasta: inicio + visibles.length, total: todas.length
+    };
+  }
+
+  // Números de página estilo Mercado Libre: la primera, la última, la actual y sus vecinas (tres seguidas en los
+  // extremos) y «…» en los saltos; si el salto es de una sola página, se muestra ese número. Hasta 7, todas.
+  function numerosDePagina(actual, total) {
+    var t = Math.max(1, numeroDePagina(total));
+    var a = Math.min(numeroDePagina(actual), t);
+    var i;
+    var lista = [];
+    if (t <= 7) {
+      for (i = 1; i <= t; i++) lista.push(i);
+      return lista;
+    }
+    var desde = Math.max(1, Math.min(a - 1, t - 2));
+    var hasta = Math.min(t, Math.max(a + 1, 3));
+    var marcadas = [1, t];
+    for (i = desde; i <= hasta; i++) marcadas.push(i);
+    marcadas = marcadas.filter(function (n, k) { return marcadas.indexOf(n) === k; }).sort(function (x, y) { return x - y; });
+    marcadas.forEach(function (n, k) {
+      var anterior = marcadas[k - 1];
+      if (k > 0 && n - anterior === 2) lista.push(n - 1);
+      else if (k > 0 && n - anterior > 2) lista.push('…');
+      lista.push(n);
+    });
+    return lista;
+  }
+
+  // «Mostrando 25–48 de 187 charlas»; si entran en una página, «Mostrando 187 charlas» (singular para una).
+  function textoResultados(info) {
+    var total = esObjeto(info) && Number.isInteger(info.total) ? info.total : 0;
     var palabra = total === 1 ? 'charla' : 'charlas';
-    if (visibles < total) return 'Mostrando ' + visibles + ' de ' + total + ' ' + palabra;
+    if (esObjeto(info) && info.totalPaginas > 1) return 'Mostrando ' + info.desde + '–' + info.hasta + ' de ' + total + ' ' + palabra;
     return 'Mostrando ' + total + ' ' + palabra;
   }
 
-  // "?tema=geologia&charla=c084" -> { tema, charla }, solo con ids que existen.
-  function leerDireccion(search, idsTema, idsCharla) {
-    var r = { tema: null, charla: null };
+  // "?tema=geologia&pagina=2&charla=c084" -> { tema, charla, pagina }, solo con ids que existen. `alias` lleva
+  // el id de una charla unida a otra (data/correcciones.js, unir) al id de la que queda.
+  function leerDireccion(search, idsTema, idsCharla, alias) {
+    var r = { tema: null, charla: null, pagina: 1 };
     if (typeof search !== 'string' || search === '') return r;
     var params;
     try { params = new URLSearchParams(search.charAt(0) === '?' ? search.slice(1) : search); } catch (e) { return r; }
     var tema = params.get('tema');
     var charla = params.get('charla');
+    if (charla && esObjeto(alias) && typeof alias[charla] === 'string') charla = alias[charla];
     if (tema && Array.isArray(idsTema) && idsTema.indexOf(tema) !== -1) r.tema = tema;
     if (charla && Array.isArray(idsCharla) && idsCharla.indexOf(charla) !== -1) r.charla = charla;
+    r.pagina = numeroDePagina(params.get('pagina'));
     return r;
   }
 
@@ -99,11 +144,12 @@
     if (typeof searchActual === 'string' && searchActual !== '') {
       try {
         new URLSearchParams(searchActual.charAt(0) === '?' ? searchActual.slice(1) : searchActual).forEach(function (valor, clave) {
-          if (clave !== 'tema' && clave !== 'charla') otros.push(encodeURIComponent(clave) + '=' + encodeURIComponent(valor));
+          if (clave !== 'tema' && clave !== 'charla' && clave !== 'pagina') otros.push(encodeURIComponent(clave) + '=' + encodeURIComponent(valor));
         });
       } catch (e) { /* dirección ilegible: se arma de cero */ }
     }
     if (esObjeto(estado) && estado.tema) otros.push('tema=' + encodeURIComponent(estado.tema));
+    if (esObjeto(estado) && Number.isInteger(estado.pagina) && estado.pagina > 1) otros.push('pagina=' + estado.pagina);
     if (esObjeto(estado) && estado.charla) otros.push('charla=' + encodeURIComponent(estado.charla));
     return otros.length ? '?' + otros.join('&') : '';
   }
@@ -139,7 +185,8 @@
     opcionesDeChips: opcionesDeChips,
     filtrar: filtrar,
     ordenarPorFecha: ordenarPorFecha,
-    paginar: paginar,
+    paginaDe: paginaDe,
+    numerosDePagina: numerosDePagina,
     textoResultados: textoResultados,
     leerDireccion: leerDireccion,
     direccionCon: direccionCon,

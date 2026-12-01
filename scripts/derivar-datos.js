@@ -74,6 +74,10 @@ try {
   const listas = P.leerListas(jsonsListas);
   const mapaListas = listas.length > 0 ? P.temasPorVideo(listas, temas) : null;
   const archivoCruzado = clon(opcional('archivo-charlas.js', 'AAC_ARCHIVO_CHARLAS', {}));
+  // Duplicados confirmados (scripts/videos-duplicados.json, versionado): no se cuentan como videos fuera del catálogo.
+  const rutaDuplicados = path.join(__dirname, 'videos-duplicados.json');
+  const duplicados = fs.existsSync(rutaDuplicados) ? JSON.parse(fs.readFileSync(rutaDuplicados, 'utf8')) : {};
+  delete duplicados._nota;
 
   const r = regenerar({ borrador, temas, videos, previas, correcciones, nuevas, listas: mapaListas });
   const totalPartes = r.charlas.reduce((n, c) => n + c.partes.length, 0);
@@ -117,7 +121,8 @@ try {
       cambios: r.temas.cambios.map(conTitulo),
       sinLista: r.temas.sinLista.map(conTitulo),
       partesEnListasDistintas: r.temas.partesEnListasDistintas.map(conTitulo),
-      fuera: P.videosFueraDelCatalogo(listas, r.charlas, nuevas),
+      fuera: P.videosFueraDelCatalogo(listas, r.charlas, nuevas, duplicados),
+      duplicados: Object.keys(duplicados).map((video) => ({ video, de: duplicados[video].de, nota: duplicados[video].nota })),
       listasSinTema: mapaListas.listasSinTema,
       temasSinLista: mapaListas.temasSinLista,
       manuales: P.diferenciasManuales(r.charlas, nuevas, correcciones, mapaListas)

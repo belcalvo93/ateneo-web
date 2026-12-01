@@ -179,3 +179,60 @@ test('fecha: una fecha válida (corrección o archivo) quita la marca fecha de r
   const r2 = aplicarCorrecciones([], {}, [nueva], { c187: { fecha: '31/02/2026' } });
   assert.deepEqual(r2[0].revisar, ['fecha']); // fecha inválida: la marca queda
 });
+
+// ---- unión de charlas partidas y orden de partes (C-04c) ----
+
+const { redireccionesDeUniones } = require('../js/aplicar-correcciones.js');
+const URL_D = 'https://www.youtube.com/watch?v=DDDDDDDDDDD';
+const partida = () => [
+  { id: 'c010', titulo: 'Sismos', disertante: '[Disertante]', tema: ['geologia'], anio: 2024, partes: [parte(URL_A, 'p1')], revisar: ['disertante'] },
+  { id: 'c011', titulo: '[Título]', disertante: 'Ana Luna', tema: ['agua'], anio: 2023, fecha: '05/06/2023', partes: [parte(URL_B, 'p2')], revisar: ['titulo'], destacada: true },
+  { id: 'c012', titulo: 'Otra', disertante: 'X', tema: ['geologia'], anio: 2020, partes: [parte(URL_C, 'q1'), parte(URL_D, 'q2')], revisar: [] }
+];
+
+test('unir: la charla que queda suma las partes en el orden de la lista y las absorbidas desaparecen', () => {
+  const r = aplicarCorrecciones(partida(), { c010: { unir: ['c010', 'c011'] } }, []);
+  assert.deepEqual(r.map((c) => c.id), ['c010', 'c012']);
+  assert.deepEqual(r[0].partes.map((p) => p.titulo_original), ['p1', 'p2']);
+});
+
+test('unir: el orden de la lista manda aunque la parte 1 tenga el id más alto', () => {
+  const r = aplicarCorrecciones(partida(), { c010: { unir: ['c011', 'c010'] } }, []);
+  assert.deepEqual(r[0].partes.map((p) => p.titulo_original), ['p2', 'p1']);
+});
+
+test('unir: completa lo que falta con la absorbida (disertante, fecha), une temas y destacada, sin pisar lo que ya tiene', () => {
+  const c = aplicarCorrecciones(partida(), { c010: { unir: ['c010', 'c011'] } }, [])[0];
+  assert.equal(c.titulo, 'Sismos');
+  assert.equal(c.disertante, 'Ana Luna');
+  assert.equal(c.fecha, '05/06/2023');
+  assert.equal(c.anio, 2023);
+  assert.deepEqual(c.tema, ['geologia', 'agua']);
+  assert.equal(c.destacada, true);
+  assert.deepEqual(c.revisar, []); // disertante completado; la marca titulo de la absorbida no aplica (la que queda tiene título)
+});
+
+test('unir: las demás correcciones de la que queda se aplican sobre la ficha ya unida (partes numeradas de nuevo)', () => {
+  const r = aplicarCorrecciones(partida(), { c010: { unir: ['c010', 'c011'], titulo: 'Sismos en Mendoza', partes: { 2: { url: URL_D } } } }, []);
+  assert.equal(r[0].titulo, 'Sismos en Mendoza');
+  assert.equal(r[0].partes[1].url, URL_D);
+});
+
+test('unir: una unión inválida (id inexistente o sin la clave) se ignora sin romper', () => {
+  assert.deepEqual(aplicarCorrecciones(partida(), { c010: { unir: ['c010', 'c999'] } }, []).map((c) => c.id), ['c010', 'c011', 'c012']);
+  assert.deepEqual(aplicarCorrecciones(partida(), { c010: { unir: ['c011', 'c012'] } }, []).map((c) => c.id), ['c010', 'c011', 'c012']);
+});
+
+test('orden_partes: reordena las partes de la charla (y se aplica antes de unir)', () => {
+  const r1 = aplicarCorrecciones(partida(), { c012: { orden_partes: [2, 1] } }, []);
+  assert.deepEqual(r1[2].partes.map((p) => p.titulo_original), ['q2', 'q1']);
+  const r2 = aplicarCorrecciones(partida(), { c010: { unir: ['c010', 'c012'] }, c012: { orden_partes: [2, 1] } }, []);
+  assert.deepEqual(r2[0].partes.map((p) => p.titulo_original), ['p1', 'q2', 'q1']);
+  const r3 = aplicarCorrecciones(partida(), { c012: { orden_partes: [1, 1] } }, []); // no es una permutación: se ignora
+  assert.deepEqual(r3[2].partes.map((p) => p.titulo_original), ['q1', 'q2']);
+});
+
+test('redireccionesDeUniones: id absorbido → id que queda, solo de uniones válidas', () => {
+  assert.deepEqual(redireccionesDeUniones({ c010: { unir: ['c011', 'c010'] }, c020: { unir: ['c020'] }, c030: { unir: 'c031' } }), { c011: 'c010' });
+  assert.deepEqual(redireccionesDeUniones(null), {});
+});

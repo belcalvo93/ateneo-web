@@ -7,7 +7,7 @@
 > ## ✅ Roadmap validado tras la reunión del 11/11/2026
 > El Ateneo validó los mockups, las secciones y la plataforma (web de la UTN FRM, WordPress + Elementor; Google Sites descartado). El 16/11/2026 Agustina confirmó las 8 categorías de la videoteca y avisó que sumará 2 más. Fuente: reunión con el Ateneo del 11/11/2026 y documentos entregados por el Ateneo, `docs/PRD.md` v1.2 y `knowledge-base/09_decisiones_y_supuestos.md` (DD-13 a DD-20).
 >
-> - **C-01 a C-04b están cerrados** (incluidos C-02b, C-02c, C-03b y C-03c). Los temas salen de las listas de reproducción del canal (`npm run temas`). Sigue **C-05** (`responsive-a11y-carga-completa`).
+> - **C-01 a C-04d están cerrados** (incluidos C-02b, C-02c, C-03b y C-03c). Los temas salen de las listas de reproducción del canal (`npm run temas`). Sigue **C-05** (`responsive-a11y-carga-completa`).
 > - **C-03 a C-06 ya no están sujetos a validación**: se pueden proponer respetando las dependencias.
 > - **Pendientes externos que no bloquean**: los nombres de las 2 categorías nuevas (no aparecieron en las listas de reproducción: `data/temas.js` sigue con 8), el enlace de Instagram (placeholder; el del Canal de Difusión de WhatsApp ya está, DD-14), y el alta de Belén como editora en la web de la FRM (afecta C-06).
 > - **Privacidad**: el repo es público. El listado interno de miembros del Ateneo nunca se copia ni se commitea, ni ningún correo o teléfono personal (DD-17).
@@ -252,6 +252,20 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
 - **Governance**: MEDIO
 - **Leer antes**: `openspec/changes/archive/2026-12-01-c-04b-temas-desde-playlists/`
 
+### [C-04c] `paginacion-y-titulos`
+- **Estado**: `[x]` completado y archivado (2026-12-01)
+- **Scope**: paginación numerada estilo Mercado Libre (24 por página, `?pagina=`, «Atrás» del navegador, versión compacta en celular) en lugar de «Ver más charlas». Títulos prolijos, disertantes y fechas revisados por la autora, en `data/correcciones.js`. Unión de charlas partidas (`unir`, `orden_partes`; 19 fichas absorbidas, y sus ids viejos llevan a la ficha unida). Reporte del archivo viejo sin las dudas ya resueltas, y duplicado confirmado de Drovandi. TDD.
+- **Dependencias**: `C-04b`
+- **Governance**: MEDIO
+- **Leer antes**: `openspec/changes/archive/2026-12-01-c-04c-paginacion-y-titulos/`
+
+### [C-04d] `foco-al-subir`
+- **Estado**: `[x]` completado y archivado (2026-12-01)
+- **Scope**: «Saltar al contenido» visible solo con foco de teclado; «Subir» deja el foco al principio de la sección.
+- **Dependencias**: —
+- **Governance**: BAJO
+- **Leer antes**: `openspec/changes/archive/2026-12-01-c-04d-foco-al-subir/`
+
 ### [C-05] `responsive-a11y-carga-completa`
 - **Estado**: `[ ]` pendiente — **validado el 11/11**
 - **Scope**:
@@ -305,6 +319,8 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
 | C-02c | `contador-proxima-charla` | 2 | C-02b | BAJO | `[x]` | Cerrado |
 | C-04 | `videoteca` | 2 | C-02, C-03b | MEDIO | `[x]` | Cerrado |
 | C-04b | `temas-desde-playlists` | 2 | C-04 | MEDIO | `[x]` | Cerrado |
+| C-04c | `paginacion-y-titulos` | 2 | C-04b | MEDIO | `[x]` | Cerrado |
+| C-04d | `foco-al-subir` | 2 | — | BAJO | `[x]` | Cerrado |
 | C-05 | `responsive-a11y-carga-completa` | 3 | C-03, C-04 | MEDIO | `[ ]` | Validado 11/11 |
 | C-06 | `integracion-y-guia` | 3 | C-05 | ALTO | `[ ]` | Validado 11/11 |
 

@@ -262,7 +262,23 @@
 .aac-web .compartida h2 { margin-bottom: var(--esp-5); }
 .aac-web .sin-resultados { padding: var(--esp-5) 0; border-top: var(--filete); }
 .aac-web .sin-resultados p { margin: 0 0 var(--esp-4); max-width: var(--ancho-lectura); }
-.aac-web .ver-mas { justify-content: center; }
+/* Paginación numerada (C-04c). En celular, compacta: «‹ Anterior · Página N de M · Siguiente ›»;
+   desde 720 px, con los números. Lo oculto va con display: none, así no recibe el foco. */
+.aac-web .paginacion { display: flex; justify-content: center; }
+.aac-web .paginacion-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--esp-2); }
+.aac-web .paginacion-lista li { display: flex; }
+.aac-web .pag { display: inline-flex; align-items: center; justify-content: center; min-width: var(--objetivo-minimo); min-height: var(--objetivo-minimo); padding: var(--esp-2) var(--esp-3); border-radius: var(--radio-chico); font: 700 var(--texto-chico)/1.2 var(--fuente-texto); font-variant-numeric: tabular-nums; color: var(--aac-azul); text-decoration: none; transition: background var(--transicion), color var(--transicion); }
+.aac-web a.pag:hover { background: var(--aac-celeste); color: var(--aac-azul-hover); }
+.aac-web .pag[aria-current="page"] { background: var(--aac-azul); color: var(--utn-blanco); }
+.aac-web .pag[aria-disabled="true"] { color: var(--texto-suave); cursor: default; }
+.aac-web .pag-salto { display: inline-flex; align-items: center; min-height: var(--objetivo-minimo); padding: 0 var(--esp-1); color: var(--texto-suave); }
+.aac-web .pag-resumen { display: inline-flex; align-items: center; min-height: var(--objetivo-minimo); padding: 0 var(--esp-2); color: var(--texto); font-variant-numeric: tabular-nums; }
+.aac-web .paginacion-lista .pag-item-numero { display: none; }
+/* Celular: una sola fila, con menos aire a los costados de cada control (siguen midiendo 44 px de alto y ancho). */
+.aac-web .paginacion-lista { flex-wrap: nowrap; gap: var(--esp-1); }
+.aac-web .pag-extremo { padding-inline: var(--esp-2); }
+.aac-web .resultados:focus { outline: none; } /* destino del foco al cambiar de página; el contador se lee igual */
+.aac-web .resultados:focus-visible { outline: var(--foco); box-shadow: var(--foco-contorno); outline-offset: 4px; border-radius: var(--radio-chico); }
 /* Botones de las partes: debajo de la zona enlazada de la tarjeta y por encima de su enlace extendido */
 .aac-web .partes { position: relative; z-index: 1; list-style: none; margin: var(--esp-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--esp-2); }
 .aac-web .btn-parte { display: inline-flex; align-items: center; min-height: var(--objetivo-minimo); padding: var(--esp-1) var(--esp-3); border-radius: var(--radio-chico); background: var(--aac-celeste); color: var(--aac-azul); font: 700 var(--texto-chico)/1.2 var(--fuente-texto); text-decoration: none; transition: background var(--transicion); }
@@ -370,6 +386,10 @@
 
 /* ===== Pantallas más anchas ===== */
 @media (min-width: 720px) {
+  .aac-web .paginacion-lista { flex-wrap: wrap; gap: var(--esp-2); }
+  .aac-web .pag-extremo { padding-inline: var(--esp-3); }
+  .aac-web .paginacion-lista .pag-item-numero { display: flex; }
+  .aac-web .paginacion-lista .pag-item-resumen { display: none; }
   .aac-web .nav img { height: 72px; }
   .aac-web .nav nav { flex: 0 1 auto; }
   .aac-web .nav ul { flex-direction: row; gap: var(--esp-2) var(--esp-5); padding-bottom: 0; }

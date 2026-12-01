@@ -13,7 +13,7 @@ const ARCHIVO_SITIO = 'data/sitio.js';
 const CAMPOS_TEMA = ['id', 'nombre', 'etiqueta', 'playlist_url', 'gancho'];
 const CAMPOS_CHARLA = ['id', 'titulo', 'disertante', 'tema', 'anio', 'partes', 'revisar', 'destacada'];
 const ARCHIVO_CRUZADO = 'data/archivo-charlas.js';
-const CAMPOS_CORRECCION = ['titulo', 'disertante', 'tema', 'anio', 'fecha', 'destacada', 'confirmados', 'partes'];
+const CAMPOS_CORRECCION = ['titulo', 'disertante', 'tema', 'anio', 'fecha', 'destacada', 'confirmados', 'partes', 'unir', 'orden_partes'];
 const CAMPOS_CRUZADO = ['fecha', 'disertante', 'titulo'];
 const MARCAS_REVISAR = ['titulo', 'disertante', 'vistas', 'partes', 'fecha'];
 
@@ -26,6 +26,17 @@ function problemaDeTema(tema, idsTema, aceptaTexto) {
   const desconocido = tema.find((t) => !idsTema.has(t));
   if (desconocido !== undefined) return 'el tema "' + desconocido + '" no existe en data/temas.js';
   if (new Set(tema).size !== tema.length) return 'tiene un tema repetido';
+  return null;
+}
+// Problema de una unión (unir: [ids en el orden de las partes]) o null si está bien en su forma.
+function problemaDeUnion(clave, unir, idsCharla) {
+  if (!Array.isArray(unir) || unir.length < 2 || unir.some((x) => typeof x !== 'string')) return 'tiene que ser una lista de al menos dos ids de charla, por ejemplo ["c051", "c052"]';
+  if (new Set(unir).size !== unir.length) return 'tiene un id repetido';
+  if (!unir.includes(clave)) return 'tiene que incluir a ' + clave + ' (la charla que queda)';
+  const falta = unir.find((x) => !idsCharla.has(x));
+  if (falta !== undefined) return 'la charla ' + falta + ' no existe';
+  const numero = (x) => Number(x.replace(/\D/g, ''));
+  if (unir.some((x) => numero(x) < numero(clave))) return 'la unión va en el id más bajo del grupo';
   return null;
 }
 const listaDeTemas = (tema) => (typeof tema === 'string' ? [tema] : Array.isArray(tema) ? tema : []);
@@ -178,6 +189,18 @@ function validar(datos, opciones) {
   if (corr !== undefined && !esObjeto(corr)) {
     errC(null, null, 'AAC_CORRECCIONES', 'tiene que ser un objeto con una entrada por charla (puede estar vacío: {})');
   } else if (esObjeto(corr)) {
+    // Uniones (C-04c): qué charla absorbe a cuál y cuántas partes tiene la ficha unida.
+    const partesPropias = new Map(partesPorCharla); // antes de unir (para orden_partes)
+    const absorbidaPor = new Map();
+    const unidaEn = new Map(); // id -> clave de la primera unión válida que lo incluye
+    for (const id of Object.keys(corr)) {
+      const u = esObjeto(corr[id]) ? corr[id].unir : undefined;
+      if (!Array.isArray(u) || problemaDeUnion(id, u, idsCharla) !== null) continue;
+      if (u.some((x) => unidaEn.has(x))) continue; // la repetida la informa el control de unir
+      for (const x of u) unidaEn.set(x, id);
+      for (const x of u) if (x !== id) absorbidaPor.set(x, id);
+      partesPorCharla.set(id, u.reduce((n, x) => n + (partesPorCharla.get(x) || 0), 0));
+    }
     for (const id of Object.keys(corr)) {
       const c = corr[id];
       if (!idsCharla.has(id)) {
@@ -186,6 +209,10 @@ function validar(datos, opciones) {
       }
       if (!esObjeto(c)) {
         errC(id, null, 'charla', 'cada corrección tiene que ser un objeto con los campos a corregir');
+        continue;
+      }
+      if (absorbidaPor.has(id) && Object.keys(c).some((k) => k !== 'orden_partes')) {
+        errC(id, null, 'charla', 'la charla ' + id + ' está unida a ' + absorbidaPor.get(id) + ': sus correcciones van en ' + absorbidaPor.get(id));
         continue;
       }
       for (const k of Object.keys(c)) {
@@ -211,6 +238,15 @@ function validar(datos, opciones) {
           if (!Array.isArray(c.confirmados) || c.confirmados.some((m) => !MARCAS_REVISAR.includes(m))) {
             e('tiene que ser una lista con nombres entre comillas de: ' + MARCAS_REVISAR.join(', '));
           }
+        } else if (k === 'unir') {
+          const problema = problemaDeUnion(id, c.unir, idsCharla);
+          if (problema) e(problema);
+          else if (unidaEn.get(id) !== id || c.unir.some((x) => unidaEn.get(x) !== id)) e('alguna de estas charlas ya está en otra unión');
+        } else if (k === 'orden_partes') {
+          const cantidad = partesPropias.get(id) || 0;
+          const o = c.orden_partes;
+          const ok = Array.isArray(o) && o.length === cantidad && o.every((n) => Number.isInteger(n) && n >= 1 && n <= cantidad) && new Set(o).size === cantidad;
+          if (!ok) e('tiene que ser una lista con los números de las ' + cantidad + ' partes en el orden nuevo, por ejemplo [2, 1]');
         } else if (k === 'partes') {
           if (!esObjeto(c.partes)) {
             e('tiene que ser un objeto { número de parte: { url: … } }');

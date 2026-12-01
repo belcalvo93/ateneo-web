@@ -5,8 +5,11 @@
 
   - Chips: un botón por tema de data/temas.js (más «Todos los temas»), con aria-pressed. Elegir uno cambia ?tema=.
   - Buscador: filtra mientras se escribe; el contador (aria-live) se actualiza cuando se deja de escribir.
-  - «Ver más charlas» agrega 24 y lleva el foco a la primera nueva.
-  - ?charla=<id> muestra esa charla destacada arriba, con el foco en su título.
+  - Paginación numerada (C-04c): 24 por página, «‹ Anterior», números con «…» y «Siguiente ›» (en celular,
+    «Página N de M»). La página queda en ?pagina= (pushState: «Atrás» vuelve a la anterior); al cambiar de página,
+    la vista y el foco van al contador de resultados.
+  - ?charla=<id> muestra esa charla destacada arriba, con el foco en su título. El id de una charla unida a otra
+    (data/correcciones.js, unir) lleva a la ficha unida.
   - Todo texto con textContent. Si faltan los datos, queda el aviso escrito en el HTML con el canal de YouTube.
 
   Necesita cargados antes: los datos, js/aplicar-correcciones.js, js/portada-logica.js, js/buscador.js y js/ficha.js.
@@ -49,11 +52,15 @@
     var etiquetas = {};
     L.conteoPorTema(temas, []).forEach(function (t) { etiquetas[t.id] = t.etiqueta; });
 
-    var direccion = B.leerDireccion(window.location.search,
-      temas.map(function (t) { return t.id; }),
-      charlas.map(function (c) { return c.id; }));
+    var alias = typeof combinar.redirecciones === 'function' ? combinar.redirecciones(window.AAC_CORRECCIONES) : null;
+    function leer() {
+      return B.leerDireccion(window.location.search,
+        temas.map(function (t) { return t.id; }),
+        charlas.map(function (c) { return c.id; }), alias);
+    }
+    var direccion = leer();
 
-    var estado = { tema: direccion.tema, busqueda: '', visibles: B.POR_PAGINA, charla: direccion.charla };
+    var estado = { tema: direccion.tema, busqueda: '', pagina: direccion.pagina, charla: direccion.charla };
 
     var nodos = {
       buscar: buscar('buscar'),
@@ -64,7 +71,7 @@
       sinResultados: buscar('sin-resultados'),
       sinResultadosTexto: buscar('sin-resultados-texto'),
       limpiar: buscar('limpiar'),
-      verMas: buscar('ver-mas'),
+      paginacion: buscar('paginacion'),
       compartida: buscar('compartida'),
       compartidaFicha: buscar('compartida-ficha'),
       verTodas: buscar('ver-todas'),
@@ -75,10 +82,18 @@
       return window.AAC_ficha(charla, { etiquetasDeTema: etiquetas, partes: B.nombresDePartes(charla) });
     }
 
-    function actualizarDireccion() {
+    function direccionDe(pagina) {
+      return window.location.pathname + B.direccionCon({ tema: estado.tema, pagina: pagina, charla: estado.charla }, window.location.search);
+    }
+    // empujar: una entrada nueva en el historial (cambio de página); si no, se reemplaza la actual.
+    function actualizarDireccion(empujar) {
       if (!window.history || typeof window.history.replaceState !== 'function') return;
-      var nueva = window.location.pathname + B.direccionCon({ tema: estado.tema, charla: estado.charla }, window.location.search) + window.location.hash;
-      try { window.history.replaceState(null, '', nueva); } catch (e) { /* algunos anfitriones lo bloquean: no es grave */ }
+      var nueva = direccionDe(estado.pagina) + window.location.hash;
+      if (nueva === window.location.pathname + window.location.search + window.location.hash) return;
+      try {
+        if (empujar) window.history.pushState(null, '', nueva);
+        else window.history.replaceState(null, '', nueva);
+      } catch (e) { /* algunos anfitriones lo bloquean: no es grave */ }
     }
 
     // ---- chips ----
@@ -91,7 +106,7 @@
         b.setAttribute('aria-pressed', String((estado.tema || null) === op.id));
         b.addEventListener('click', function () {
           estado.tema = op.id;
-          estado.visibles = B.POR_PAGINA;
+          estado.pagina = 1;
           Array.prototype.forEach.call(nodos.chips.children, function (otro) {
             otro.setAttribute('aria-pressed', String(otro === b));
           });
@@ -126,19 +141,77 @@
       else esperaAnuncio = setTimeout(function () { nodos.resultados.textContent = texto; }, ESPERA_ANUNCIO);
     }
 
-    function dibujarLista(enseguida, desde) {
+    // ---- paginación ----
+    function irAPagina(n) {
+      estado.pagina = n;
+      actualizarDireccion(true);
+      dibujarLista(true);
+      irAResultados();
+    }
+    // Salto instantáneo (no suave): un desplazamiento largo se cortaba al cargar las miniaturas de la página nueva.
+    function irAResultados() {
+      nodos.resultados.scrollIntoView({ block: 'start' });
+      nodos.resultados.focus({ preventScroll: true });
+    }
+    // Un enlace real (se puede abrir en otra pestaña o copiar); con un clic común se dibuja sin recargar.
+    function enlaceDePagina(n, texto, clase, etiqueta) {
+      var a = crear('a', 'pag ' + clase, texto);
+      a.href = direccionDe(n);
+      if (etiqueta) a.setAttribute('aria-label', etiqueta);
+      a.addEventListener('click', function (evento) {
+        if (evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+        evento.preventDefault();
+        irAPagina(n);
+      });
+      return a;
+    }
+    function extremo(n, activo, texto, etiqueta) {
+      if (activo) return enlaceDePagina(n, texto, 'pag-extremo', etiqueta);
+      var s = crear('span', 'pag pag-extremo', texto);
+      s.setAttribute('aria-disabled', 'true');
+      return s;
+    }
+    function dibujarPaginacion(info) {
+      vaciar(nodos.paginacion);
+      nodos.paginacion.hidden = info.totalPaginas <= 1;
+      if (info.totalPaginas <= 1) return;
+      var ul = crear('ul', 'paginacion-lista');
+      var agregar = function (nodo, clase) {
+        var li = crear('li', clase || '');
+        li.appendChild(nodo);
+        ul.appendChild(li);
+      };
+      agregar(extremo(info.pagina - 1, info.pagina > 1, '‹ Anterior', 'Página anterior'));
+      B.numerosDePagina(info.pagina, info.totalPaginas).forEach(function (n) {
+        if (n === '…') {
+          var salto = crear('span', 'pag-salto', '…');
+          salto.setAttribute('aria-hidden', 'true');
+          agregar(salto, 'pag-item-numero');
+        } else if (n === info.pagina) {
+          var actual = crear('span', 'pag pag-numero', String(n));
+          actual.setAttribute('aria-current', 'page');
+          actual.setAttribute('aria-label', 'Página ' + n + ', la actual');
+          agregar(actual, 'pag-item-numero');
+        } else {
+          agregar(enlaceDePagina(n, String(n), 'pag-numero', 'Página ' + n), 'pag-item-numero');
+        }
+      });
+      agregar(crear('span', 'pag-resumen', 'Página ' + info.pagina + ' de ' + info.totalPaginas), 'pag-item-resumen');
+      agregar(extremo(info.pagina + 1, info.pagina < info.totalPaginas, 'Siguiente ›', 'Página siguiente'));
+      nodos.paginacion.appendChild(ul);
+    }
+
+    function dibujarLista(enseguida) {
       var resultado = B.filtrar(charlas, { tema: estado.tema, busqueda: estado.busqueda });
-      var pagina = B.paginar(resultado, estado.visibles);
-      var inicio = typeof desde === 'number' ? desde : 0;
-      if (inicio === 0) vaciar(nodos.lista);
-      var primeraNueva = null;
-      pagina.visibles.slice(inicio).forEach(function (charla) {
+      var pagina = B.paginaDe(resultado, estado.pagina);
+      estado.pagina = pagina.pagina; // acotada a las páginas que hay
+      vaciar(nodos.lista);
+      pagina.visibles.forEach(function (charla) {
         var tarjeta = ficha(charla);
         if (!tarjeta) return;
         var li = crear('li');
         li.appendChild(tarjeta);
         nodos.lista.appendChild(li);
-        if (!primeraNueva) primeraNueva = tarjeta;
       });
 
       dibujarPlaylist();
@@ -152,10 +225,8 @@
           (tema ? ' en ' + (L.textoVisible(tema.etiqueta) || tema.id) : '') +
           '. Probá con otra palabra o mirá todas las charlas.';
       }
-      nodos.verMas.hidden = pagina.quedan === 0;
-      if (pagina.quedan > 0) nodos.verMas.textContent = 'Ver más charlas (quedan ' + pagina.quedan + ')';
-      anunciar(B.textoResultados(pagina.visibles.length, resultado.length), enseguida);
-      return primeraNueva;
+      dibujarPaginacion(pagina);
+      anunciar(B.textoResultados(pagina), enseguida);
     }
 
     // ---- charla compartida ----
@@ -175,26 +246,29 @@
     // ---- eventos ----
     nodos.buscar.addEventListener('input', function () {
       estado.busqueda = nodos.buscar.value;
-      estado.visibles = B.POR_PAGINA;
+      estado.pagina = 1;
+      actualizarDireccion(false);
       dibujarLista(false);
     });
     nodos.limpiar.addEventListener('click', function () {
       estado.busqueda = '';
       estado.tema = null;
-      estado.visibles = B.POR_PAGINA;
+      estado.pagina = 1;
       nodos.buscar.value = '';
       dibujarChips();
       actualizarDireccion();
       dibujarLista(true);
       nodos.buscar.focus();
     });
-    nodos.verMas.addEventListener('click', function () {
-      var antes = estado.visibles;
-      estado.visibles += B.POR_PAGINA;
-      var primera = dibujarLista(true, antes);
-      var enlace = primera ? primera.querySelector('a') : null;
-      if (enlace) enlace.focus();
-      else nodos.lista.focus();
+    // «Atrás» y «Adelante» del navegador: se vuelve a leer la dirección y se dibuja sin recargar.
+    window.addEventListener('popstate', function () {
+      var d = leer();
+      estado.tema = d.tema;
+      estado.pagina = d.pagina;
+      estado.charla = d.charla;
+      dibujarChips();
+      dibujarLista(true);
+      dibujarCompartida();
     });
     nodos.verTodas.addEventListener('click', function (evento) {
       evento.preventDefault();
@@ -207,10 +281,11 @@
     // ---- arranque ----
     nodos.respaldo.hidden = true;
     raiz.hidden = false;
-    // Si la dirección traía un tema o una charla que no existen, se quitan (la página se ve completa).
-    if (B.direccionCon(direccion, window.location.search) !== window.location.search) actualizarDireccion();
+    nodos.resultados.setAttribute('tabindex', '-1'); // destino del foco al cambiar de página
     dibujarChips();
     dibujarLista(true);
+    // Si la dirección traía un tema, una página o una charla que no existen (o un id unido a otro), se corrige.
+    actualizarDireccion(false);
     var compartida = dibujarCompartida();
     if (compartida) {
       var titulo = compartida.querySelector('.enlace-tarjeta') || compartida.querySelector('h3');

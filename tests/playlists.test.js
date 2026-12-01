@@ -123,3 +123,19 @@ test('generarReporteTemas: arma las secciones con conteo y "(ninguna)" si están
   assert.match(md, /## Videos de las listas fuera del catálogo \(0\)\n\n\(ninguna\)/);
   assert.match(md, /## Temas sin lista \(1\)\n\n- historia/);
 });
+
+// ---- duplicados confirmados (C-04c) ----
+
+test('videosFueraDelCatalogo: un duplicado confirmado no se lista como fuera del catálogo', () => {
+  const listas = P.leerListas([json('PLgeo', 'G', ['g1', 'f1', 'd1'])]);
+  const r = P.videosFueraDelCatalogo(listas, [charla('c1', ['geologia'], ['g1'])], [], { [V('d1')]: { de: V('g1') } });
+  assert.deepEqual(r.map((x) => x.video), [V('f1')]);
+});
+
+test('generarReporteTemas: lista los duplicados confirmados aparte', () => {
+  const md = P.generarReporteTemas({
+    listas: [], cambios: [], sinLista: [], fuera: [], listasSinTema: [], temasSinLista: [], partesEnListasDistintas: [], manuales: [],
+    duplicados: [{ video: 'Vi2VE0YvU_0', de: 'uENlo4ECGUM', nota: 'repetido, no listado' }]
+  });
+  assert.match(md, /## Duplicados confirmados \(1\)\n\n- Vi2VE0YvU_0 · duplicado confirmado de uENlo4ECGUM \(repetido, no listado\): no se suma/);
+});
