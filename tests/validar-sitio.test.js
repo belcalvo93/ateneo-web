@@ -27,7 +27,7 @@ function datosValidos() {
   return {
     temas: [{ id: 'geologia', nombre: 'Geología', etiqueta: 'Geología', playlist_url: null }],
     charlas: [{
-      id: 'c001', titulo: 'Litio', disertante: 'Dra Ana Luna', tema: 'geologia', anio: 2024,
+      id: 'c001', titulo: 'Litio', disertante: 'Dra Ana Luna', tema: ['geologia'], anio: 2024,
       partes: [{ duracion: '1:10:57', url: YT, vistas: 5, titulo_original: 'Litio - Dra Ana Luna' }],
       revisar: []
     }],

@@ -14,12 +14,12 @@ function datosValidos() {
     ],
     charlas: [
       {
-        id: 'c001', titulo: 'Litio', disertante: 'Dra Ana Luna', tema: 'geologia', anio: 2024,
+        id: 'c001', titulo: 'Litio', disertante: 'Dra Ana Luna', tema: ['geologia'], anio: 2024,
         partes: [{ duracion: '1:10:57', url: YT, vistas: 5, titulo_original: 'Litio - Dra Ana Luna' }],
         revisar: []
       },
       {
-        id: 'c002', titulo: 'Redes', disertante: 'Dr Juan Paz', tema: 'ia-tecnologia', anio: 2017,
+        id: 'c002', titulo: 'Redes', disertante: 'Dr Juan Paz', tema: ['ia-tecnologia'], anio: 2017,
         partes: [
           { duracion: '31:40', url: 'https://youtu.be/dQw4w9WgXcQ?t=5', vistas: null, titulo_original: 'Redes - Dr Juan Paz parte 1' },
           { duracion: '9:05', url: null, vistas: 0, titulo_original: 'Redes - Dr Juan Paz parte 2' }
@@ -48,7 +48,7 @@ test('validar: datos correctos no dan errores ni avisos de placeholder ni de rev
 
 test('validar: tema inexistente informa charla y tema', () => {
   const d = datosValidos();
-  d.charlas[0].tema = 'quimica';
+  d.charlas[0].tema = ['quimica'];
   const e = errores(d);
   assert.equal(e.length, 1);
   assert.deepEqual(campos(e), [['c001', null, 'tema']]);
@@ -229,4 +229,23 @@ test('validar: un error siempre da fallo, con o sin modo estricto', () => {
   d.charlas[0].tema = 'x';
   assert.equal(validar(d, OPC).fallo, true);
   assert.equal(validar(d, { ...OPC, estricto: true }).fallo, true);
+});
+
+// ---- tema como lista (C-04b) ----
+
+test('validar: en el catálogo, tema tiene que ser una lista no vacía sin repetidos de temas existentes', () => {
+  for (const malo of ['geologia', [], ['geologia', 'geologia'], ['geologia', 'quimica'], [5]]) {
+    const d = datosValidos();
+    d.charlas[0].tema = malo;
+    assert.deepEqual(campos(errores(d)), [['c001', null, 'tema']], JSON.stringify(malo));
+  }
+});
+
+test('validar: una charla con dos temas es válida y cuenta en los dos (ningún tema queda vacío)', () => {
+  const d = datosValidos();
+  d.charlas[1].tema = ['geologia', 'ia-tecnologia'];
+  d.charlas[0].tema = ['geologia'];
+  const r = validar(d, OPC);
+  assert.deepEqual(r.errores, []);
+  assert.deepEqual(r.avisos.filter((a) => a.tipo === 'tema-vacio'), []);
 });

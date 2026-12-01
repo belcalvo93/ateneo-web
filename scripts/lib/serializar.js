@@ -17,7 +17,8 @@ ${foto}
   AÑO APROXIMADO: el campo "anio" sale de «hace X años» al 06/11/2026, así que es aproximado.
   Se corrige en data/correcciones.js cuando el Ateneo confirme la fecha real.
 
-  Cada charla tiene: id, titulo, disertante, tema (id de data/temas.js), anio, partes y revisar.
+  Cada charla tiene: id, titulo, disertante, tema (lista de ids de data/temas.js: sale de las listas de reproducción
+  del canal con  npm run temas; si una charla no está en ninguna lista, conserva el que tenía), anio, partes y revisar.
   - Lo que está entre corchetes, como [Título] o [Disertante], es un dato que falta completar.
   - "revisar" lista los campos dudosos hasta que se confirmen o corrijan en data/correcciones.js.
   - "url" en null = esa parte todavía no tiene enlace de YouTube.

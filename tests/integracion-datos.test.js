@@ -16,11 +16,14 @@ const temas = clon(cargarArchivoDeDatos(path.join(raiz, 'data', 'temas.js'), 'AA
 const proxima = clon(cargarArchivoDeDatos(path.join(raiz, 'data', 'proxima-charla.js'), 'AAC_PROXIMA_CHARLA'));
 const versionadas = clon(cargarArchivoDeDatos(path.join(raiz, 'data', 'charlas.js'), 'AAC_CHARLAS'));
 
+// Conteos del borrador (derivación sin listas ni catálogo previo) y del catálogo versionado, con los temas de las
+// listas de reproducción (C-04b, 01/12/2026: 9 charlas cambiaron de tema).
+const PORTEMA_LISTAS = { geologia: 34, 'ia-tecnologia': 27, 'agua-ambiente': 26, 'neurociencia-salud': 27, 'historia-cultura': 21, 'espacio-astronomia': 18, 'fisica-matematica': 17, 'ingenieria-sismos': 16 };
 const PORTEMA = { geologia: 35, 'ia-tecnologia': 30, 'agua-ambiente': 27, 'neurociencia-salud': 26, 'historia-cultura': 19, 'espacio-astronomia': 17, 'fisica-matematica': 17, 'ingenieria-sismos': 15 };
 
 function conteoPorTema(charlas) {
   const n = {};
-  for (const c of charlas) n[c.tema] = (n[c.tema] || 0) + 1;
+  for (const c of charlas) for (const t of c.tema) n[t] = (n[t] || 0) + 1;
   return n;
 }
 const titulosOriginales = (charlas) => charlas.flatMap((c) => c.partes.map((p) => p.titulo_original)).sort();
@@ -61,31 +64,38 @@ test('derivación real: los disertantes automáticos son pocos y ninguno lleva t
 test('data/*.js versionados: mismas charlas y partes que el borrador y pasan el validador normal', () => {
   assert.equal(versionadas.length, 186);
   assert.equal(versionadas.reduce((n, c) => n + c.partes.length, 0), 310);
-  assert.deepEqual(conteoPorTema(versionadas), PORTEMA);
+  assert.deepEqual(conteoPorTema(versionadas), PORTEMA_LISTAS);
   assert.deepEqual(titulosOriginales(versionadas), borrador.charlas.flatMap((c) => c.videos.map((v) => v.titulo_original)).sort());
   const r = validar({ temas, charlas: versionadas, proxima });
   assert.deepEqual(r.errores, []);
   assert.equal(r.fallo, false);
 });
 
-test('data/temas.js: 8 temas con ids únicos y nombres iguales a los del borrador', () => {
+test('data/temas.js: 8 temas con ids únicos, cada uno con su lista de reproducción, y todos los del borrador se encuentran', () => {
+  const { idDeLista } = require('../scripts/lib/playlists.js');
   assert.equal(temas.length, 8);
   assert.equal(new Set(temas.map((t) => t.id)).size, 8);
-  assert.deepEqual(temas.map((t) => t.nombre).sort(), [...borrador.temas].sort());
+  const listas = temas.map((t) => idDeLista(t.playlist_url));
+  assert.ok(listas.every(Boolean), 'todos los temas tienen playlist_url');
+  assert.equal(new Set(listas).size, 8);
+  assert.equal(temas.find((t) => t.id === 'ingenieria-sismos').nombre, 'Sismos, infraestructura y urbanismo');
+  const ids = new Set(derivar(borrador, temas).flatMap((c) => c.tema));
+  assert.equal(ids.size, 8);
 });
 
 test('data/correcciones.js y data/charlas-nuevas.js: cargan bien, no tocan el catálogo generado y la vista combinada es válida', () => {
   const { aplicarCorrecciones } = require('../js/aplicar-correcciones.js');
   const correcciones = clon(cargarArchivoDeDatos(path.join(raiz, 'data', 'correcciones.js'), 'AAC_CORRECCIONES'));
   const nuevas = clon(cargarArchivoDeDatos(path.join(raiz, 'data', 'charlas-nuevas.js'), 'AAC_CHARLAS_NUEVAS'));
-  assert.deepEqual(nuevas, []);
-  // Sin correcciones, la vista combinada es el catálogo generado tal cual.
-  assert.deepEqual(aplicarCorrecciones(versionadas, {}, nuevas), versionadas);
+  assert.deepEqual(nuevas.map((c) => [c.id, c.revisar]), [['c187', ['fecha']]]);
+  // Sin correcciones ni nuevas, la vista combinada es el catálogo generado tal cual.
+  assert.deepEqual(aplicarCorrecciones(versionadas, {}, []), versionadas);
   // Con las correcciones reales: mismas charlas y mismos ids; cada corrección de texto se ve en la vista.
   const antes = JSON.stringify(versionadas);
   const combinada = aplicarCorrecciones(versionadas, correcciones, nuevas);
   assert.equal(JSON.stringify(versionadas), antes);
-  assert.deepEqual(combinada.map((c) => c.id), versionadas.map((c) => c.id));
+  assert.deepEqual(combinada.map((c) => c.id), versionadas.map((c) => c.id).concat(['c187']));
+  assert.deepEqual(combinada.find((c) => c.id === 'c187').tema, ['ia-tecnologia']);
   for (const id of Object.keys(correcciones)) {
     const charla = combinada.find((c) => c.id === id);
     assert.ok(charla, 'corrección a una charla que no existe: ' + id);
@@ -95,7 +105,7 @@ test('data/correcciones.js y data/charlas-nuevas.js: cargan bien, no tocan el ca
   }
   const r = validar({ temas, charlas: versionadas, correcciones, nuevas, proxima });
   assert.deepEqual(r.errores, []);
-  assert.equal(r.resumen.charlas, 186);
+  assert.equal(r.resumen.charlas, 187); // 186 del catálogo + c187
 });
 
 test('data/charlas.js generado: tiene la marca ARCHIVO GENERADO con fecha y cantidad de videos de la foto', () => {

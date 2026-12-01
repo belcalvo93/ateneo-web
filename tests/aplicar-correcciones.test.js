@@ -12,8 +12,8 @@ const URL_C = 'https://www.youtube.com/watch?v=CCCCCCCCCCC';
 
 const parte = (url, titulo) => ({ duracion: '10:00', url, vistas: 5, titulo_original: titulo || 'orig' });
 const generadas = () => [
-  { id: 'c001', titulo: '[Título]', disertante: '[Disertante]', tema: 'geologia', anio: 2024, partes: [parte(URL_A, 'uno')], revisar: ['titulo', 'disertante', 'vistas'] },
-  { id: 'c002', titulo: 'TODO EN MAYUSCULAS', disertante: 'Dra Ana Luna', tema: 'ia-tecnologia', anio: 2020, partes: [parte(URL_B, 'a'), parte(null, 'b')], revisar: ['titulo', 'partes'] }
+  { id: 'c001', titulo: '[Título]', disertante: '[Disertante]', tema: ['geologia'], anio: 2024, partes: [parte(URL_A, 'uno')], revisar: ['titulo', 'disertante', 'vistas'] },
+  { id: 'c002', titulo: 'TODO EN MAYUSCULAS', disertante: 'Dra Ana Luna', tema: ['ia-tecnologia'], anio: 2020, partes: [parte(URL_B, 'a'), parte(null, 'b')], revisar: ['titulo', 'partes'] }
 ];
 const clon = (x) => JSON.parse(JSON.stringify(x));
 const por = (lista, id) => lista.find((c) => c.id === id);
@@ -39,7 +39,7 @@ test('corrige titulo, disertante, tema, anio y destacada sin tocar partes ni tit
   const c = por(r, 'c001');
   assert.equal(c.titulo, 'Energía solar');
   assert.equal(c.disertante, 'Prof. Juan Pérez');
-  assert.equal(c.tema, 'agua-ambiente');
+  assert.deepEqual(c.tema, ['agua-ambiente']);
   assert.equal(c.anio, 2023);
   assert.equal(c.destacada, true);
   assert.deepEqual(c.partes, generadas()[0].partes);
@@ -155,4 +155,27 @@ test('fecha mal escrita: se ignora sin romper', () => {
 
 test('sin archivo cruzado: igual que antes', () => {
   assert.deepEqual(aplicarCorrecciones(generadas(), {}, [], undefined), aplicarCorrecciones(generadas(), {}, []));
+});
+
+// ---- tema como lista y marca fecha (C-04b) ----
+
+test('tema: la vista combinada siempre entrega una lista; una corrección reemplaza la lista completa', () => {
+  const g = generadas();
+  g[1].tema = 'ia-tecnologia'; // catálogo viejo con texto
+  const nueva = { id: 'c187', titulo: 'Nueva', disertante: 'Dr Ana', tema: 'geologia', anio: 2026, partes: [parte(URL_C)], revisar: [] };
+  const r = aplicarCorrecciones(g, { c001: { tema: ['agua-ambiente', 'geologia'] } }, [nueva]);
+  assert.deepEqual(r.map((c) => c.tema), [['agua-ambiente', 'geologia'], ['ia-tecnologia'], ['geologia']]);
+});
+
+test('tema: una lista vacía o con valores que no son texto en una corrección se ignora', () => {
+  const r = aplicarCorrecciones(generadas(), { c001: { tema: [] }, c002: { tema: [5] } }, []);
+  assert.deepEqual(r.map((c) => c.tema), [['geologia'], ['ia-tecnologia']]);
+});
+
+test('fecha: una fecha válida (corrección o archivo) quita la marca fecha de revisar', () => {
+  const nueva = { id: 'c187', titulo: 'Nueva', disertante: 'Dr Ana', tema: 'geologia', anio: 2026, partes: [parte(URL_C)], revisar: ['fecha'] };
+  const r1 = aplicarCorrecciones([], { c187: { fecha: '13/11/2026' } }, [nueva]);
+  assert.deepEqual(r1[0].revisar, []);
+  const r2 = aplicarCorrecciones([], {}, [nueva], { c187: { fecha: '31/02/2026' } });
+  assert.deepEqual(r2[0].revisar, ['fecha']); // fecha inválida: la marca queda
 });

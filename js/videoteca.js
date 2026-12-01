@@ -84,9 +84,7 @@
     // ---- chips ----
     function dibujarChips() {
       vaciar(nodos.chips);
-      var opciones = [{ id: null, etiqueta: 'Todos los temas' }].concat(temas.map(function (t) {
-        return { id: t.id, etiqueta: L.textoVisible(t.etiqueta) || L.textoVisible(t.nombre) || t.id };
-      }));
+      var opciones = B.opcionesDeChips(temas); // «Todos los temas» primero; el resto, alfabético
       opciones.forEach(function (op) {
         var b = crear('button', 'chip', op.etiqueta);
         b.type = 'button';

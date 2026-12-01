@@ -105,11 +105,15 @@ La portada SHALL mostrar 3 charlas en «Las más vistas», numeradas, con la mis
 - **THEN** las dos tienen miniatura, título y disertante con el mismo aspecto, y la de más vistas suma su número de puesto y sus visualizaciones
 
 ### Requirement: Temas con conteo
-La portada SHALL listar todos los temas de `data/temas.js`, en su orden, cada uno como tarjeta enlazada a la videoteca filtrada por ese tema, con la cantidad de charlas de la vista combinada y una flecha «→» decorativa. La tarjeta SHALL tener fondo celeste suave sin bordes ni subrayado, que se oscurece al pasar el cursor, con texto en contraste AA. La cantidad de temas MUST NOT estar fija en la página.
+La portada SHALL listar todos los temas de `data/temas.js`, en su orden, cada uno como tarjeta enlazada a la videoteca filtrada por ese tema, con la cantidad de charlas de la vista combinada que tienen ese tema entre los suyos (una charla con dos temas cuenta en ambos) y una flecha «→» decorativa. La tarjeta SHALL tener fondo celeste suave sin bordes ni subrayado, que se oscurece al pasar el cursor, con texto en contraste AA. La cantidad de temas MUST NOT estar fija en la página.
 
 #### Scenario: Se agrega un tema
 - **WHEN** se agrega un noveno tema a `data/temas.js` y se le asignan charlas
 - **THEN** la portada muestra nueve temas con sus conteos, sin cambios en el HTML ni en el código
+
+#### Scenario: Charla con dos temas
+- **WHEN** una charla tiene `tema: ["geologia", "agua-ambiente"]`
+- **THEN** suma uno en el conteo de cada uno de esos temas
 
 #### Scenario: Enlace de un tema
 - **WHEN** se activa la tarjeta de un tema

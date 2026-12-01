@@ -10,6 +10,10 @@
 //   node scripts/derivar-datos.js --forzar      también pisa un data/charlas.js viejo que no tiene la marca «ARCHIVO GENERADO»
 //   --carpeta RUTA   usa otra carpeta de datos (por ejemplo una copia de data/)
 //   --salida RUTA    usa otra carpeta de salida (con canal.jsonl; ahí escribe el reporte)
+//
+// Temas: si existe la foto de las listas de reproducción (scripts/salida/playlists/*.json, la baja `npm run temas`),
+// el tema de cada charla sale de las listas de sus partes y se escribe scripts/salida/reporte-temas.md.
+// Sin esa foto, cada charla conserva el tema que tenía en data/charlas.js.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -17,6 +21,7 @@ const { cargarArchivoDeDatos } = require('./lib/cargar-datos.js');
 const { leerCanal } = require('./lib/cruce.js');
 const { regenerar, compararCatalogos, generarReporteDudosos } = require('./lib/regenerar.js');
 const { serializar } = require('./lib/serializar.js');
+const P = require('./lib/playlists.js');
 
 const args = process.argv.slice(2);
 const valorDe = (opcion, porDefecto) => {
@@ -62,7 +67,15 @@ try {
   const { videos, invalidas } = leerCanal(fs.readFileSync(rutaCanal, 'utf8'));
   const fechaFoto = fechaLocal(fs.statSync(rutaCanal).mtime);
 
-  const r = regenerar({ borrador, temas, videos, previas, correcciones, nuevas });
+  const carpetaListas = path.join(salida, 'playlists');
+  const jsonsListas = fs.existsSync(carpetaListas)
+    ? fs.readdirSync(carpetaListas).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(carpetaListas, f), 'utf8')))
+    : [];
+  const listas = P.leerListas(jsonsListas);
+  const mapaListas = listas.length > 0 ? P.temasPorVideo(listas, temas) : null;
+  const archivoCruzado = clon(opcional('archivo-charlas.js', 'AAC_ARCHIVO_CHARLAS', {}));
+
+  const r = regenerar({ borrador, temas, videos, previas, correcciones, nuevas, listas: mapaListas });
   const totalPartes = r.charlas.reduce((n, c) => n + c.partes.length, 0);
 
   console.log('Foto del canal: ' + videos.length + ' videos' + (invalidas.length ? ' (' + invalidas.length + ' líneas inválidas)' : '') + ', del ' + fechaFoto);
@@ -72,6 +85,11 @@ try {
   console.log('Videos nuevos o sin charla: ' + r.videosNuevos.length);
   console.log('Enlaces conservados con título cambiado: ' + r.tituloCambiado.length);
   console.log('Enlaces manuales fuera de la foto: ' + r.manualesFueraDeFoto.length);
+  if (r.temas) {
+    console.log('Temas según ' + listas.length + ' listas de reproducción: ' + r.temas.cambios.length + ' cambios, ' + r.temas.sinLista.length + ' charlas sin lista');
+  } else {
+    console.log('Temas: sin foto de las listas (' + path.join(path.basename(salida), 'playlists') + '); se conservan los de data/charlas.js');
+  }
 
   if (comprobar) {
     if (previas === null) {
@@ -91,6 +109,21 @@ try {
 
   fs.writeFileSync(rutaCharlas, serializar(r.charlas, { fechaFoto, totalVideos: videos.length }));
   fs.writeFileSync(path.join(salida, 'reporte-cruce.md'), generarReporteDudosos(r, { totalPartes, totalVideos: videos.length, invalidas }));
+  if (r.temas) {
+    const titulos = new Map(require('../js/aplicar-correcciones.js').aplicarCorrecciones(r.charlas, correcciones, nuevas, archivoCruzado).map((c) => [c.id, c.titulo]));
+    const conTitulo = (x) => ({ ...x, titulo: titulos.get(x.charla) || x.titulo });
+    fs.writeFileSync(path.join(salida, 'reporte-temas.md'), P.generarReporteTemas({
+      listas,
+      cambios: r.temas.cambios.map(conTitulo),
+      sinLista: r.temas.sinLista.map(conTitulo),
+      partesEnListasDistintas: r.temas.partesEnListasDistintas.map(conTitulo),
+      fuera: P.videosFueraDelCatalogo(listas, r.charlas, nuevas),
+      listasSinTema: mapaListas.listasSinTema,
+      temasSinLista: mapaListas.temasSinLista,
+      manuales: P.diferenciasManuales(r.charlas, nuevas, correcciones, mapaListas)
+    }));
+    console.log('Reporte de temas: ' + path.join(path.basename(salida), 'reporte-temas.md'));
+  }
   console.log('\nListo: escribí data/charlas.js y ' + path.join(path.basename(salida), 'reporte-cruce.md') + '. data/correcciones.js y data/charlas-nuevas.js no se tocan.');
   if (r.dudosos.length > 0 || r.videosNuevos.length > 0) console.log('Hay cosas para revisar: mirá scripts/salida/reporte-cruce.md');
 } catch (error) {

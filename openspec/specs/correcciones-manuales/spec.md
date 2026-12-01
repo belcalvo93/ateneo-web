@@ -7,7 +7,7 @@ Separa lo que corrigen o agregan las personas de lo que genera la máquina, para
 ## Requirements
 
 ### Requirement: Archivo de correcciones por id de charla
-`data/correcciones.js` SHALL definir `window.AAC_CORRECCIONES`: un objeto cuyas claves son ids de charla (`c001`…) y cuyos valores admiten `titulo`, `disertante`, `tema`, `anio`, `fecha` (`dd/mm/aaaa`), `destacada`, `confirmados` (marcas de `revisar` ya confirmadas) y `partes` (`{ número de parte en el orden final: { url } }`, con `url` de YouTube o `null`). Las correcciones MUST NOT indexarse por título ni por id de video, y ningún script SHALL escribir este archivo.
+`data/correcciones.js` SHALL definir `window.AAC_CORRECCIONES`: claves = ids de charla (`c001`…); valores con `titulo`, `disertante`, `tema` (id o lista de ids), `anio`, `fecha` (`dd/mm/aaaa`), `destacada`, `confirmados` (marcas de `revisar` confirmadas) y `partes` (`{ número de parte: { url } }`). MUST NOT indexarse por título ni por id de video, y ningún script SHALL escribir este archivo. En la vista combinada `tema` SHALL ser una lista; una corrección de `tema` la reemplaza.
 
 #### Scenario: Estado inicial
 - **WHEN** se crea el archivo en este change
@@ -19,7 +19,11 @@ Separa lo que corrigen o agregan las personas de lo que genera la máquina, para
 
 #### Scenario: Fecha confirmada a mano
 - **WHEN** quien edita escribe `c084: { fecha: "11/11/2022" }`
-- **THEN** en la vista combinada `c084` tiene esa fecha y `anio: 2022`
+- **THEN** en la vista combinada `c084` tiene esa fecha y `anio: 2022`, y si tenía la marca `fecha` en `revisar`, se quita
+
+#### Scenario: Tema escrito como texto
+- **WHEN** quien edita escribe `c010: { tema: "geologia" }`
+- **THEN** en la vista combinada `c010` tiene `tema: ["geologia"]`
 
 ### Requirement: Catálogo generado
 `data/charlas.js` SHALL ser salida generada por `scripts/derivar-datos.js`, con un comentario de cabecera que diga «ARCHIVO GENERADO», que no se edita a mano, la fecha de la foto del canal y la cantidad de videos de esa foto, y dónde van las correcciones y las charlas nuevas.

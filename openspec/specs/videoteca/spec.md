@@ -17,7 +17,7 @@ Página de la videoteca: buscar las charlas grabadas por título o disertante (s
 - **THEN** la página dice que no se pudieron cargar las charlas y ofrece el canal de YouTube
 
 ### Requirement: Ficha de charla en la videoteca
-Cada ficha SHALL usar la tarjeta de charla del sitio (sin subrayado, se eleva al pasar el cursor) con miniatura y duración total, tema, título, disertante y fecha (o año si no hay fecha exacta), y debajo un botón por parte con su nombre y duración. Con una sola parte, un único botón «Ver charla». Los botones MUST indicar a los lectores de pantalla de qué charla son y que abren YouTube en una pestaña nueva.
+Cada ficha SHALL usar la tarjeta de charla del sitio (sin subrayado, se eleva al pasar el cursor) con miniatura y duración total, el o los temas (etiquetas separadas por « · »), título, disertante y fecha (o año si no hay fecha exacta), y debajo un botón por parte con su nombre y duración. Con una sola parte, un único botón «Ver charla». Los botones MUST indicar a los lectores de pantalla de qué charla son y que abren YouTube en una pestaña nueva.
 
 #### Scenario: Charla en dos partes y debate
 - **WHEN** una charla tiene tres partes y la última es el debate
@@ -35,16 +35,28 @@ Cada ficha SHALL usar la tarjeta de charla del sitio (sin subrayado, se eleva al
 - **WHEN** una charla tiene `disertante: "[Disertante]"`
 - **THEN** la ficha no muestra la línea del disertante ni ningún texto entre corchetes
 
+#### Scenario: Charla con dos temas
+- **WHEN** una charla tiene `tema: ["geologia", "agua-ambiente"]`
+- **THEN** la ficha muestra «Geología, minería y energía · Agua y ambiente»
+
 ### Requirement: Chips de tema
-La página SHALL generar un chip por tema de `data/temas.js`, en su orden y sin fijar la cantidad, más «Todos los temas» primero, como botones con `aria-pressed` y el estilo celeste de las tarjetas de temas. Activar un chip filtra las fichas y actualiza `?tema=` en la dirección sin recargar.
+La página SHALL generar un chip por tema de `data/temas.js`, sin fijar la cantidad, en orden alfabético por su texto visible (español, sin distinguir tildes ni mayúsculas) calculado en el código, con «Todos los temas» siempre primero, como botones con `aria-pressed` y estilo celeste. Activar un chip filtra las fichas (una charla aparece si el tema está entre los suyos) y actualiza `?tema=` sin recargar.
 
 #### Scenario: Diez temas
 - **WHEN** `data/temas.js` tiene 10 temas
 - **THEN** se ven 11 chips sin cambios en el HTML ni en el código
 
+#### Scenario: Orden alfabético
+- **WHEN** los temas tienen las etiquetas «IA y tecnología», «Agua y ambiente» y «Espacio y astronomía»
+- **THEN** los chips quedan «Todos los temas», «Agua y ambiente», «Espacio y astronomía», «IA y tecnología»
+
+#### Scenario: Tildes y mayúsculas no alteran el orden
+- **WHEN** hay temas con etiquetas «Óptica» y «nubes» y «Mar»
+- **THEN** el orden es «Mar», «nubes», «Óptica»
+
 #### Scenario: Elegir un tema con el teclado
 - **WHEN** se llega con Tab al chip «Geología, minería y energía» y se presiona Enter
-- **THEN** ese chip queda con `aria-pressed="true"`, los demás en `false`, y solo se ven charlas de geología
+- **THEN** ese chip queda con `aria-pressed="true"`, los demás en `false`, y solo se ven charlas que tienen geología entre sus temas
 
 ### Requirement: Búsqueda por título o disertante
 El buscador SHALL filtrar por título o disertante sin distinguir mayúsculas ni tildes, combinado con el tema elegido. Un buscador vacío MUST mostrar todas las charlas del tema.

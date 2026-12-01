@@ -2,7 +2,8 @@
   Vista combinada del catálogo de charlas: charlas generadas + charlas nuevas, con las correcciones a mano aplicadas.
 
   Uso en la página:  AAC_aplicarCorrecciones(AAC_CHARLAS, AAC_CORRECCIONES, AAC_CHARLAS_NUEVAS, AAC_ARCHIVO_CHARLAS)
-  Prioridad: catálogo generado < archivo cruzado del sitio viejo < correcciones a mano. Con "fecha", el año sale de ella.
+  Prioridad: catálogo generado < archivo cruzado del sitio viejo < correcciones a mano. Con "fecha", el año sale de ella
+  (y se quita la marca "fecha" de revisar). "tema" sale siempre como lista de ids (un texto pasa a lista de uno).
   No modifica sus argumentos. Si una corrección está mal escrita (charla inexistente, campo desconocido,
   tipo equivocado) la ignora sin romper la página; el validador (node scripts/validar-datos.js) la informa.
 
@@ -12,7 +13,7 @@
 (function (global) {
   'use strict';
 
-  var CAMPOS_TEXTO = ['titulo', 'disertante', 'tema'];
+  var CAMPOS_TEXTO = ['titulo', 'disertante'];
 
   function clonar(x) {
     return JSON.parse(JSON.stringify(x));
@@ -50,6 +51,15 @@
     if (anio === null) return;
     charla.fecha = fecha;
     charla.anio = anio;
+    quitarMarca(charla, 'fecha');
+  }
+
+  // Tema como lista de ids: un texto suelto pasa a lista de uno; null si no es un tema usable.
+  function comoListaDeTemas(tema) {
+    if (esTextoNoVacio(tema)) return [tema];
+    if (!Array.isArray(tema) || tema.length === 0) return null;
+    for (var i = 0; i < tema.length; i++) if (!esTextoNoVacio(tema[i])) return null;
+    return tema.slice();
   }
 
   function aplicarUna(charla, corr) {
@@ -61,6 +71,8 @@
         if ((campo === 'titulo' || campo === 'disertante') && !esPlaceholder(corr[campo])) quitarMarca(charla, campo);
       }
     }
+    var temas = comoListaDeTemas(corr.tema);
+    if (temas) charla.tema = temas; // la corrección reemplaza la lista completa
     if (typeof corr.anio === 'number' && Number.isInteger(corr.anio)) charla.anio = corr.anio;
     aplicarFecha(charla, corr.fecha); // si hay fecha, el año sale de ella
     if (typeof corr.destacada === 'boolean') charla.destacada = corr.destacada;
@@ -108,6 +120,9 @@
     var lista = (Array.isArray(generadas) ? clonar(generadas) : []).concat(Array.isArray(nuevas) ? clonar(nuevas) : []);
     aplicarPorId(lista, archivo, delArchivo);
     aplicarPorId(lista, correcciones);
+    for (var i = 0; i < lista.length; i++) {
+      if (esObjeto(lista[i]) && !Array.isArray(lista[i].tema)) lista[i].tema = comoListaDeTemas(lista[i].tema) || [];
+    }
     return lista;
   }
 

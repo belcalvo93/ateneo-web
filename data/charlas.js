@@ -11,7 +11,8 @@
   AÑO APROXIMADO: el campo "anio" sale de «hace X años» al 06/11/2026, así que es aproximado.
   Se corrige en data/correcciones.js cuando el Ateneo confirme la fecha real.
 
-  Cada charla tiene: id, titulo, disertante, tema (id de data/temas.js), anio, partes y revisar.
+  Cada charla tiene: id, titulo, disertante, tema (lista de ids de data/temas.js: sale de las listas de reproducción
+  del canal con  npm run temas; si una charla no está en ninguna lista, conserva el que tenía), anio, partes y revisar.
   - Lo que está entre corchetes, como [Título] o [Disertante], es un dato que falta completar.
   - "revisar" lista los campos dudosos hasta que se confirmen o corrijan en data/correcciones.js.
   - "url" en null = esa parte todavía no tiene enlace de YouTube.
@@ -26,7 +27,9 @@ window.AAC_CHARLAS = [
     "id": "c001",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -45,7 +48,9 @@ window.AAC_CHARLAS = [
     "id": "c002",
     "titulo": "RECICLADO QUIMICO DE RESIDUOS PLASTICOS",
     "disertante": "Elangeni Gilbert",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -63,7 +68,9 @@ window.AAC_CHARLAS = [
     "id": "c003",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -82,7 +89,9 @@ window.AAC_CHARLAS = [
     "id": "c004",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -101,7 +110,9 @@ window.AAC_CHARLAS = [
     "id": "c005",
     "titulo": "Módulo Habitacional y de Logística (HALO) - CHI",
     "disertante": "Carlos Sisso",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -117,7 +128,9 @@ window.AAC_CHARLAS = [
     "id": "c006",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -136,7 +149,9 @@ window.AAC_CHARLAS = [
     "id": "c007",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -155,7 +170,9 @@ window.AAC_CHARLAS = [
     "id": "c008",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -174,7 +191,9 @@ window.AAC_CHARLAS = [
     "id": "c009",
     "titulo": "Ciencia y Tecnología para la Defensa en Argentina",
     "disertante": "Pablo Bolcatto",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -190,7 +209,9 @@ window.AAC_CHARLAS = [
     "id": "c010",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2026,
     "partes": [
       {
@@ -209,7 +230,9 @@ window.AAC_CHARLAS = [
     "id": "c011",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -228,7 +251,9 @@ window.AAC_CHARLAS = [
     "id": "c012",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -247,7 +272,9 @@ window.AAC_CHARLAS = [
     "id": "c013",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -266,7 +293,9 @@ window.AAC_CHARLAS = [
     "id": "c014",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -285,7 +314,9 @@ window.AAC_CHARLAS = [
     "id": "c015",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -304,7 +335,9 @@ window.AAC_CHARLAS = [
     "id": "c016",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -323,7 +356,9 @@ window.AAC_CHARLAS = [
     "id": "c017",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -342,7 +377,9 @@ window.AAC_CHARLAS = [
     "id": "c018",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -361,7 +398,9 @@ window.AAC_CHARLAS = [
     "id": "c019",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -380,7 +419,9 @@ window.AAC_CHARLAS = [
     "id": "c020",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -399,7 +440,9 @@ window.AAC_CHARLAS = [
     "id": "c021",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -418,7 +461,9 @@ window.AAC_CHARLAS = [
     "id": "c022",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -437,7 +482,9 @@ window.AAC_CHARLAS = [
     "id": "c023",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -456,7 +503,9 @@ window.AAC_CHARLAS = [
     "id": "c024",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -475,7 +524,9 @@ window.AAC_CHARLAS = [
     "id": "c025",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -494,7 +545,9 @@ window.AAC_CHARLAS = [
     "id": "c026",
     "titulo": "Etica en las Geociencias y controles en la Minería",
     "disertante": "Marita Ahumada",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -510,7 +563,9 @@ window.AAC_CHARLAS = [
     "id": "c027",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -536,7 +591,9 @@ window.AAC_CHARLAS = [
     "id": "c028",
     "titulo": "La Evolucion del uso de los metales y el desarrollo Humano",
     "disertante": "Pablo Rolando",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2025,
     "partes": [
       {
@@ -552,7 +609,9 @@ window.AAC_CHARLAS = [
     "id": "c029",
     "titulo": "Panorámica del mundo psíquico III: Relaciones transaccionales",
     "disertante": "Raul Rivarola",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -568,7 +627,9 @@ window.AAC_CHARLAS = [
     "id": "c030",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -593,7 +654,9 @@ window.AAC_CHARLAS = [
     "id": "c031",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -612,7 +675,9 @@ window.AAC_CHARLAS = [
     "id": "c032",
     "titulo": "NEURONAS: La última frontera de las Neurociencias",
     "disertante": "Alicia Seltzer",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -628,7 +693,9 @@ window.AAC_CHARLAS = [
     "id": "c033",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -647,7 +714,9 @@ window.AAC_CHARLAS = [
     "id": "c034",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -666,7 +735,9 @@ window.AAC_CHARLAS = [
     "id": "c035",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -685,7 +756,9 @@ window.AAC_CHARLAS = [
     "id": "c036",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -704,7 +777,9 @@ window.AAC_CHARLAS = [
     "id": "c037",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -723,7 +798,9 @@ window.AAC_CHARLAS = [
     "id": "c038",
     "titulo": "Panorama del Psiquismo II - Los estados del Yo",
     "disertante": "Raul Rivarola",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -739,7 +816,9 @@ window.AAC_CHARLAS = [
     "id": "c039",
     "titulo": "Introducción a las redes neuronales con aprendizaje profundo",
     "disertante": "Diego Milone",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -755,7 +834,9 @@ window.AAC_CHARLAS = [
     "id": "c040",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -774,7 +855,9 @@ window.AAC_CHARLAS = [
     "id": "c041",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -793,7 +876,9 @@ window.AAC_CHARLAS = [
     "id": "c042",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -812,7 +897,9 @@ window.AAC_CHARLAS = [
     "id": "c043",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -831,7 +918,9 @@ window.AAC_CHARLAS = [
     "id": "c044",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -850,7 +939,9 @@ window.AAC_CHARLAS = [
     "id": "c045",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -876,7 +967,9 @@ window.AAC_CHARLAS = [
     "id": "c046",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -895,7 +988,9 @@ window.AAC_CHARLAS = [
     "id": "c047",
     "titulo": "Panorama del psiquismo I - Niveles de conciencia",
     "disertante": "Raul E. Rivarola",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -911,7 +1006,9 @@ window.AAC_CHARLAS = [
     "id": "c048",
     "titulo": "Panorámica del psiquismo I - Niveles de conciencia",
     "disertante": "Raul E. Rivarola",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -927,7 +1024,9 @@ window.AAC_CHARLAS = [
     "id": "c049",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -952,7 +1051,9 @@ window.AAC_CHARLAS = [
     "id": "c050",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -971,7 +1072,9 @@ window.AAC_CHARLAS = [
     "id": "c051",
     "titulo": "De máquinas a vapora los trenes eléctricos",
     "disertante": "Graciela Moretti",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -987,7 +1090,9 @@ window.AAC_CHARLAS = [
     "id": "c052",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -1006,7 +1111,9 @@ window.AAC_CHARLAS = [
     "id": "c053",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -1031,7 +1138,9 @@ window.AAC_CHARLAS = [
     "id": "c054",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -1056,7 +1165,9 @@ window.AAC_CHARLAS = [
     "id": "c055",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -1082,7 +1193,9 @@ window.AAC_CHARLAS = [
     "id": "c056",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -1101,7 +1214,9 @@ window.AAC_CHARLAS = [
     "id": "c057",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -1120,7 +1235,9 @@ window.AAC_CHARLAS = [
     "id": "c058",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -1139,7 +1256,9 @@ window.AAC_CHARLAS = [
     "id": "c059",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -1158,7 +1277,9 @@ window.AAC_CHARLAS = [
     "id": "c060",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2024,
     "partes": [
       {
@@ -1183,7 +1304,9 @@ window.AAC_CHARLAS = [
     "id": "c061",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1202,7 +1325,9 @@ window.AAC_CHARLAS = [
     "id": "c062",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1221,7 +1346,9 @@ window.AAC_CHARLAS = [
     "id": "c063",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1246,7 +1373,9 @@ window.AAC_CHARLAS = [
     "id": "c064",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1272,7 +1401,9 @@ window.AAC_CHARLAS = [
     "id": "c065",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1291,7 +1422,9 @@ window.AAC_CHARLAS = [
     "id": "c066",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1316,7 +1449,9 @@ window.AAC_CHARLAS = [
     "id": "c067",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1341,7 +1476,9 @@ window.AAC_CHARLAS = [
     "id": "c068",
     "titulo": "PROYECTOS ESPACIALES DE LA UNION EUROPEA",
     "disertante": "Osvaldo Peinado",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1365,7 +1502,9 @@ window.AAC_CHARLAS = [
     "id": "c069",
     "titulo": "Historia y futuro del Agua Subterránea, el gigante oculto",
     "disertante": "Armando Llop",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1381,7 +1520,9 @@ window.AAC_CHARLAS = [
     "id": "c070",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1406,7 +1547,9 @@ window.AAC_CHARLAS = [
     "id": "c071",
     "titulo": "Sinapsis Nerviosa",
     "disertante": "Alicia Seltzer",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1428,7 +1571,9 @@ window.AAC_CHARLAS = [
     "id": "c072",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1453,7 +1598,9 @@ window.AAC_CHARLAS = [
     "id": "c073",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1478,7 +1625,9 @@ window.AAC_CHARLAS = [
     "id": "c074",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1503,7 +1652,9 @@ window.AAC_CHARLAS = [
     "id": "c075",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1528,7 +1679,9 @@ window.AAC_CHARLAS = [
     "id": "c076",
     "titulo": "Respuestas para el riesgo sísmico en Mendoza",
     "disertante": "Miguel Tornello",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1550,7 +1703,9 @@ window.AAC_CHARLAS = [
     "id": "c077",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1575,7 +1730,9 @@ window.AAC_CHARLAS = [
     "id": "c078",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1600,7 +1757,9 @@ window.AAC_CHARLAS = [
     "id": "c079",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1625,7 +1784,9 @@ window.AAC_CHARLAS = [
     "id": "c080",
     "titulo": "Agua y Recursos naturales",
     "disertante": "Alejandro Drovandi",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1641,7 +1802,9 @@ window.AAC_CHARLAS = [
     "id": "c081",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1667,7 +1830,9 @@ window.AAC_CHARLAS = [
     "id": "c082",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1692,7 +1857,9 @@ window.AAC_CHARLAS = [
     "id": "c083",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1717,7 +1884,9 @@ window.AAC_CHARLAS = [
     "id": "c084",
     "titulo": "Entrelazamiento cuántico",
     "disertante": "Ernesto Gandolfo Raso",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1739,7 +1908,9 @@ window.AAC_CHARLAS = [
     "id": "c085",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1764,7 +1935,9 @@ window.AAC_CHARLAS = [
     "id": "c086",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1789,7 +1962,9 @@ window.AAC_CHARLAS = [
     "id": "c087",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1808,7 +1983,9 @@ window.AAC_CHARLAS = [
     "id": "c088",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1827,7 +2004,9 @@ window.AAC_CHARLAS = [
     "id": "c089",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2023,
     "partes": [
       {
@@ -1864,7 +2043,9 @@ window.AAC_CHARLAS = [
     "id": "c090",
     "titulo": "Valor agregado en la minería del siglo XXI",
     "disertante": "Guillermo Pensado",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -1886,7 +2067,9 @@ window.AAC_CHARLAS = [
     "id": "c091",
     "titulo": "El bosque urbano de Mendoza",
     "disertante": "Mabel Chambouleyron",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -1908,7 +2091,9 @@ window.AAC_CHARLAS = [
     "id": "c092",
     "titulo": "Sistema inmune",
     "disertante": "Alicia Seltzer",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -1924,7 +2109,9 @@ window.AAC_CHARLAS = [
     "id": "c093",
     "titulo": "Sistema inmune Alicia",
     "disertante": "Alicia Seltzer",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -1940,7 +2127,9 @@ window.AAC_CHARLAS = [
     "id": "c094",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -1965,7 +2154,9 @@ window.AAC_CHARLAS = [
     "id": "c095",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -1984,7 +2175,9 @@ window.AAC_CHARLAS = [
     "id": "c096",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2003,7 +2196,9 @@ window.AAC_CHARLAS = [
     "id": "c097",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2022,7 +2217,9 @@ window.AAC_CHARLAS = [
     "id": "c098",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2047,7 +2244,9 @@ window.AAC_CHARLAS = [
     "id": "c099",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2072,7 +2271,9 @@ window.AAC_CHARLAS = [
     "id": "c100",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2097,7 +2298,9 @@ window.AAC_CHARLAS = [
     "id": "c101",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2122,7 +2325,9 @@ window.AAC_CHARLAS = [
     "id": "c102",
     "titulo": "El universo en que vivimos",
     "disertante": "Andres Piatti",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2144,7 +2349,9 @@ window.AAC_CHARLAS = [
     "id": "c103",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2169,7 +2376,9 @@ window.AAC_CHARLAS = [
     "id": "c104",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2188,7 +2397,9 @@ window.AAC_CHARLAS = [
     "id": "c105",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2207,7 +2418,9 @@ window.AAC_CHARLAS = [
     "id": "c106",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2232,7 +2445,9 @@ window.AAC_CHARLAS = [
     "id": "c107",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2257,7 +2472,9 @@ window.AAC_CHARLAS = [
     "id": "c108",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2282,7 +2499,9 @@ window.AAC_CHARLAS = [
     "id": "c109",
     "titulo": "El Futuro de las Redes III: 4G, 5G,...y 6G ...",
     "disertante": "Roberto Lauro",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2304,7 +2523,9 @@ window.AAC_CHARLAS = [
     "id": "c110",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2323,7 +2544,9 @@ window.AAC_CHARLAS = [
     "id": "c111",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2342,7 +2565,9 @@ window.AAC_CHARLAS = [
     "id": "c112",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2367,7 +2592,9 @@ window.AAC_CHARLAS = [
     "id": "c113",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2392,7 +2619,9 @@ window.AAC_CHARLAS = [
     "id": "c114",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2417,7 +2646,9 @@ window.AAC_CHARLAS = [
     "id": "c115",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2443,7 +2674,9 @@ window.AAC_CHARLAS = [
     "id": "c116",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2462,7 +2695,9 @@ window.AAC_CHARLAS = [
     "id": "c117",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2487,7 +2722,9 @@ window.AAC_CHARLAS = [
     "id": "c118",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2512,7 +2749,9 @@ window.AAC_CHARLAS = [
     "id": "c119",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2537,7 +2776,9 @@ window.AAC_CHARLAS = [
     "id": "c120",
     "titulo": "Coaching",
     "disertante": "German Manzur",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2559,7 +2800,9 @@ window.AAC_CHARLAS = [
     "id": "c121",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2584,7 +2827,9 @@ window.AAC_CHARLAS = [
     "id": "c122",
     "titulo": "Inicios de la computación en Argentina",
     "disertante": "Victorio Sonzogni",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2606,7 +2851,9 @@ window.AAC_CHARLAS = [
     "id": "c123",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2022,
     "partes": [
       {
@@ -2631,7 +2878,9 @@ window.AAC_CHARLAS = [
     "id": "c124",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2668,7 +2917,9 @@ window.AAC_CHARLAS = [
     "id": "c125",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2693,7 +2944,9 @@ window.AAC_CHARLAS = [
     "id": "c126",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2712,7 +2965,9 @@ window.AAC_CHARLAS = [
     "id": "c127",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2737,7 +2992,9 @@ window.AAC_CHARLAS = [
     "id": "c128",
     "titulo": "Meteorologia",
     "disertante": "Jorge Rubén Santos",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2753,7 +3010,9 @@ window.AAC_CHARLAS = [
     "id": "c129",
     "titulo": "Meteorología",
     "disertante": "Ruben Santos",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2769,7 +3028,9 @@ window.AAC_CHARLAS = [
     "id": "c130",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2794,7 +3055,9 @@ window.AAC_CHARLAS = [
     "id": "c131",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2819,7 +3082,9 @@ window.AAC_CHARLAS = [
     "id": "c132",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2844,7 +3109,9 @@ window.AAC_CHARLAS = [
     "id": "c133",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2869,7 +3136,9 @@ window.AAC_CHARLAS = [
     "id": "c134",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2894,7 +3163,9 @@ window.AAC_CHARLAS = [
     "id": "c135",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2920,7 +3191,9 @@ window.AAC_CHARLAS = [
     "id": "c136",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2945,7 +3218,9 @@ window.AAC_CHARLAS = [
     "id": "c137",
     "titulo": "Bosques urbanos en ciudaddes sustentables",
     "disertante": "Mabel Chambouleyron",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2961,7 +3236,9 @@ window.AAC_CHARLAS = [
     "id": "c138",
     "titulo": "Bosques urbanos en ciudades sustentables",
     "disertante": "Mabel Chambouleyron",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -2977,7 +3254,9 @@ window.AAC_CHARLAS = [
     "id": "c139",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3002,7 +3281,9 @@ window.AAC_CHARLAS = [
     "id": "c140",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3027,7 +3308,9 @@ window.AAC_CHARLAS = [
     "id": "c141",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3052,7 +3335,9 @@ window.AAC_CHARLAS = [
     "id": "c142",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3078,7 +3363,9 @@ window.AAC_CHARLAS = [
     "id": "c143",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3104,7 +3391,9 @@ window.AAC_CHARLAS = [
     "id": "c144",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3129,7 +3418,9 @@ window.AAC_CHARLAS = [
     "id": "c145",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3154,7 +3445,9 @@ window.AAC_CHARLAS = [
     "id": "c146",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3180,7 +3473,9 @@ window.AAC_CHARLAS = [
     "id": "c147",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3205,7 +3500,9 @@ window.AAC_CHARLAS = [
     "id": "c148",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3236,7 +3533,9 @@ window.AAC_CHARLAS = [
     "id": "c149",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3261,7 +3560,9 @@ window.AAC_CHARLAS = [
     "id": "c150",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3292,7 +3593,9 @@ window.AAC_CHARLAS = [
     "id": "c151",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3317,7 +3620,9 @@ window.AAC_CHARLAS = [
     "id": "c152",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3342,7 +3647,9 @@ window.AAC_CHARLAS = [
     "id": "c153",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3367,7 +3674,9 @@ window.AAC_CHARLAS = [
     "id": "c154",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3398,7 +3707,9 @@ window.AAC_CHARLAS = [
     "id": "c155",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3429,7 +3740,9 @@ window.AAC_CHARLAS = [
     "id": "c156",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3460,7 +3773,9 @@ window.AAC_CHARLAS = [
     "id": "c157",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3491,7 +3806,9 @@ window.AAC_CHARLAS = [
     "id": "c158",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3516,7 +3833,9 @@ window.AAC_CHARLAS = [
     "id": "c159",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3547,7 +3866,9 @@ window.AAC_CHARLAS = [
     "id": "c160",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3572,7 +3893,9 @@ window.AAC_CHARLAS = [
     "id": "c161",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3598,7 +3921,9 @@ window.AAC_CHARLAS = [
     "id": "c162",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3629,7 +3954,9 @@ window.AAC_CHARLAS = [
     "id": "c163",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3654,7 +3981,9 @@ window.AAC_CHARLAS = [
     "id": "c164",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3679,7 +4008,9 @@ window.AAC_CHARLAS = [
     "id": "c165",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3705,7 +4036,9 @@ window.AAC_CHARLAS = [
     "id": "c166",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3743,7 +4076,9 @@ window.AAC_CHARLAS = [
     "id": "c167",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3768,7 +4103,9 @@ window.AAC_CHARLAS = [
     "id": "c168",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3787,7 +4124,9 @@ window.AAC_CHARLAS = [
     "id": "c169",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3806,7 +4145,9 @@ window.AAC_CHARLAS = [
     "id": "c170",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3825,7 +4166,9 @@ window.AAC_CHARLAS = [
     "id": "c171",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3844,7 +4187,9 @@ window.AAC_CHARLAS = [
     "id": "c172",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ia-tecnologia",
+    "tema": [
+      "ia-tecnologia"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3863,7 +4208,9 @@ window.AAC_CHARLAS = [
     "id": "c173",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "fisica-matematica",
+    "tema": [
+      "fisica-matematica"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3888,7 +4235,9 @@ window.AAC_CHARLAS = [
     "id": "c174",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3907,7 +4256,9 @@ window.AAC_CHARLAS = [
     "id": "c175",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "ingenieria-sismos",
+    "tema": [
+      "ingenieria-sismos"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3926,7 +4277,9 @@ window.AAC_CHARLAS = [
     "id": "c176",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3957,7 +4310,9 @@ window.AAC_CHARLAS = [
     "id": "c177",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2021,
     "partes": [
       {
@@ -3982,7 +4337,9 @@ window.AAC_CHARLAS = [
     "id": "c178",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "historia-cultura",
+    "tema": [
+      "historia-cultura"
+    ],
     "anio": 2020,
     "partes": [
       {
@@ -4007,7 +4364,9 @@ window.AAC_CHARLAS = [
     "id": "c179",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2020,
     "partes": [
       {
@@ -4033,7 +4392,9 @@ window.AAC_CHARLAS = [
     "id": "c180",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "espacio-astronomia",
+    "tema": [
+      "espacio-astronomia"
+    ],
     "anio": 2020,
     "partes": [
       {
@@ -4052,7 +4413,9 @@ window.AAC_CHARLAS = [
     "id": "c181",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2020,
     "partes": [
       {
@@ -4083,7 +4446,9 @@ window.AAC_CHARLAS = [
     "id": "c182",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2020,
     "partes": [
       {
@@ -4114,7 +4479,9 @@ window.AAC_CHARLAS = [
     "id": "c183",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "agua-ambiente",
+    "tema": [
+      "agua-ambiente"
+    ],
     "anio": 2020,
     "partes": [
       {
@@ -4145,7 +4512,9 @@ window.AAC_CHARLAS = [
     "id": "c184",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "neurociencia-salud",
+    "tema": [
+      "neurociencia-salud"
+    ],
     "anio": 2020,
     "partes": [
       {
@@ -4176,7 +4545,9 @@ window.AAC_CHARLAS = [
     "id": "c185",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2020,
     "partes": [
       {
@@ -4201,7 +4572,9 @@ window.AAC_CHARLAS = [
     "id": "c186",
     "titulo": "[Título]",
     "disertante": "[Disertante]",
-    "tema": "geologia",
+    "tema": [
+      "geologia"
+    ],
     "anio": 2020,
     "partes": [
       {

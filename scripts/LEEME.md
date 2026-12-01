@@ -9,6 +9,7 @@ Hace falta Node 22 o superior. No hay que instalar nada (`npm install` no es nec
 | `node scripts/validar-datos.js` | Revisa los archivos de `data/` (`temas.js`, `charlas.js`, `charlas-nuevas.js`, `correcciones.js`, `proxima-charla.js`) **ya combinados**, como los ve el sitio: errores (cortan, código 1) y avisos de lo que falta completar. Con `--estricto` también falla si queda cualquier pendiente (para publicar). Con `--carpeta RUTA` valida otra carpeta, por ejemplo una copia. |
 | `node scripts/derivar-datos.js` | **Regenera `data/charlas.js`** (archivo generado) desde `data/charlas-borrador.json` y la foto del canal (`scripts/salida/canal.jsonl`), de forma conservadora (ver abajo). También escribe `scripts/salida/reporte-cruce.md`. |
 | `node scripts/derivar-datos.js --comprobar` | Regenera **en memoria**, compara con el `data/charlas.js` actual y lista las diferencias. No escribe nada; termina con código 1 si hay diferencias. |
+| `npm run temas` | **Temas desde las listas de reproducción**: baja con `yt-dlp` las listas del canal a `scripts/salida/playlists/` y regenera `data/charlas.js` con el tema de la lista de cada charla. Escribe `scripts/salida/reporte-temas.md`. Con `-- --sin-bajar` usa la foto guardada (sin internet); con `-- --comprobar` no escribe nada. Ver abajo. |
 | `node scripts/cruzar-youtube.js` | **Vista previa**: hace el mismo cálculo y escribe solo el reporte `scripts/salida/reporte-cruce.md`, sin tocar `data/charlas.js`. No usa internet. |
 
 Los tests (`npm test`) cubren estos módulos y no usan internet ni `yt-dlp`.
@@ -47,12 +48,30 @@ La primera vez, si `data/charlas.js` es una versión vieja sin la marca «ARCHIV
 
 ### Cómo decide cada enlace (regeneración conservadora)
 
-La estructura (ids de charla, qué partes tiene cada una, el orden, el año, el tema) sale **siempre del borrador**, nunca del canal. Para el enlace de cada parte, en este orden:
+La estructura (ids de charla, qué partes tiene cada una, el orden, el año) sale **siempre del borrador**, nunca del canal; el tema sale de las listas de reproducción (ver «Temas desde las listas de reproducción»). Para el enlace de cada parte, en este orden:
 
 1. **Manual**: el que está en `data/correcciones.js` gana siempre. Ese video queda reservado: no se le asigna a otra parte.
 2. **El que ya tenía**: si en el `data/charlas.js` actual la parte tenía un video y ese video **sigue en el canal**, se conserva aunque Agustina le haya cambiado el título (se informa como «título cambiado») y se actualizan las vistas.
 3. **Título único**: un video libre cuyo título coincide **exactamente** (sin mirar mayúsculas, tildes ni puntuación); si hay varios iguales, solo si uno coincide en duración (±2 s).
 4. **Si no**, la parte queda con `url: null` y aparece en el reporte de dudosos. **Nunca se asigna nada ambiguo ni aproximado**: los títulos parecidos solo se sugieren.
+
+## Temas desde las listas de reproducción (`npm run temas`)
+
+Desde el 01/12/2026 las listas de reproducción que arma Agustina en el canal son la fuente oficial de los temas. Cada tema de `data/temas.js` está vinculado a su lista por el id que va después de `list=` en `playlist_url` (no por el nombre: si Agustina renombra una lista, no pasa nada).
+
+Cuando Agustina agregue videos a las listas (o mueva alguno de lista):
+
+1. `npm run temas` → baja las listas (tarda menos de un minuto) y regenera `data/charlas.js`.
+2. Leer `scripts/salida/reporte-temas.md`.
+
+Cómo decide el tema de cada charla:
+
+- Si alguna parte de la charla está en una lista, el tema es el de esa lista; si sus partes están en listas distintas, queda con todos esos temas (`"tema": ["geologia", "agua-ambiente"]`) y se informa.
+- Si ninguna parte está en una lista, **conserva el tema que tenía**: va al reporte para pedirle a Agustina que la agregue a una lista.
+- Sin la foto de las listas (por ejemplo, en otra computadora), `node scripts/derivar-datos.js` conserva los temas del `data/charlas.js` vigente.
+- Un tema de `data/correcciones.js` manda sobre el de las listas (y el reporte avisa la diferencia). Las charlas nuevas llevan el tema a mano; el reporte avisa si no coincide con su lista.
+
+El reporte lista: cambios de tema, charlas sin lista, videos de las listas que no están en el catálogo (si es una charla nueva, se agrega a mano en `data/charlas-nuevas.js`), listas sin tema (una lista nueva: se agrega su tema en `data/temas.js`), temas sin lista, charlas con partes en listas distintas y temas a mano que difieren de las listas. Nada de eso se resuelve solo.
 
 ## El reporte de dudosos (`scripts/salida/reporte-cruce.md`)
 

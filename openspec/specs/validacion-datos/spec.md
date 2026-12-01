@@ -22,11 +22,15 @@ El repo SHALL incluir un validador que se ejecuta con `node scripts/validar-dato
 - **THEN** el validador lo informa como error y termina con código 1
 
 ### Requirement: Errores de esquema
-El validador SHALL tratar como error (código 1): campos obligatorios faltantes o de tipo incorrecto, `id` de charla o de tema duplicados, `tema` inexistente, charla sin partes, `duracion` con formato inválido, `url` no nula que no sea un enlace de video de YouTube, `vistas` no entero ni nulo, `destacada` presente que no sea booleano, `anio` fuera de 2017–año actual, y en la próxima charla `fecha`/`hora` inválidas.
+El validador SHALL tratar como error (código 1): campos obligatorios faltantes o de tipo incorrecto, ids duplicados, `tema` que no sea una lista no vacía de ids existentes sin repetidos (en charlas nuevas también un id como texto), charla sin partes, `duracion` inválida, `url` no nula que no sea un video de YouTube, `vistas` no entero ni nulo, `destacada` no booleano, `anio` fuera de 2017–año actual, y `fecha`/`hora` inválidas en la próxima charla.
 
 #### Scenario: Tema inexistente
-- **WHEN** una charla tiene `tema: "quimica"` y no existe ese tema
+- **WHEN** una charla tiene `tema: ["quimica"]` y no existe ese tema
 - **THEN** el validador informa el `id` de la charla y el tema desconocido y termina con código 1
+
+#### Scenario: Tema vacío o repetido
+- **WHEN** una charla del catálogo tiene `tema: []` o `tema: ["geologia", "geologia"]`
+- **THEN** el validador informa la charla y el campo `tema` como error
 
 #### Scenario: Id duplicado
 - **WHEN** dos charlas tienen `id: "c010"`
@@ -78,7 +82,7 @@ Con la opción `--estricto`, el validador SHALL terminar con código 1 si queda 
 - **THEN** termina con código 0
 
 ### Requirement: Validación de correcciones
-El validador SHALL tratar como error en `data/correcciones.js`: una clave que no sea id de charla generada o nueva, un campo desconocido, un valor de tipo incorrecto, un `tema` inexistente, `confirmados` con marcas desconocidas, y en `partes` un número de parte inexistente, un campo distinto de `url` o una `url` que no sea `null` ni un video de YouTube. Los avisos de pendientes SHALL calcularse sobre la vista combinada.
+El validador SHALL tratar como error en `data/correcciones.js`: una clave que no sea id de charla, un campo desconocido, un valor de tipo incorrecto, un `tema` que no sea un id existente ni una lista no vacía de ids existentes, `confirmados` con marcas fuera de `titulo`, `disertante`, `vistas`, `partes` y `fecha`, y en `partes` un número inexistente, un campo distinto de `url` o una `url` inválida. Los avisos de pendientes SHALL calcularse sobre la vista combinada.
 
 #### Scenario: Corrección a una charla que no existe
 - **WHEN** `data/correcciones.js` tiene una entrada `c999`
@@ -89,7 +93,7 @@ El validador SHALL tratar como error en `data/correcciones.js`: una clave que no
 - **THEN** el validador informa la charla y el campo `titlo` como desconocido y termina con código 1
 
 #### Scenario: Tema inválido en una corrección
-- **WHEN** una corrección trae `tema: "quimica"`
+- **WHEN** una corrección trae `tema: "quimica"` o `tema: ["geologia", "quimica"]`
 - **THEN** el validador informa en `data/correcciones.js` la charla y el tema desconocido y termina con código 1
 
 #### Scenario: Parte inexistente

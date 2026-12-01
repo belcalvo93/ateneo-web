@@ -179,3 +179,38 @@ test('integración: la videoteca con los datos reales no muestra placeholders y 
   for (const t of temas) assert.ok(B.filtrarPorTema(charlas, t.id).length > 0, 'tema sin charlas: ' + t.id);
   assert.equal(B.filtrar(charlas, { busqueda: 'seltzer' }).every((c) => /seltzer/i.test(c.disertante + ' ' + L.tituloVisible(c))), true);
 });
+
+// ---- C-04b: varios temas por charla y chips en orden alfabético ----
+
+test('filtrarPorTema: incluye las charlas que tienen el tema entre los suyos (lista o texto)', () => {
+  const doble = charla('c200', { tema: ['agua-ambiente', 'geologia'] });
+  const texto = charla('c201', { tema: 'agua-ambiente' });
+  assert.deepEqual(B.filtrarPorTema([seltzer, litio, doble, texto], 'geologia').map((c) => c.id), ['c181', 'c200']);
+  assert.deepEqual(B.filtrarPorTema([seltzer, litio, doble, texto], 'agua-ambiente').map((c) => c.id), ['c200', 'c201']);
+});
+
+test('opcionesDeChips: «Todos los temas» primero y el resto por etiqueta, alfabético en español', () => {
+  const temas = [
+    { id: 'ia', nombre: 'Inteligencia artificial', etiqueta: 'IA y tecnología' },
+    { id: 'agua', nombre: 'Agua', etiqueta: 'Agua y ambiente' },
+    { id: 'espacio', nombre: 'Espacio', etiqueta: 'Espacio y astronomía' }
+  ];
+  assert.deepEqual(B.opcionesDeChips(temas), [
+    { id: null, etiqueta: 'Todos los temas' },
+    { id: 'agua', etiqueta: 'Agua y ambiente' },
+    { id: 'espacio', etiqueta: 'Espacio y astronomía' },
+    { id: 'ia', etiqueta: 'IA y tecnología' }
+  ]);
+});
+
+test('opcionesDeChips: tildes y mayúsculas no alteran el orden; sin etiqueta usa el nombre; ignora inválidos', () => {
+  const temas = [
+    { id: 'optica', nombre: 'Óptica', etiqueta: 'Óptica' },
+    { id: 'nubes', nombre: 'nubes', etiqueta: null },
+    { id: 'mar', nombre: 'Mar', etiqueta: 'Mar' },
+    { id: 'malo', nombre: '[Tema]', etiqueta: '[Tema]' },
+    null
+  ];
+  assert.deepEqual(B.opcionesDeChips(temas).map((o) => o.etiqueta), ['Todos los temas', 'Mar', 'nubes', 'Óptica']);
+  assert.deepEqual(B.opcionesDeChips(null), [{ id: null, etiqueta: 'Todos los temas' }]);
+});

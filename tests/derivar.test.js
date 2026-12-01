@@ -21,8 +21,14 @@ test('derivar: un tema que no existe es un error y nombra la charla', () => {
 
 test('derivar: mapea el nombre del tema a su id', () => {
   const r = derivar(sinTemaMalo, TEMAS);
-  assert.equal(por(r, 'm001').tema, 'agua-ambiente');
-  assert.equal(por(r, 'm004').tema, 'espacio-astronomia');
+  assert.deepEqual(por(r, 'm001').tema, ['agua-ambiente']);
+  assert.deepEqual(por(r, 'm004').tema, ['espacio-astronomia']);
+});
+
+test('derivar: un tema renombrado en temas.js se sigue encontrando por el nombre original del borrador', () => {
+  const sismos = { charlas: [{ id: 's001', tema: 'Ingeniería, sismos e infraestructura', anio_aprox: 2024, videos: [{ titulo_original: 'Sismos - Dr Juan Paz', duracion: '10:00', vistas: '5', url: null }] }] };
+  const temas = [{ id: 'ingenieria-sismos', nombre: 'Sismos, infraestructura y urbanismo' }];
+  assert.deepEqual(derivar(sismos, temas)[0].tema, ['ingenieria-sismos']);
 });
 
 test('derivar: renombra anio_aprox -> anio y videos -> partes, sin campos viejos ni nombre de parte', () => {

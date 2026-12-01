@@ -42,7 +42,18 @@
 
   function filtrarPorTema(charlas, tema) {
     if (!tema || tema === 'todos') return lista(charlas);
-    return lista(charlas).filter(function (c) { return c.tema === tema; });
+    return lista(charlas).filter(function (c) { return L.temasDe(c).indexOf(tema) !== -1; });
+  }
+
+  // Chips de la videoteca: «Todos los temas» primero y los temas por su texto visible, en orden alfabético
+  // en español sin distinguir tildes ni mayúsculas. El orden se calcula acá, no depende de data/temas.js.
+  function opcionesDeChips(temas) {
+    var opciones = lista(temas)
+      .filter(function (t) { return typeof t.id === 'string'; })
+      .map(function (t) { return { id: t.id, etiqueta: L.textoVisible(t.etiqueta) || L.textoVisible(t.nombre) }; })
+      .filter(function (o) { return o.etiqueta !== null; });
+    opciones.sort(function (a, b) { return a.etiqueta.localeCompare(b.etiqueta, 'es', { sensitivity: 'base' }); });
+    return [{ id: null, etiqueta: 'Todos los temas' }].concat(opciones);
   }
 
   function filtrar(charlas, opciones) {
@@ -125,6 +136,7 @@
     normalizar: normalizar,
     coincideBusqueda: coincideBusqueda,
     filtrarPorTema: filtrarPorTema,
+    opcionesDeChips: opcionesDeChips,
     filtrar: filtrar,
     ordenarPorFecha: ordenarPorFecha,
     paginar: paginar,

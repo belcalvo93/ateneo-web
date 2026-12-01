@@ -12,7 +12,7 @@ Todo lo que cambia en el sitio (charlas, próxima charla, temas, redes) vive en 
 | `correcciones.js` | Tus correcciones a las charlas ya cargadas: título, disertante, tema, año, enlaces, «destacada»… | **Sí**: es el lugar para corregir |
 | `charlas-nuevas.js` | Las charlas que se agregan de ahora en más | **Sí**: es el lugar para agregar |
 | `sitio.js` | Los datos generales: correo de contacto, redes, link de Zoom del semestre, video de presentación, fotos de «Quiénes somos», formulario «Sumate al Ateneo», Mesa Organizadora (con `mostrar: true/false`), entrevistas de radio y PDF de la Declaración | Muy de vez en cuando |
-| `temas.js` | Los temas (Geología, IA, etc.) y sus nombres cortos | Casi nunca; son 8 temas confirmados y se sumarán 2 cuando Agustina informe los nombres |
+| `temas.js` | Los temas (Geología, IA, etc.), sus nombres cortos y el enlace a su lista de reproducción de YouTube | Casi nunca: cuando Agustina cree una lista nueva, se agrega su tema con el enlace (`playlist_url`) |
 | `charlas.js` | El catálogo de las 186 charlas (con sus videos de YouTube) | **No**: lo genera un script y se pisa cada vez que se regenera |
 | `archivo-charlas.js` | Fecha exacta, disertante y título de las charlas que coinciden con seguridad con el archivo 2020–2026 del sitio viejo | **No**: lo genera `scripts/cruzar-archivo.js`; lo que escribas en `correcciones.js` manda sobre él |
 | `charlas-borrador.json` | El borrador original del que salió el catálogo | **Nunca**: es solo el origen |
@@ -123,11 +123,11 @@ window.AAC_CORRECCIONES = {
 Separá cada charla de la siguiente con una coma (la última no lleva coma). Qué se puede escribir:
 
 - **titulo**, **disertante**: el dato real, entre comillas. Al completarlos con un texto real (no entre corchetes), la marca correspondiente de `revisar` se borra sola.
-- **tema**: uno de los ids de `temas.js` (más abajo).
+- **tema**: el id de un tema de `temas.js` entre comillas (`"geologia"`) o, si la charla es de varios temas, una lista (`["geologia", "agua-ambiente"]`). Reemplaza los temas que sacó el generador de las listas de reproducción: usalo solo si la charla está mal ubicada en YouTube.
 - **anio**: un número de cuatro cifras, sin comillas.
 - **fecha**: la fecha exacta, entre comillas y con el formato `"DD/MM/AAAA"` (por ejemplo `"11/11/2022"`). Con fecha no hace falta `anio`: sale de la fecha. La portada ordena «Últimas charlas» por esta fecha y la muestra en la tarjeta.
 - **destacada**: `true` fija la charla como destacada en la portada. Las «más vistas» se arman solas a partir de las vistas.
-- **confirmados**: lista de marcas de `revisar` que ya revisaste y están bien como están (`titulo`, `disertante`, `vistas`, `partes`). Sirve, por ejemplo, para un título que está todo en mayúsculas y es correcto.
+- **confirmados**: lista de marcas de `revisar` que ya revisaste y están bien como están (`titulo`, `disertante`, `vistas`, `partes`, `fecha`). Sirve, por ejemplo, para un título que está todo en mayúsculas y es correcto.
 - **partes**: el enlace de una parte. El número es el de «Parte N» que ve el público (`1`, `2`…). Con `url: null` la parte queda sin enlace (para anular uno automático equivocado).
 
 Cualquier otro nombre de campo es un error (el validador lo avisa). Una corrección mal escrita no rompe el sitio: simplemente se ignora hasta que la arregles.
@@ -156,8 +156,8 @@ Cualquier otro nombre de campo es un error (el validador lo avisa). Una correcci
   }
 ```
 
-- **id**: el siguiente número libre (`c187`, `c188`…). No puede repetirse con ninguna otra charla.
-- **tema**: uno de estos ids: `geologia`, `ia-tecnologia`, `agua-ambiente`, `neurociencia-salud`, `historia-cultura`, `espacio-astronomia`, `fisica-matematica`, `ingenieria-sismos` (la lista completa está en `temas.js`).
+- **id**: el siguiente número libre (hoy `c188`, `c189`…; `c187` ya está usado). No puede repetirse con ninguna otra charla.
+- **tema**: el tema de la lista de reproducción donde está el video, como id entre comillas (o una lista de ids si está en varias): `geologia`, `ia-tecnologia`, `agua-ambiente`, `neurociencia-salud`, `historia-cultura`, `espacio-astronomia`, `fisica-matematica`, `ingenieria-sismos` (la lista completa está en `temas.js`). `npm run temas` avisa si no coincide con las listas.
 - **anio**: un número de cuatro cifras, sin comillas.
 - **partes**: una por cada video de YouTube. Si la charla está partida en varios videos, copiá el bloque `{ … }` de la parte tantas veces como haga falta, **en orden** (Parte 1, Parte 2…) y separadas por comas. Los nombres «Charla» o «Parte N» se arman solos; no se escriben.
 - **duracion**: `M:SS`, `MM:SS` o `H:MM:SS` (por ejemplo `"45:10"` o `"1:02:30"`).

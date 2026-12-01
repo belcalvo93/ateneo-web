@@ -267,3 +267,48 @@ test('reporte de dudosos: sin dudosos lo dice y cada sección vacía muestra (ni
   assert.match(md, /\(ninguna\)/);
   assert.match(md, /Asignadas por título \(4\)/);
 });
+
+// ---- temas (C-04b): conservación desde el catálogo vigente y listas de reproducción ----
+
+const { temasPorVideo, leerListas } = require('../scripts/lib/playlists.js');
+const TEMAS_LISTAS = [
+  { id: 'geologia', nombre: 'Geología', playlist_url: 'https://www.youtube.com/playlist?list=PLgeo' },
+  { id: 'ia-tecnologia', nombre: 'IA', playlist_url: 'https://www.youtube.com/playlist?list=PLia' }
+];
+const listasCon = (geo, ia) => temasPorVideo(leerListas([
+  { id: 'PLgeo', title: 'Geo', entries: geo.map((id) => ({ id })) },
+  { id: 'PLia', title: 'IA', entries: ia.map((id) => ({ id })) }
+]), TEMAS_LISTAS);
+
+test('regenerar: sin listas ni catálogo previo, el tema sale del borrador como lista', () => {
+  const r = regenerar(entrada());
+  assert.deepEqual(r.charlas.map((c) => c.tema), [['geologia'], ['ia-tecnologia'], ['geologia']]);
+});
+
+test('regenerar: sin listas conserva el tema del catálogo vigente (texto viejo → lista)', () => {
+  const previas = clon(regenerar(entrada()).charlas);
+  previas[0].tema = 'ia-tecnologia';
+  previas[1].tema = ['geologia', 'ia-tecnologia'];
+  const r = regenerar(entrada({ previas }));
+  assert.deepEqual(r.charlas.map((c) => c.tema), [['ia-tecnologia'], ['geologia', 'ia-tecnologia'], ['geologia']]);
+  assert.equal(r.temas, null);
+});
+
+test('regenerar: con listas, el tema sale de la lista de las partes y se informan cambios y charlas sin lista', () => {
+  const previas = clon(regenerar(entrada()).charlas);
+  const r = regenerar(entrada({ previas, temas: TEMAS_LISTAS, listas: listasCon(['RRRRRRRRRR1'], ['LLLLLLLLLLL', 'RRRRRRRRRR2']) }));
+  assert.deepEqual(r.charlas.map((c) => c.tema), [['ia-tecnologia'], ['geologia', 'ia-tecnologia'], ['geologia']]);
+  assert.deepEqual(r.temas.cambios.map((x) => [x.charla, x.antes, x.despues]), [
+    ['c001', ['geologia'], ['ia-tecnologia']],
+    ['c002', ['ia-tecnologia'], ['geologia', 'ia-tecnologia']]
+  ]);
+  assert.deepEqual(r.temas.sinLista.map((x) => x.charla), ['c003']);
+  assert.deepEqual(r.temas.partesEnListasDistintas.map((x) => x.charla), ['c002']);
+});
+
+test('compararCatalogos: informa un cambio de tema', () => {
+  const a = regenerar(entrada()).charlas;
+  const b = clon(a);
+  b[0].tema = ['ia-tecnologia'];
+  assert.deepEqual(compararCatalogos(a, b), ['c001 · tema: era ["geologia"], ahora ["ia-tecnologia"]']);
+});

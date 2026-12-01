@@ -652,3 +652,26 @@ test('mostrarZoom: solo con fecha cargada y antes o durante la charla (faltan, h
   for (const tipo of ['faltan', 'hoy', 'pronto', 'en-vivo']) assert.equal(L.mostrarZoom(tipo), true, tipo);
   for (const tipo of ['terminada', 'sin-fecha', undefined, 'otro']) assert.equal(L.mostrarZoom(tipo), false, String(tipo));
 });
+
+// ---- tema como lista (C-04b) ----
+
+test('temasDe: siempre una lista de ids (texto suelto → lista de uno; otra cosa → vacía)', () => {
+  assert.deepEqual(L.temasDe({ tema: ['geologia', 'agua'] }), ['geologia', 'agua']);
+  assert.deepEqual(L.temasDe({ tema: 'geologia' }), ['geologia']);
+  assert.deepEqual(L.temasDe({ tema: [5, 'agua'] }), ['agua']);
+  assert.deepEqual(L.temasDe({}), []);
+  assert.deepEqual(L.temasDe(null), []);
+});
+
+test('conteoPorTema: una charla con dos temas cuenta en los dos, y un tema repetido cuenta una vez', () => {
+  const lista = [charla('c1', { tema: ['geologia', 'agua'] }), charla('c2', { tema: ['agua', 'agua'] })];
+  assert.deepEqual(L.conteoPorTema(TEMAS, lista).map((t) => [t.id, t.cantidad]), [['geologia', 1], ['agua', 2], ['vacio', 0]]);
+});
+
+test('textoDeTemas: etiquetas de todos los temas de la charla separadas por « · », sin los desconocidos', () => {
+  const etiquetas = { geologia: 'Geología', agua: 'Agua y ambiente' };
+  assert.equal(L.textoDeTemas(charla('c1', { tema: ['geologia', 'agua'] }), etiquetas), 'Geología · Agua y ambiente');
+  assert.equal(L.textoDeTemas(charla('c1', { tema: ['agua', 'quimica'] }), etiquetas), 'Agua y ambiente');
+  assert.equal(L.textoDeTemas(charla('c1', { tema: ['quimica'] }), etiquetas), null);
+  assert.equal(L.textoDeTemas(charla('c1', { tema: ['agua'] }), null), null);
+});

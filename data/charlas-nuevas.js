@@ -20,4 +20,19 @@
 
   Después de editar, comprobá que no se rompió nada:  node scripts/validar-datos.js
 */
-window.AAC_CHARLAS_NUEVAS = [];
+window.AAC_CHARLAS_NUEVAS = [
+  // c187: video subido a YouTube el 13/11/2026 (no estaba en la foto del canal del 06/11). Título sin la errata
+  // «ARGTIFICIALES» del video; disertante según el título y la descripción del video. La fecha real de la charla
+  // falta confirmarla (por eso "revisar": ["fecha"]); cuando se sepa, va en data/correcciones.js:  c187: { fecha: "dd/mm/aaaa" }
+  {
+    "id": "c187",
+    "titulo": "Redes neuronales artificiales",
+    "disertante": "Víctor Savone",
+    "tema": "ia-tecnologia",
+    "anio": 2026,
+    "partes": [
+      { "duracion": "58:02", "url": "https://www.youtube.com/watch?v=2yrRXvk3lYo", "vistas": 37, "titulo_original": "REDES NEURONALES ARGTIFICIALES: ING.  VICTOR SAVONE" }
+    ],
+    "revisar": ["fecha"]
+  }
+];

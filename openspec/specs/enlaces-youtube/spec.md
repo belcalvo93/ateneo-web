@@ -73,11 +73,15 @@ El repo SHALL documentar el comando exacto de `yt-dlp` (`--flat-playlist` sobre 
 - **THEN** obtiene el archivo de entrada, corre el cruce y regenera `data/charlas.js` con los enlaces confirmados
 
 ### Requirement: Estructura estable al regenerar
-Al regenerar `data/charlas.js`, los ids de charla, la agrupación de partes, su orden, `titulo_original`, `duracion`, `anio`, `tema`, `titulo` y `disertante` SHALL salir del borrador (`data/charlas-borrador.json`) y MUST NOT cambiar por cambios en el canal (títulos, orden, videos nuevos o borrados). Una parte se identifica por id de charla y número de parte en el orden final.
+Al regenerar `data/charlas.js`, los ids de charla, la agrupación y el orden de las partes, `titulo_original`, `duracion`, `anio`, `titulo` y `disertante` SHALL salir del borrador y MUST NOT cambiar por cambios en el canal. El `tema` SHALL salir de las listas de reproducción si hay foto de listas y, si no, conservarse del catálogo vigente (ver `temas-playlists`). Una parte se identifica por id de charla y número de parte.
 
 #### Scenario: El canal cambia de títulos y orden
 - **WHEN** la foto del canal tiene los mismos videos con otros títulos y en otro orden
 - **THEN** el catálogo regenerado tiene las mismas charlas, con los mismos ids, partes y orden
+
+#### Scenario: Regenerar sin foto de listas
+- **WHEN** se regenera sin `scripts/salida/playlists/`
+- **THEN** cada charla conserva el tema que tenía en el `data/charlas.js` vigente
 
 ### Requirement: Regeneración conservadora de enlaces
 Cada parte SHALL recibir su enlace en este orden: (1) el fijado a mano en `data/correcciones.js`; (2) el que tenía en el `data/charlas.js` actual, si su video sigue en la foto del canal y el `titulo_original` de esa posición no cambió; (3) un video libre con título único según el cruce; (4) si no, `url` en `null` y la parte va al reporte de dudosos. Un video MUST usarse a lo sumo una vez (incluidos los de enlaces manuales y charlas nuevas) y lo ambiguo o aproximado MUST NOT asignarse.

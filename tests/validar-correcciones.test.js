@@ -14,9 +14,9 @@ function datos() {
       { id: 'ia-tecnologia', nombre: 'IA', etiqueta: 'IA', playlist_url: null }
     ],
     charlas: [
-      { id: 'c001', titulo: '[Título]', disertante: '[Disertante]', tema: 'geologia', anio: 2024,
+      { id: 'c001', titulo: '[Título]', disertante: '[Disertante]', tema: ['geologia'], anio: 2024,
         partes: [{ duracion: '10:00', url: YT, vistas: 5, titulo_original: 'a' }], revisar: ['titulo', 'disertante'] },
-      { id: 'c002', titulo: 'Redes', disertante: 'Dr Juan Paz', tema: 'ia-tecnologia', anio: 2020,
+      { id: 'c002', titulo: 'Redes', disertante: 'Dr Juan Paz', tema: ['ia-tecnologia'], anio: 2020,
         partes: [{ duracion: '10:00', url: YT, vistas: 5, titulo_original: 'b' }, { duracion: '9:05', url: null, vistas: 0, titulo_original: 'c' }], revisar: [] }
     ],
     correcciones: {},
@@ -211,4 +211,26 @@ test('archivo cruzado ausente: sin error', () => {
   const d = datos();
   delete d.archivo;
   assert.deepEqual(err(d), []);
+});
+
+// ---- tema como texto o lista (C-04b) ----
+
+test('validar: en correcciones y charlas nuevas, tema puede ser un texto o una lista de temas existentes', () => {
+  const d = datos();
+  d.correcciones = { c001: { tema: ['geologia', 'ia-tecnologia'] }, c002: { tema: 'geologia' } };
+  d.nuevas = [nueva({ tema: ['ia-tecnologia'] }), nueva({ id: 'c004', tema: 'geologia', partes: [{ duracion: '5:00', url: 'https://www.youtube.com/watch?v=fffffffffff', vistas: null, titulo_original: 'm' }] })];
+  assert.deepEqual(validar(d, OPC).errores, []);
+});
+
+test('validar: en correcciones, una lista vacía o con un tema inexistente es error', () => {
+  const d = datos();
+  d.correcciones = { c001: { tema: [] }, c002: { tema: ['geologia', 'quimica'] } };
+  const e = validar(d, OPC).errores;
+  assert.deepEqual(e.map((x) => [x.charla, x.campo]), [['c001', 'tema'], ['c002', 'tema']]);
+});
+
+test('validar: fecha es una marca válida en confirmados', () => {
+  const d = datos();
+  d.correcciones = { c001: { confirmados: ['fecha'] } };
+  assert.deepEqual(validar(d, OPC).errores, []);
 });

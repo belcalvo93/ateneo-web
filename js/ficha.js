@@ -61,7 +61,7 @@
     tarjeta.appendChild(miniatura);
 
     var cuerpo = crear('div', 'cuerpo');
-    var tema = opt.etiquetasDeTema ? opt.etiquetasDeTema[charla.tema] : null;
+    var tema = L.textoDeTemas(charla, opt.etiquetasDeTema); // todos los temas de la charla, separados por « · »
     if (tema) cuerpo.appendChild(crear('span', 'tema', tema));
     var h3 = crear('h3');
     if (url) {

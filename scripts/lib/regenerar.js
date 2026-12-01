@@ -6,6 +6,7 @@
 const { derivar } = require('./derivar.js');
 const { normalizar, duracionASegundos } = require('./normalizar.js');
 const { cruzarPartes } = require('./cruce.js');
+const { temasDe, asignarTemas } = require('./playlists.js');
 
 const ORDEN_REVISAR = ['titulo', 'disertante', 'vistas', 'partes'];
 const RE_ID_VIDEO = /(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/)([\w-]{11})/;
@@ -22,7 +23,8 @@ function idDeVideo(url) {
 
 const resumirVideo = (v) => ({ id: v.id, title: v.title, duration: v.duration });
 
-// entrada: { borrador, temas, videos (de leerCanal), previas (AAC_CHARLAS actual o null), correcciones, nuevas }
+// entrada: { borrador, temas, videos (de leerCanal), previas (AAC_CHARLAS actual o null), correcciones, nuevas,
+//           listas (opcional: temasPorVideo de scripts/lib/playlists.js) }
 // salida: { charlas, asignadas, dudosos, manualesFueraDeFoto, videosNuevos, tituloCambiado, resumen }
 function regenerar(entrada) {
   const { borrador, temas, videos, previas } = entrada;
@@ -30,7 +32,7 @@ function regenerar(entrada) {
   const nuevas = Array.isArray(entrada.nuevas) ? entrada.nuevas : [];
 
   // 1) la estructura sale siempre del borrador, nunca del canal
-  const charlas = derivar(borrador, temas);
+  let charlas = derivar(borrador, temas);
   const videoPorId = new Map(videos.map((v) => [v.id, v]));
   const usados = new Set(); // videos ya reservados o asignados: se usan a lo sumo una vez
 
@@ -140,9 +142,23 @@ function regenerar(entrada) {
     c.revisar = ORDEN_REVISAR.filter((m) => marcas.has(m));
   }
 
+  // 6) temas: se conserva el del catálogo vigente y, si hay foto de las listas, manda la lista de las partes
+  for (const c of charlas) {
+    const previa = previaPorId.get(c.id);
+    const anterior = previa ? temasDe(previa.tema) : [];
+    if (anterior.length > 0) c.tema = anterior;
+  }
+  let temasInfo = null;
+  if (entrada.listas) {
+    const a = asignarTemas(charlas, entrada.listas);
+    charlas = a.charlas;
+    temasInfo = { cambios: a.cambios, sinLista: a.sinLista, partesEnListasDistintas: a.partesEnListasDistintas };
+  }
+
   asignadas.sort((a, b) => orden.get(a.charla + '|' + a.parte) - orden.get(b.charla + '|' + b.parte));
   return {
     charlas,
+    temas: temasInfo,
     asignadas,
     dudosos,
     manualesFueraDeFoto,

@@ -15,7 +15,20 @@ const CAMPOS_CHARLA = ['id', 'titulo', 'disertante', 'tema', 'anio', 'partes', '
 const ARCHIVO_CRUZADO = 'data/archivo-charlas.js';
 const CAMPOS_CORRECCION = ['titulo', 'disertante', 'tema', 'anio', 'fecha', 'destacada', 'confirmados', 'partes'];
 const CAMPOS_CRUZADO = ['fecha', 'disertante', 'titulo'];
-const MARCAS_REVISAR = ['titulo', 'disertante', 'vistas', 'partes'];
+const MARCAS_REVISAR = ['titulo', 'disertante', 'vistas', 'partes', 'fecha'];
+
+// Problema con un valor de tema, o null si está bien. Una lista no vacía, sin repetidos, de ids existentes;
+// con aceptaTexto también un id suelto entre comillas (charlas nuevas y correcciones, que se escriben a mano).
+function problemaDeTema(tema, idsTema, aceptaTexto) {
+  if (aceptaTexto && typeof tema === 'string') return idsTema.has(tema) ? null : 'el tema "' + tema + '" no existe en data/temas.js';
+  const forma = aceptaTexto ? 'tiene que ser el id de un tema entre comillas o una lista de ids, por ejemplo ["geologia"]' : 'tiene que ser una lista de ids de tema, por ejemplo ["geologia"]';
+  if (!Array.isArray(tema) || tema.length === 0 || tema.some((t) => typeof t !== 'string')) return forma;
+  const desconocido = tema.find((t) => !idsTema.has(t));
+  if (desconocido !== undefined) return 'el tema "' + desconocido + '" no existe en data/temas.js';
+  if (new Set(tema).size !== tema.length) return 'tiene un tema repetido';
+  return null;
+}
+const listaDeTemas = (tema) => (typeof tema === 'string' ? [tema] : Array.isArray(tema) ? tema : []);
 const CAMPOS_PARTE = ['duracion', 'url', 'vistas', 'titulo_original'];
 const CAMPOS_PROXIMA = ['titulo', 'disertante', 'descripcion', 'fecha', 'hora', 'lugar', 'modalidad', 'zoom_url', 'calendar_url', 'correo_inscripcion'];
 // Enlaces opcionales de la próxima charla: null es un estado válido y permanente, no un pendiente.
@@ -117,8 +130,11 @@ function validar(datos, opciones) {
         if (!esTextoNoVacio(c[campo])) err(null, campo, 'falta o no es texto (si no se sabe, dejá un placeholder como [' + (campo === 'titulo' ? 'Título' : 'Disertante') + '])');
       }
 
-      if (typeof c.tema !== 'string') err(null, 'tema', 'falta el tema');
-      else if (!idsTema.has(c.tema)) err(null, 'tema', 'el tema "' + c.tema + '" no existe en data/temas.js');
+      if (!('tema' in c)) err(null, 'tema', 'falta el tema');
+      else {
+        const problema = problemaDeTema(c.tema, idsTema, archivo === ARCHIVO_NUEVAS);
+        if (problema) err(null, 'tema', problema);
+      }
 
       if (!Number.isInteger(c.anio)) err(null, 'anio', 'tiene que ser un número entero (por ejemplo 2024)');
       else if (c.anio < 2017 || c.anio > anioActual) err(null, 'anio', 'el año ' + c.anio + ' está fuera de 2017–' + anioActual);
@@ -178,8 +194,8 @@ function validar(datos, opciones) {
         else if (k === 'titulo' || k === 'disertante') {
           if (!esTextoNoVacio(c[k])) e('tiene que ser texto entre comillas');
         } else if (k === 'tema') {
-          if (typeof c.tema !== 'string') e('tiene que ser el id de un tema entre comillas');
-          else if (!idsTema.has(c.tema)) e('el tema "' + c.tema + '" no existe en data/temas.js');
+          const problema = problemaDeTema(c.tema, idsTema, true);
+          if (problema) e(problema);
         } else if (k === 'anio') {
           if (!Number.isInteger(c.anio)) e('tiene que ser un número entero (por ejemplo 2024)');
           else if (c.anio < 2017 || c.anio > anioActual) e('el año ' + c.anio + ' está fuera de 2017–' + anioActual);
@@ -265,7 +281,7 @@ function validar(datos, opciones) {
         aviso('placeholder', archivo, ref, null, campo, 'falta completar ' + campo + ' (' + c[campo].trim() + ')');
       }
     }
-    if (typeof c.tema === 'string' && idsTema.has(c.tema)) usoPorTema.set(c.tema, (usoPorTema.get(c.tema) || 0) + 1);
+    for (const t of new Set(listaDeTemas(c.tema))) if (idsTema.has(t)) usoPorTema.set(t, (usoPorTema.get(t) || 0) + 1);
     if (Array.isArray(c.revisar) && c.revisar.every((x) => typeof x === 'string')) {
       if (c.revisar.length > 0) resumen.charlasConRevisar += 1;
       for (const campo of c.revisar) {

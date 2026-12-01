@@ -18,7 +18,7 @@ ProximaCharla (singleton, independiente)
 ## Entidades
 
 ### Tema
-- `id` (string único en minúsculas y guiones, p. ej. `agua-ambiente`; las charlas lo referencian), `nombre` (string completo), `etiqueta` (string corto, el de los chips) y `playlist_url` (string | null). Viven en `data/temas.js`. **Ocho temas confirmados** por Agustina el 16/11/2026 (DD-05). Sumará **2 temas más**, con nombres todavía sin informar: no se agregan ni se inventan hasta que los pase; cuando lleguen se suman a `temas.js` y se reclasifican las charlas que correspondan.
+- `id` (string único en minúsculas y guiones, p. ej. `agua-ambiente`; las charlas lo referencian), `nombre` (string completo), `etiqueta` (string corto, el de los chips) y `playlist_url` (string | null). Viven en `data/temas.js`. **Ocho temas confirmados** por Agustina el 16/11/2026 (DD-05). Desde el 01/12/2026 sus **8 listas de reproducción** son la fuente oficial: cada tema se vincula a su lista por el id de `playlist_url` (C-04b). Las 2 categorías nuevas no aparecieron en las listas; si Agustina crea una lista nueva, se agrega su tema con el enlace y `npm run temas` la asigna.
 
 | Tema | Charlas | Videos |
 |---|---|---|
@@ -31,7 +31,7 @@ ProximaCharla (singleton, independiente)
 | Física y matemática | 17 | 27 |
 | Ingeniería, sismos e infraestructura | 15 | 25 |
 
-Los mockups usan etiquetas cortas (Historia y cultura, Agua y ambiente, IA y tecnología, Neurociencia y salud, Ingeniería y sismos); el mapeo nombre completo ↔ etiqueta está en `etiqueta` (ver `10` IN-03). `playlist_url` queda en `null` hasta que exista la lista (RF-07); Agustina empezó a armar las playlists por tema el 16/11/2026, lo que habilita IN-08. Ids: `geologia`, `ia-tecnologia`, `agua-ambiente`, `neurociencia-salud`, `historia-cultura`, `espacio-astronomia`, `fisica-matematica`, `ingenieria-sismos`.
+Los mockups usan etiquetas cortas (Historia y cultura, Agua y ambiente, IA y tecnología, Neurociencia y salud, Ingeniería y sismos); el mapeo nombre completo ↔ etiqueta está en `etiqueta` (ver `10` IN-03). Los 8 temas tienen `playlist_url` desde el 01/12/2026 (RF-07, IN-08). `ingenieria-sismos` se llama «Sismos, infraestructura y urbanismo» (etiqueta «Sismos y urbanismo»), como la lista de Agustina; el id no cambió. Los chips de la videoteca se ordenan alfabéticamente solos. Ids: `geologia`, `ia-tecnologia`, `agua-ambiente`, `neurociencia-salud`, `historia-cultura`, `espacio-astronomia`, `fisica-matematica`, `ingenieria-sismos`.
 
 ### Archivos de datos y quién los escribe
 
@@ -50,7 +50,7 @@ Los mockups usan etiquetas cortas (Historia y cultura, Agua y ambiente, IA y tec
 - `id` (string, `c001`…`c186`)
 - `titulo` (string; `[Título]` si no se pudo extraer; **null en las 186 del borrador**, la derivación solo lo completa cuando separa al disertante con alta confianza)
 - `disertante` (string; `[Disertante]` si no se pudo extraer; ídem)
-- `tema` (string, `id` de un Tema)
+- `tema` (lista de `id` de Tema, no vacía; sale de las listas de reproducción del canal con `npm run temas` desde C-04b, 01/12/2026; una charla en varias listas tiene varios temas. En `correcciones.js` y `charlas-nuevas.js` se acepta también un id suelto como texto)
 - `anio` (int, 2020–2026; sale de «hace X años» al 06/11/2026, **es aproximado**: se avisa una sola vez, en la cabecera de `charlas.js` y en la guía; en el borrador se llama `anio_aprox`)
 - `partes` (Parte[]; 1 a 4; en el borrador se llama `videos`; se ordenan por número de parte)
 - `revisar` (string[]: nombres de campos dudosos, p. ej. `["titulo", "disertante"]`; vacía si no hay dudas)

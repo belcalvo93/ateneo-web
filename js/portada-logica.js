@@ -190,10 +190,26 @@
 
   // ---- temas ----
 
+  // Temas de una charla como lista de ids (un texto suelto, de datos viejos, pasa a lista de uno).
+  function temasDe(charla) {
+    if (!esObjeto(charla)) return [];
+    if (typeof charla.tema === 'string') return [charla.tema];
+    return Array.isArray(charla.tema) ? charla.tema.filter(function (t) { return typeof t === 'string'; }) : [];
+  }
+
+  // Etiquetas de todos los temas de la charla, separadas por « · »; null si no hay ninguna conocida.
+  function textoDeTemas(charla, etiquetas) {
+    if (!esObjeto(etiquetas)) return null;
+    var textos = temasDe(charla).map(function (id) { return textoVisible(etiquetas[id]); }).filter(Boolean);
+    return textos.length > 0 ? textos.join(' · ') : null;
+  }
+
   function conteoPorTema(temas, charlas) {
     var cantidades = {};
     lista(charlas).forEach(function (c) {
-      if (typeof c.tema === 'string') cantidades[c.tema] = (cantidades[c.tema] || 0) + 1;
+      temasDe(c).filter(function (t, i, ts) { return ts.indexOf(t) === i; }).forEach(function (t) {
+        cantidades[t] = (cantidades[t] || 0) + 1;
+      });
     });
     var salida = [];
     lista(temas).forEach(function (t) {
@@ -408,6 +424,8 @@
     enlaceSeguro: enlaceSeguro,
     correoVisible: correoVisible,
     tituloVisible: tituloVisible,
+    temasDe: temasDe,
+    textoDeTemas: textoDeTemas,
     disertanteVisible: disertanteVisible,
     idDeVideo: idDeVideo,
     miniatura: miniatura,

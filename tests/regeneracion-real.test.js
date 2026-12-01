@@ -25,10 +25,16 @@ const fotoSintetica = () =>
   );
 const contar = (charlas) => [charlas.length, charlas.reduce((n, c) => n + c.partes.length, 0)];
 
+// Las 9 charlas que cambiaron de tema con las listas de reproducción (C-04b, aprobadas el 01/12/2026).
+const CAMBIOS_POR_LISTAS = ['c051', 'c052', 'c067', 'c078', 'c086', 'c096', 'c097', 'c098', 'c113'];
+
 test('regresión: regenerar con las entradas actuales reproduce el catálogo versionado (186 / 310, mismas URLs y vistas)', () => {
   const r = regenerar({ borrador, temas, videos: fotoSintetica(), previas: null, correcciones: {}, nuevas: [] });
   assert.deepEqual(contar(r.charlas), [186, 310]);
-  assert.deepEqual(compararCatalogos(versionadas, r.charlas), []);
+  // Sin catálogo previo ni listas, el tema sale del borrador: solo difieren las 9 charlas que cambiaron por las listas.
+  const dif = compararCatalogos(versionadas, r.charlas);
+  assert.deepEqual(dif.map((d) => d.split(' ')[0]), CAMBIOS_POR_LISTAS);
+  assert.ok(dif.every((d) => / · tema: /.test(d)));
   assert.deepEqual(r.charlas.map((c) => c.id), versionadas.map((c) => c.id));
   assert.equal(r.dudosos.length, 0);
   assert.equal(r.videosNuevos.length, 0);

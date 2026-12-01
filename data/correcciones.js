@@ -8,7 +8,8 @@
   Qué se puede corregir en cada charla (todos los campos son opcionales):
     titulo       "Texto"          título real de la charla
     disertante   "Texto"          nombre de quien disertó
-    tema         "geologia"       id de un tema de data/temas.js
+    tema         "geologia"       id de un tema de data/temas.js, o una lista ["geologia", "agua-ambiente"];
+                                  reemplaza los temas que salen de las listas de reproducción
     anio         2023             año real, número sin comillas (si ponés fecha, no hace falta)
     fecha        "11/11/2022"     fecha exacta, DD/MM/AAAA; el año sale de acá
     destacada    true             fija la charla como destacada en la portada
