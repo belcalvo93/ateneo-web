@@ -10,7 +10,7 @@ Todo lo que cambia en el sitio (charlas, próxima charla, temas, redes) vive en 
 |---------|-----------|-------------------|
 | `proxima-charla.js` | Los datos de la próxima charla (título, disertante, fecha, hora…) | **Sí**, cada semana |
 | `correcciones.js` | Tus correcciones a las charlas ya cargadas: título, disertante, tema, año, enlaces, «destacada»… | **Sí**: es el lugar para corregir |
-| `charlas-nuevas.js` | Las charlas que se agregan de ahora en más | **Sí**: es el lugar para agregar |
+| `charlas-nuevas.js` | Las charlas que se agregan de ahora en más (las que se dieron pero todavía no tienen video están anotadas en `docs/charlas-pendientes.md`) | **Sí**: es el lugar para agregar |
 | `sitio.js` | Los datos generales: correo de contacto, redes, link de Zoom del semestre, video de presentación, fotos de «Quiénes somos», formulario «Sumate al Ateneo», Mesa Organizadora por cargo (con `mostrar: true/false`), entrevistas de radio, PDF de la Declaración (`url` y `tamano`; en Elementor, la URL de la biblioteca de medios) y aviso de receso (`receso`: `activo`, `titulo`, `texto`) | Muy de vez en cuando |
 | `temas.js` | Los temas (Geología, IA, etc.), sus nombres cortos y el enlace a su lista de reproducción de YouTube | Casi nunca: cuando Agustina cree una lista nueva, se agrega su tema con el enlace (`playlist_url`) |
 | `charlas.js` | El catálogo de las 186 charlas (con sus videos de YouTube) | **No**: lo genera un script y se pisa cada vez que se regenera |
@@ -125,7 +125,7 @@ Separá cada charla de la siguiente con una coma (la última no lleva coma). Qu�
 - **titulo**, **disertante**: el dato real, entre comillas. Al completarlos con un texto real (no entre corchetes), la marca correspondiente de `revisar` se borra sola.
 - **tema**: el id de un tema de `temas.js` entre comillas (`"geologia"`) o, si la charla es de varios temas, una lista (`["geologia", "agua-ambiente"]`). Reemplaza los temas que sacó el generador de las listas de reproducción: usalo solo si la charla está mal ubicada en YouTube.
 - **anio**: un número de cuatro cifras, sin comillas.
-- **fecha**: la fecha exacta, entre comillas y con el formato `"DD/MM/AAAA"` (por ejemplo `"11/11/2022"`). Con fecha no hace falta `anio`: sale de la fecha. La portada ordena «Últimas charlas» por esta fecha y la muestra en la tarjeta.
+- **fecha**: la fecha exacta, entre comillas y con el formato `"DD/MM/AAAA"` (por ejemplo `"11/11/2022"`). Con fecha no hace falta `anio`: sale de la fecha. Las charlas son los viernes: si la fecha de la placa del video o de la subida cae otro día, usá el viernes anterior (la charla se grabó antes) y, si ese viernes ya tiene otra charla, el siguiente. El validador avisa si una fecha no es viernes. La portada ordena «Últimas charlas» por esta fecha y la muestra en la tarjeta.
 - **destacada**: `true` fija la charla como destacada en la portada. Las «más vistas» se arman solas a partir de las vistas.
 - **confirmados**: lista de marcas de `revisar` que ya revisaste y están bien como están (`titulo`, `disertante`, `vistas`, `partes`, `fecha`). Sirve, por ejemplo, para un título que está todo en mayúsculas y es correcto.
 - **partes**: el enlace de una parte. El número es el de «Parte N» que ve el público (`1`, `2`…). Con `url: null` la parte queda sin enlace (para anular uno automático equivocado).

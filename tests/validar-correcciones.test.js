@@ -274,3 +274,18 @@ test('validar: orden_partes tiene que ser una permutación de las partes de la c
     assert.deepEqual(camposDe(d), [['c002', 'orden_partes']], JSON.stringify(orden));
   }
 });
+
+// ---- las charlas son los viernes (autora, 02/12/2026) ----
+
+test('validar: una fecha que no cae en viernes es un aviso (no un error) con el día, el viernes anterior y el siguiente', () => {
+  const d = datos();
+  d.correcciones = { c001: { fecha: '22/08/2023' }, c002: { fecha: '25/08/2023' } };
+  const r = validar(d, OPC);
+  assert.deepEqual(r.errores, []);
+  const avisos = r.avisos.filter((a) => a.tipo === 'fecha-no-viernes');
+  assert.deepEqual(avisos.map((a) => a.charla), ['c001']);
+  assert.match(avisos[0].mensaje, /martes/);
+  assert.match(avisos[0].mensaje, /anterior, 18\/08\/2023/);
+  assert.match(avisos[0].mensaje, /siguiente, 25\/08\/2023/);
+  assert.equal(validar(d, { ...OPC, estricto: true }).avisos.some((a) => a.tipo === 'fecha-no-viernes'), true);
+});

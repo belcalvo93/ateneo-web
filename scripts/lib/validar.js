@@ -314,6 +314,21 @@ function validar(datos, opciones) {
     if (hoy && typeof c.fecha === 'string' && clave(c.fecha) > clave(hoy)) {
       aviso('fecha-futura', archivo, ref, null, 'fecha', 'la fecha ' + c.fecha + ' es posterior a hoy y la charla ya está publicada');
     }
+    // Las charlas son los viernes: otro día suele ser la fecha de la placa o del archivo. Se sugiere el viernes anterior
+    // (la charla se grabó antes) y, si ese ya tiene otra charla, el siguiente.
+    if (typeof c.fecha === 'string' && fechaValida(c.fecha)) {
+      const f = new Date(Date.UTC(Number(c.fecha.slice(6)), Number(c.fecha.slice(3, 5)) - 1, Number(c.fecha.slice(0, 2)), 12));
+      const dia = f.getUTCDay();
+      if (dia !== 5) {
+        const anterior = new Date(f.getTime() - ((dia - 5 + 7) % 7) * 86400000);
+        const siguiente = new Date(anterior.getTime() + 7 * 86400000);
+        const dos = (n) => String(n).padStart(2, '0');
+        const texto = (x) => dos(x.getUTCDate()) + '/' + dos(x.getUTCMonth() + 1) + '/' + x.getUTCFullYear();
+        const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+        aviso('fecha-no-viernes', archivo, ref, null, 'fecha', 'el ' + c.fecha + ' fue ' + DIAS[dia] + ' y las charlas son los viernes: ¿no será el viernes anterior, ' +
+          texto(anterior) + ' (o el siguiente, ' + texto(siguiente) + ', si ese ya tiene otra charla)?');
+      }
+    }
     for (const campo of ['titulo', 'disertante']) {
       if (esTextoNoVacio(c[campo]) && esPlaceholder(c[campo])) {
         resumen.placeholders += 1;

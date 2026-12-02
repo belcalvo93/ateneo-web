@@ -23,7 +23,7 @@
 window.AAC_CHARLAS_NUEVAS = [
   // c187: video subido a YouTube el 13/11/2026 (no estaba en la foto del canal del 06/11). Título sin la errata
   // «ARGTIFICIALES» del video; disertante según el título y la descripción del video. La fecha real de la charla
-  // falta confirmarla (por eso "revisar": ["fecha"]); cuando se sepa, va en data/correcciones.js:  c187: { fecha: "dd/mm/aaaa" }
+  // (06/11/2026, confirmada por la autora el 02/12/2026) está en data/correcciones.js, que borra la marca "revisar".
   {
     "id": "c187",
     "titulo": "Redes neuronales artificiales",
