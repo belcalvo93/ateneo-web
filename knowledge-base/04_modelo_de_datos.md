@@ -18,7 +18,7 @@ ProximaCharla (singleton, independiente)
 ## Entidades
 
 ### Tema
-- `id` (string único en minúsculas y guiones, p. ej. `agua-ambiente`; las charlas lo referencian), `nombre` (string completo), `etiqueta` (string corto, el de los chips) y `playlist_url` (string | null). Viven en `data/temas.js`. **Ocho temas confirmados** por Agustina el 16/11/2026 (DD-05). Desde el 01/12/2026 sus **8 listas de reproducción** son la fuente oficial: cada tema se vincula a su lista por el id de `playlist_url` (C-04b). Las 2 categorías nuevas no aparecieron en las listas; si Agustina crea una lista nueva, se agrega su tema con el enlace y `npm run temas` la asigna.
+- `id` (string único en minúsculas y guiones, p. ej. `agua-ambiente`; las charlas lo referencian), `nombre` (string completo), `etiqueta` (string corto, el del desplegable de tema) y `playlist_url` (string | null). Viven en `data/temas.js`. **Ocho temas confirmados** por Agustina el 16/11/2026 (DD-05). Desde el 01/12/2026 sus **8 listas de reproducción** son la fuente oficial: cada tema se vincula a su lista por el id de `playlist_url` (C-04b). Las 2 categorías nuevas no aparecieron en las listas; si Agustina crea una lista nueva, se agrega su tema con el enlace y `npm run temas` la asigna.
 
 | Tema | Charlas | Videos |
 |---|---|---|
@@ -31,7 +31,7 @@ ProximaCharla (singleton, independiente)
 | Física y matemática | 17 | 27 |
 | Ingeniería, sismos e infraestructura | 15 | 25 |
 
-Los mockups usan etiquetas cortas (Historia y cultura, Agua y ambiente, IA y tecnología, Neurociencia y salud, Ingeniería y sismos); el mapeo nombre completo ↔ etiqueta está en `etiqueta` (ver `10` IN-03). Los 8 temas tienen `playlist_url` desde el 01/12/2026 (RF-07, IN-08). `ingenieria-sismos` se llama «Sismos, infraestructura y urbanismo» (etiqueta «Sismos y urbanismo»), como la lista de Agustina; el id no cambió. Los chips de la videoteca se ordenan alfabéticamente solos. Ids: `geologia`, `ia-tecnologia`, `agua-ambiente`, `neurociencia-salud`, `historia-cultura`, `espacio-astronomia`, `fisica-matematica`, `ingenieria-sismos`.
+Los mockups usan etiquetas cortas (Historia y cultura, Agua y ambiente, IA y tecnología, Neurociencia y salud, Ingeniería y sismos); el mapeo nombre completo ↔ etiqueta está en `etiqueta` (ver `10` IN-03). Los 8 temas tienen `playlist_url` desde el 01/12/2026 (RF-07, IN-08). `ingenieria-sismos` se llama «Sismos, infraestructura y urbanismo» (etiqueta «Sismos y urbanismo»), como la lista de Agustina; el id no cambió. Las opciones del desplegable de tema de la videoteca se ordenan alfabéticamente solas (C-04g). Ids: `geologia`, `ia-tecnologia`, `agua-ambiente`, `neurociencia-salud`, `historia-cultura`, `espacio-astronomia`, `fisica-matematica`, `ingenieria-sismos`.
 
 ### Archivos de datos y quién los escribe
 

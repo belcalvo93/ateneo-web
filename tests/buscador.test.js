@@ -122,7 +122,7 @@ test('textoResultados: rango de la página, todas si entran en una, singular', (
 });
 
 test('leerDireccion y direccionCon: ?pagina= (solo se escribe si es mayor que 1)', () => {
-  assert.deepEqual(B.leerDireccion('?tema=geologia&pagina=2', ['geologia'], []), { tema: 'geologia', charla: null, pagina: 2 });
+  assert.deepEqual(B.leerDireccion('?tema=geologia&pagina=2', ['geologia'], []), { tema: 'geologia', charla: null, pagina: 2, anio: null });
   assert.equal(B.leerDireccion('?pagina=abc', [], []).pagina, 1);
   assert.equal(B.leerDireccion('?pagina=0', [], []).pagina, 1);
   assert.equal(B.leerDireccion('?pagina=99', [], []).pagina, 99); // se acota al dibujar (paginaDe)
@@ -141,18 +141,18 @@ test('leerDireccion: el id de una charla unida a otra lleva a la que queda', () 
 test('leerDireccion: tema y charla válidos, inválidos ignorados', () => {
   const temas = ['geologia', 'ia-tecnologia'];
   const charlas = ['c084', 'c181'];
-  assert.deepEqual(B.leerDireccion('?tema=geologia', temas, charlas), { tema: 'geologia', charla: null, pagina: 1 });
-  assert.deepEqual(B.leerDireccion('?charla=c084', temas, charlas), { tema: null, charla: 'c084', pagina: 1 });
-  assert.deepEqual(B.leerDireccion('?tema=quimica&charla=c999', temas, charlas), { tema: null, charla: null, pagina: 1 });
-  assert.deepEqual(B.leerDireccion('tema=ia-tecnologia&charla=c181', temas, charlas), { tema: 'ia-tecnologia', charla: 'c181', pagina: 1 });
-  assert.deepEqual(B.leerDireccion('?tema=ia%2Dtecnologia', temas, charlas), { tema: 'ia-tecnologia', charla: null, pagina: 1 });
-  assert.deepEqual(B.leerDireccion('', temas, charlas), { tema: null, charla: null, pagina: 1 });
-  assert.deepEqual(B.leerDireccion(undefined, temas, charlas), { tema: null, charla: null, pagina: 1 });
+  assert.deepEqual(B.leerDireccion('?tema=geologia', temas, charlas), { tema: 'geologia', charla: null, pagina: 1, anio: null });
+  assert.deepEqual(B.leerDireccion('?charla=c084', temas, charlas), { tema: null, charla: 'c084', pagina: 1, anio: null });
+  assert.deepEqual(B.leerDireccion('?tema=quimica&charla=c999', temas, charlas), { tema: null, charla: null, pagina: 1, anio: null });
+  assert.deepEqual(B.leerDireccion('tema=ia-tecnologia&charla=c181', temas, charlas), { tema: 'ia-tecnologia', charla: 'c181', pagina: 1, anio: null });
+  assert.deepEqual(B.leerDireccion('?tema=ia%2Dtecnologia', temas, charlas), { tema: 'ia-tecnologia', charla: null, pagina: 1, anio: null });
+  assert.deepEqual(B.leerDireccion('', temas, charlas), { tema: null, charla: null, pagina: 1, anio: null });
+  assert.deepEqual(B.leerDireccion(undefined, temas, charlas), { tema: null, charla: null, pagina: 1, anio: null });
 });
 
 test('direccionCon: arma ?tema= y ?charla= y quita los vacíos', () => {
   assert.equal(B.direccionCon({ tema: 'geologia' }), '?tema=geologia');
-  assert.equal(B.direccionCon({ tema: null, charla: 'c084', pagina: 1 }), '?charla=c084');
+  assert.equal(B.direccionCon({ tema: null, charla: 'c084', pagina: 1, anio: null }), '?charla=c084');
   assert.equal(B.direccionCon({}), '');
 });
 
@@ -226,13 +226,13 @@ test('filtrarPorTema: incluye las charlas que tienen el tema entre los suyos (li
   assert.deepEqual(B.filtrarPorTema([seltzer, litio, doble, texto], 'agua-ambiente').map((c) => c.id), ['c200', 'c201']);
 });
 
-test('opcionesDeChips: «Todos los temas» primero y el resto por etiqueta, alfabético en español', () => {
+test('opcionesDeTema: «Todos los temas» primero y el resto por etiqueta, alfabético en español', () => {
   const temas = [
     { id: 'ia', nombre: 'Inteligencia artificial', etiqueta: 'IA y tecnología' },
     { id: 'agua', nombre: 'Agua', etiqueta: 'Agua y ambiente' },
     { id: 'espacio', nombre: 'Espacio', etiqueta: 'Espacio y astronomía' }
   ];
-  assert.deepEqual(B.opcionesDeChips(temas), [
+  assert.deepEqual(B.opcionesDeTema(temas), [
     { id: null, etiqueta: 'Todos los temas' },
     { id: 'agua', etiqueta: 'Agua y ambiente' },
     { id: 'espacio', etiqueta: 'Espacio y astronomía' },
@@ -240,7 +240,7 @@ test('opcionesDeChips: «Todos los temas» primero y el resto por etiqueta, alfa
   ]);
 });
 
-test('opcionesDeChips: tildes y mayúsculas no alteran el orden; sin etiqueta usa el nombre; ignora inválidos', () => {
+test('opcionesDeTema: tildes y mayúsculas no alteran el orden; sin etiqueta usa el nombre; ignora inválidos', () => {
   const temas = [
     { id: 'optica', nombre: 'Óptica', etiqueta: 'Óptica' },
     { id: 'nubes', nombre: 'nubes', etiqueta: null },
@@ -248,6 +248,42 @@ test('opcionesDeChips: tildes y mayúsculas no alteran el orden; sin etiqueta us
     { id: 'malo', nombre: '[Tema]', etiqueta: '[Tema]' },
     null
   ];
-  assert.deepEqual(B.opcionesDeChips(temas).map((o) => o.etiqueta), ['Todos los temas', 'Mar', 'nubes', 'Óptica']);
-  assert.deepEqual(B.opcionesDeChips(null), [{ id: null, etiqueta: 'Todos los temas' }]);
+  assert.deepEqual(B.opcionesDeTema(temas).map((o) => o.etiqueta), ['Todos los temas', 'Mar', 'nubes', 'Óptica']);
+  assert.deepEqual(B.opcionesDeTema(null), [{ id: null, etiqueta: 'Todos los temas' }]);
+});
+
+// ---- C-04f: filtro por año ----
+
+test('anioDe: el año de la fecha exacta; si no hay, el aproximado; null si no hay ninguno', () => {
+  assert.equal(B.anioDe(charla('c1', { fecha: '20/09/2024', anio: 2025 })), 2024);
+  assert.equal(B.anioDe(charla('c2', { anio: 2021 })), 2021);
+  assert.equal(B.anioDe({ id: 'c3' }), null);
+  assert.equal(B.anioDe(null), null);
+});
+
+test('aniosDisponibles: sin repetir, del más nuevo al más viejo', () => {
+  const lista = [charla('a', { anio: 2021 }), charla('b', { fecha: '05/04/2024' }), charla('c', { anio: 2024 }), charla('d', { anio: 2023 }), { id: 'x' }];
+  assert.deepEqual(B.aniosDisponibles(lista), [2024, 2023, 2021]);
+  assert.deepEqual(B.aniosDisponibles(null), []);
+});
+
+test('filtrar: el año se combina con el tema y la búsqueda; null es todos', () => {
+  const lista = [
+    charla('c1', { titulo: 'Datación de minerales', disertante: 'Pablo Rolando', fecha: '19/05/2023' }),
+    charla('c2', { titulo: 'Explorando un proyecto minero', disertante: 'Pablo Rolando', fecha: '14/05/2021' }),
+    charla('c3', { titulo: 'Criptografía', disertante: 'Ernesto Gandolfo', tema: ['fisica'], fecha: '30/06/2023' })
+  ];
+  assert.deepEqual(B.filtrar(lista, { anio: 2023 }).map((c) => c.id), ['c1', 'c3']);
+  assert.deepEqual(B.filtrar(lista, { anio: 2023, tema: 'geologia', busqueda: 'rolando' }).map((c) => c.id), ['c1']);
+  assert.deepEqual(B.filtrar(lista, { anio: null, busqueda: 'rolando' }).map((c) => c.id), ['c1', 'c2']);
+  assert.deepEqual(B.filtrar(lista, { anio: 1999 }), []);
+});
+
+test('leerDireccion y direccionCon: ?anio= solo si es un año disponible; se escribe después del tema', () => {
+  assert.equal(B.leerDireccion('?anio=2023', [], [], null, [2024, 2023]).anio, 2023);
+  assert.equal(B.leerDireccion('?anio=1999', [], [], null, [2024, 2023]).anio, null);
+  assert.equal(B.leerDireccion('?anio=abc', [], [], null, [2023]).anio, null);
+  assert.equal(B.leerDireccion('', [], []).anio, null);
+  assert.equal(B.direccionCon({ tema: 'geologia', anio: 2023, pagina: 2 }), '?tema=geologia&anio=2023&pagina=2');
+  assert.equal(B.direccionCon({ anio: null }, '?page_id=7&anio=2021'), '?page_id=7');
 });

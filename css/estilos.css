@@ -248,13 +248,18 @@
 .aac-web .buscador label { font-weight: 700; }
 .aac-web .buscador input { min-height: var(--objetivo-minimo); padding: var(--esp-2) var(--esp-4); font: var(--texto-base) var(--fuente-texto); color: var(--texto); background: var(--superficie-tarjeta); border: 1px solid var(--texto-suave); border-radius: var(--radio-chico); }
 .aac-web .buscador input::placeholder { color: var(--texto-suave); opacity: 1; }
-/* Chips de tema: el celeste de las tarjetas de temas; el activo, azul con ✓ (no depende solo del color) */
-.aac-web .chips { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
-.aac-web .chip { display: inline-flex; align-items: center; gap: var(--esp-1); min-height: var(--objetivo-minimo); padding: var(--esp-2) var(--esp-4); border: 0; border-radius: var(--radio-pildora); background: var(--aac-celeste); color: var(--texto); font: 600 var(--texto-chico)/1.2 var(--fuente-texto); cursor: pointer; transition: background var(--transicion), color var(--transicion); }
-.aac-web .chip:hover { background: var(--aac-celeste-hover); }
-.aac-web .chip[aria-pressed="true"] { background: var(--aac-azul); color: var(--utn-blanco); }
-.aac-web .chip[aria-pressed="true"]::before { content: "✓"; }
 .aac-web .resultados { margin: 0; color: var(--texto-suave); }
+/* Filtros de tema y año (C-04f, C-04g): desplegables nativos en pastilla celeste; con un valor elegido, azul */
+.aac-web .filtros { display: flex; flex-wrap: wrap; gap: var(--esp-3) var(--esp-6); }
+.aac-web .filtro { display: flex; align-items: center; flex-wrap: wrap; gap: var(--esp-2) var(--esp-3); }
+.aac-web .filtro label { font-weight: 700; }
+.aac-web .filtro select { appearance: none; -webkit-appearance: none; min-height: var(--objetivo-minimo); padding: var(--esp-2) calc(var(--esp-4) + 1.25rem) var(--esp-2) var(--esp-4); border: 0; border-radius: var(--radio-pildora); background-color: var(--aac-celeste); color: var(--texto); font: 600 var(--texto-chico)/1.2 var(--fuente-texto); font-variant-numeric: tabular-nums; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right calc(var(--esp-4) + 5px) center, right var(--esp-4) center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  transition: background-color var(--transicion), color var(--transicion); }
+.aac-web .filtro select:hover { background-color: var(--aac-celeste-hover); }
+.aac-web .filtro select.activo { background-color: var(--aac-azul); color: var(--utn-blanco); }
+.aac-web .filtro option { color: var(--texto); background: var(--superficie-tarjeta); }
 .aac-web .playlist { margin: 0; }
 .aac-web .lista-charlas { list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .aac-web .lista-charlas li { display: flex; }

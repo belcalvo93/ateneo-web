@@ -53,7 +53,7 @@ Condiciones: cada persona que aparezca con su nombre tiene que autorizarlo, y la
 |---|---|---|---|
 | Alta | ¿Quién es el administrador web de la FRM y cómo se da de alta a Belén como editora? ¿Los archivos de datos/CSS/JS pueden hospedarse (Mediateca) o se inlinea todo en el widget? | Formato final de entrega (C-06) | Nexo / FRM |
 | Media | **Vista previa al compartir (para el administrador web de la FRM)**: cuando se comparte el enlace de la página por WhatsApp o Instagram, ¿se puede definir el título, la descripción y la imagen de la vista previa dentro de WordPress (por página)? Desde el widget HTML no se controla | Llegada desde redes (C-06) | Administrador web FRM |
-| Alta | ¿Cuáles son las **2 categorías nuevas** de la videoteca? (No inventar nombres: `temas.js` sigue con 8 hasta entonces) | `data/temas.js`, chips de C-04, grilla de temas de C-03 | Agustina |
+| Alta | ¿Cuáles son las **2 categorías nuevas** de la videoteca? (No inventar nombres: `temas.js` sigue con 8 hasta entonces) | `data/temas.js`, desplegable de tema de la videoteca, grilla de temas de C-03 | Agustina |
 | Alta | Completar `titulo`, `disertante` y `url` de las 186 charlas (310 videos) | Videoteca completa (C-05) | Dev + Ateneo |
 | Media | Enlace del perfil de **Instagram** (placeholder en la lista de redes) | Redes de C-03 | Agustina |
 | Media | **Foto actual del Ateneo (Mesa Organizadora)**: la foto grupal del Salón de Actos no se usa (es vieja; se borró de `img-local/`). Van a mandar una foto actualizada para la foto principal de Quiénes somos (`foto_principal`, hoy `null`). La de los siete integrantes (2019, en la galería) queda por ahora, **pendiente de confirmar** si sigue | Quiénes somos | Mesa Organizadora |

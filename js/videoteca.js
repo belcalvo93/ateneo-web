@@ -1,13 +1,14 @@
 /*
-  Página «Videoteca» (C-04): dibuja el buscador, los chips de tema, el contador, las fichas y la charla compartida.
+  Página «Videoteca» (C-04): dibuja el buscador, los desplegables de tema y año, el contador, las fichas y la charla compartida.
   Las decisiones (qué coincide, en qué orden, cuántas mostrar, qué dice la dirección) están en js/buscador.js;
   acá solo se dibuja y se responde a la persona.
 
-  - Chips: un botón por tema de data/temas.js (más «Todos los temas»), con aria-pressed. Elegir uno cambia ?tema=.
+  - Tema (C-04g): desplegable con «Todos los temas» y los temas de data/temas.js en orden alfabético. Cambia ?tema=.
   - Buscador: filtra mientras se escribe; el contador (aria-live) se actualiza cuando se deja de escribir.
   - Paginación numerada (C-04c): 24 por página, «‹ Anterior», números con «…» y «Siguiente ›» (en celular,
     «Página N de M»). La página queda en ?pagina= (pushState: «Atrás» vuelve a la anterior); al cambiar de página,
     la vista y el foco van al contador de resultados.
+  - Año (C-04f): desplegable «Todos los años» y los años con charlas; se combina con tema y búsqueda y queda en ?anio=.
   - ?charla=<id> muestra esa charla destacada arriba, con el foco en su título. El id de una charla unida a otra
     (data/correcciones.js, unir) lleva a la ficha unida.
   - Todo texto con textContent. Si faltan los datos, queda el aviso escrito en el HTML con el canal de YouTube.
@@ -56,15 +57,17 @@
     function leer() {
       return B.leerDireccion(window.location.search,
         temas.map(function (t) { return t.id; }),
-        charlas.map(function (c) { return c.id; }), alias);
+        charlas.map(function (c) { return c.id; }), alias, anios);
     }
+    var anios = B.aniosDisponibles(charlas); // del más nuevo al más viejo, salen de los datos
     var direccion = leer();
 
-    var estado = { tema: direccion.tema, busqueda: '', pagina: direccion.pagina, charla: direccion.charla };
+    var estado = { tema: direccion.tema, busqueda: '', pagina: direccion.pagina, charla: direccion.charla, anio: direccion.anio };
 
     var nodos = {
       buscar: buscar('buscar'),
-      chips: buscar('chips'),
+      tema: buscar('tema'),
+      anio: buscar('anio'),
       playlist: buscar('playlist'),
       resultados: buscar('resultados'),
       lista: buscar('lista'),
@@ -83,7 +86,7 @@
     }
 
     function direccionDe(pagina) {
-      return window.location.pathname + B.direccionCon({ tema: estado.tema, pagina: pagina, charla: estado.charla }, window.location.search);
+      return window.location.pathname + B.direccionCon({ tema: estado.tema, anio: estado.anio, pagina: pagina, charla: estado.charla }, window.location.search);
     }
     // empujar: una entrada nueva en el historial (cambio de página); si no, se reemplaza la actual.
     function actualizarDireccion(empujar) {
@@ -96,26 +99,24 @@
       } catch (e) { /* algunos anfitriones lo bloquean: no es grave */ }
     }
 
-    // ---- chips ----
-    function dibujarChips() {
-      vaciar(nodos.chips);
-      var opciones = B.opcionesDeChips(temas); // «Todos los temas» primero; el resto, alfabético
-      opciones.forEach(function (op) {
-        var b = crear('button', 'chip', op.etiqueta);
-        b.type = 'button';
-        b.setAttribute('aria-pressed', String((estado.tema || null) === op.id));
-        b.addEventListener('click', function () {
-          estado.tema = op.id;
-          estado.pagina = 1;
-          Array.prototype.forEach.call(nodos.chips.children, function (otro) {
-            otro.setAttribute('aria-pressed', String(otro === b));
-          });
-          actualizarDireccion();
-          dibujarLista(true);
-        });
-        nodos.chips.appendChild(b);
+    // ---- tema (C-04g): desplegable con «Todos los temas» primero y los temas en orden alfabético ----
+    function dibujarTema() {
+      vaciar(nodos.tema);
+      B.opcionesDeTema(temas).forEach(function (op) {
+        var o = crear('option', '', op.etiqueta);
+        o.value = op.id || '';
+        nodos.tema.appendChild(o);
       });
+      nodos.tema.value = estado.tema || '';
+      nodos.tema.classList.toggle('activo', !!estado.tema);
     }
+    nodos.tema.addEventListener('change', function () {
+      estado.tema = nodos.tema.value || null;
+      estado.pagina = 1;
+      nodos.tema.classList.toggle('activo', !!estado.tema);
+      actualizarDireccion();
+      dibujarLista(true);
+    });
 
     // Enlace a la lista de reproducción del tema elegido, si el tema la tiene.
     function dibujarPlaylist() {
@@ -202,7 +203,7 @@
     }
 
     function dibujarLista(enseguida) {
-      var resultado = B.filtrar(charlas, { tema: estado.tema, busqueda: estado.busqueda });
+      var resultado = B.filtrar(charlas, { tema: estado.tema, busqueda: estado.busqueda, anio: estado.anio });
       var pagina = B.paginaDe(resultado, estado.pagina);
       estado.pagina = pagina.pagina; // acotada a las páginas que hay
       vaciar(nodos.lista);
@@ -223,6 +224,7 @@
         nodos.sinResultadosTexto.textContent = 'No encontramos charlas' +
           (busqueda ? ' para «' + busqueda + '»' : '') +
           (tema ? ' en ' + (L.textoVisible(tema.etiqueta) || tema.id) : '') +
+          (estado.anio ? ' de ' + estado.anio : '') +
           '. Probá con otra palabra o mirá todas las charlas.';
       }
       dibujarPaginacion(pagina);
@@ -253,9 +255,11 @@
     nodos.limpiar.addEventListener('click', function () {
       estado.busqueda = '';
       estado.tema = null;
+      estado.anio = null;
       estado.pagina = 1;
       nodos.buscar.value = '';
-      dibujarChips();
+      dibujarTema();
+      dibujarAnio();
       actualizarDireccion();
       dibujarLista(true);
       nodos.buscar.focus();
@@ -266,7 +270,9 @@
       estado.tema = d.tema;
       estado.pagina = d.pagina;
       estado.charla = d.charla;
-      dibujarChips();
+      estado.anio = d.anio;
+      dibujarTema();
+      dibujarAnio();
       dibujarLista(true);
       dibujarCompartida();
     });
@@ -278,11 +284,32 @@
       nodos.buscar.focus();
     });
 
+    // ---- año (C-04f): desplegable con «Todos los años» y los años con charlas ----
+    function dibujarAnio() {
+      vaciar(nodos.anio);
+      [{ valor: '', texto: 'Todos los años' }].concat(anios.map(function (a) { return { valor: String(a), texto: String(a) }; }))
+        .forEach(function (op) {
+          var o = crear('option', '', op.texto);
+          o.value = op.valor;
+          nodos.anio.appendChild(o);
+        });
+      nodos.anio.value = estado.anio ? String(estado.anio) : '';
+      nodos.anio.classList.toggle('activo', !!estado.anio);
+    }
+    nodos.anio.addEventListener('change', function () {
+      estado.anio = nodos.anio.value ? Number(nodos.anio.value) : null;
+      estado.pagina = 1;
+      nodos.anio.classList.toggle('activo', !!estado.anio);
+      actualizarDireccion(false);
+      dibujarLista(true);
+    });
+
     // ---- arranque ----
     nodos.respaldo.hidden = true;
     raiz.hidden = false;
     nodos.resultados.setAttribute('tabindex', '-1'); // destino del foco al cambiar de página
-    dibujarChips();
+    dibujarTema();
+    dibujarAnio();
     dibujarLista(true);
     // Si la dirección traía un tema, una página o una charla que no existen (o un id unido a otro), se corrige.
     actualizarDireccion(false);

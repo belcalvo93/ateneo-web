@@ -7,7 +7,7 @@
 > ## ✅ Roadmap validado tras la reunión del 11/11/2026
 > El Ateneo validó los mockups, las secciones y la plataforma (web de la UTN FRM, WordPress + Elementor; Google Sites descartado). El 16/11/2026 Agustina confirmó las 8 categorías de la videoteca y avisó que sumará 2 más. Fuente: reunión con el Ateneo del 11/11/2026 y documentos entregados por el Ateneo, `docs/PRD.md` v1.2 y `knowledge-base/09_decisiones_y_supuestos.md` (DD-13 a DD-20).
 >
-> - **C-01 a C-04e están cerrados** (incluidos C-02b, C-02c, C-03b y C-03c). Los temas salen de las listas de reproducción del canal (`npm run temas`). Sigue **C-05** (`responsive-a11y-carga-completa`).
+> - **C-01 a C-04g están cerrados** (incluidos C-02b, C-02c, C-03b y C-03c). Los temas salen de las listas de reproducción del canal (`npm run temas`). Sigue **C-05** (`responsive-a11y-carga-completa`).
 > - **C-03 a C-06 ya no están sujetos a validación**: se pueden proponer respetando las dependencias.
 > - **Pendientes externos que no bloquean**: los nombres de las 2 categorías nuevas (no aparecieron en las listas de reproducción: `data/temas.js` sigue con 8), el enlace de Instagram (placeholder; el del Canal de Difusión de WhatsApp ya está, DD-14), y el alta de Belén como editora en la web de la FRM (afecta C-06).
 > - **Privacidad**: el repo es público. El listado interno de miembros del Ateneo nunca se copia ni se commitea, ni ningún correo o teléfono personal (DD-17).
@@ -273,6 +273,20 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
 - **Governance**: MEDIO
 - **Leer antes**: `openspec/changes/archive/2026-12-01-c-04e-declaracion-mesa-y-receso/`
 
+### [C-04f] `filtro-por-anio`
+- **Estado**: `[x]` completado y archivado (2026-12-02)
+- **Scope**: desplegable «Año» en la videoteca (años con charlas, del más nuevo al más viejo, calculados de los datos), combinado con tema y búsqueda, en `?anio=`; estilo de pastilla como los chips. Resumen de títulos, disertantes y fechas para Agustina en `docs/resumen-charlas.md`. TDD.
+- **Dependencias**: `C-04c`
+- **Governance**: BAJO
+- **Leer antes**: `openspec/changes/archive/2026-12-02-c-04f-filtro-por-anio/`
+
+### [C-04g] `tema-desplegable`
+- **Estado**: `[x]` completado y archivado (2026-12-02)
+- **Scope**: los chips de tema de la videoteca pasan a un desplegable «Tema», igual al de «Año», en todos los tamaños (pedido de la autora; se aparta del mockup en ese punto).
+- **Dependencias**: `C-04f`
+- **Governance**: BAJO
+- **Leer antes**: `openspec/changes/archive/2026-12-02-c-04g-tema-desplegable/`
+
 ### [C-05] `responsive-a11y-carga-completa`
 - **Estado**: `[ ]` pendiente — **validado el 11/11**
 - **Scope**:
@@ -329,6 +343,8 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
 | C-04c | `paginacion-y-titulos` | 2 | C-04b | MEDIO | `[x]` | Cerrado |
 | C-04d | `foco-al-subir` | 2 | — | BAJO | `[x]` | Cerrado |
 | C-04e | `declaracion-mesa-y-receso` | 2 | C-04c | MEDIO | `[x]` | Cerrado |
+| C-04f | `filtro-por-anio` | 2 | C-04c | BAJO | `[x]` | Cerrado |
+| C-04g | `tema-desplegable` | 2 | C-04f | BAJO | `[x]` | Cerrado |
 | C-05 | `responsive-a11y-carga-completa` | 3 | C-03, C-04 | MEDIO | `[ ]` | Validado 11/11 |
 | C-06 | `integracion-y-guia` | 3 | C-05 | ALTO | `[ ]` | Validado 11/11 |
 

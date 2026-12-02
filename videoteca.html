@@ -56,7 +56,16 @@
             <label for="buscar-charla">Buscar por título o disertante</label>
             <input id="buscar-charla" type="search" placeholder="Ej.: litio, Seltzer, sismo" autocomplete="off" spellcheck="false" data-aac="buscar">
           </div>
-          <div class="chips" role="group" aria-label="Filtrar por tema" data-aac="chips"></div>
+          <div class="filtros">
+            <div class="filtro">
+              <label for="filtro-tema">Tema</label>
+              <select id="filtro-tema" data-aac="tema"></select>
+            </div>
+            <div class="filtro">
+              <label for="filtro-anio">Año</label>
+              <select id="filtro-anio" data-aac="anio"></select>
+            </div>
+          </div>
           <p class="playlist" data-aac="playlist" hidden></p>
           <p class="resultados" aria-live="polite" data-aac="resultados"></p>
           <ul class="grilla lista-charlas" data-aac="lista"></ul>

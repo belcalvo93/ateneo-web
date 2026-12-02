@@ -45,9 +45,9 @@
     return lista(charlas).filter(function (c) { return L.temasDe(c).indexOf(tema) !== -1; });
   }
 
-  // Chips de la videoteca: «Todos los temas» primero y los temas por su texto visible, en orden alfabético
+  // Desplegable de tema de la videoteca: «Todos los temas» primero y los temas por su texto visible, en orden alfabético
   // en español sin distinguir tildes ni mayúsculas. El orden se calcula acá, no depende de data/temas.js.
-  function opcionesDeChips(temas) {
+  function opcionesDeTema(temas) {
     var opciones = lista(temas)
       .filter(function (t) { return typeof t.id === 'string'; })
       .map(function (t) { return { id: t.id, etiqueta: L.textoVisible(t.etiqueta) || L.textoVisible(t.nombre) }; })
@@ -56,9 +56,32 @@
     return [{ id: null, etiqueta: 'Todos los temas' }].concat(opciones);
   }
 
+  // ---- año (C-04f) ----
+
+  // Año de la charla: el de su fecha exacta ("dd/mm/aaaa") o, si no tiene, el aproximado (anio); null si no hay.
+  function anioDe(charla) {
+    if (!esObjeto(charla)) return null;
+    var m = typeof charla.fecha === 'string' ? /^\d{2}\/\d{2}\/(\d{4})$/.exec(charla.fecha) : null;
+    if (m) return Number(m[1]);
+    return Number.isInteger(charla.anio) ? charla.anio : null;
+  }
+
+  // Años con charlas, sin repetir, del más nuevo al más viejo (salen de los datos, no se fijan en el código).
+  function aniosDisponibles(charlas) {
+    var anios = [];
+    lista(charlas).forEach(function (c) {
+      var a = anioDe(c);
+      if (a !== null && anios.indexOf(a) === -1) anios.push(a);
+    });
+    return anios.sort(function (x, y) { return y - x; });
+  }
+
   function filtrar(charlas, opciones) {
     var o = esObjeto(opciones) ? opciones : {};
-    return filtrarPorTema(charlas, o.tema).filter(function (c) { return coincideBusqueda(c, o.busqueda); });
+    var anio = Number.isInteger(o.anio) ? o.anio : null;
+    return filtrarPorTema(charlas, o.tema).filter(function (c) {
+      return (anio === null || anioDe(c) === anio) && coincideBusqueda(c, o.busqueda);
+    });
   }
 
   // La misma regla que «Últimas charlas» (js/portada-logica.js): un solo criterio de orden en todo el sitio.
@@ -123,8 +146,8 @@
 
   // "?tema=geologia&pagina=2&charla=c084" -> { tema, charla, pagina }, solo con ids que existen. `alias` lleva
   // el id de una charla unida a otra (data/correcciones.js, unir) al id de la que queda.
-  function leerDireccion(search, idsTema, idsCharla, alias) {
-    var r = { tema: null, charla: null, pagina: 1 };
+  function leerDireccion(search, idsTema, idsCharla, alias, anios) {
+    var r = { tema: null, charla: null, pagina: 1, anio: null };
     if (typeof search !== 'string' || search === '') return r;
     var params;
     try { params = new URLSearchParams(search.charAt(0) === '?' ? search.slice(1) : search); } catch (e) { return r; }
@@ -134,6 +157,8 @@
     if (tema && Array.isArray(idsTema) && idsTema.indexOf(tema) !== -1) r.tema = tema;
     if (charla && Array.isArray(idsCharla) && idsCharla.indexOf(charla) !== -1) r.charla = charla;
     r.pagina = numeroDePagina(params.get('pagina'));
+    var anio = params.get('anio');
+    if (anio && /^\d{4}$/.test(anio) && Array.isArray(anios) && anios.indexOf(Number(anio)) !== -1) r.anio = Number(anio);
     return r;
   }
 
@@ -144,11 +169,12 @@
     if (typeof searchActual === 'string' && searchActual !== '') {
       try {
         new URLSearchParams(searchActual.charAt(0) === '?' ? searchActual.slice(1) : searchActual).forEach(function (valor, clave) {
-          if (clave !== 'tema' && clave !== 'charla' && clave !== 'pagina') otros.push(encodeURIComponent(clave) + '=' + encodeURIComponent(valor));
+          if (['tema', 'charla', 'pagina', 'anio'].indexOf(clave) === -1) otros.push(encodeURIComponent(clave) + '=' + encodeURIComponent(valor));
         });
       } catch (e) { /* dirección ilegible: se arma de cero */ }
     }
     if (esObjeto(estado) && estado.tema) otros.push('tema=' + encodeURIComponent(estado.tema));
+    if (esObjeto(estado) && Number.isInteger(estado.anio)) otros.push('anio=' + estado.anio);
     if (esObjeto(estado) && Number.isInteger(estado.pagina) && estado.pagina > 1) otros.push('pagina=' + estado.pagina);
     if (esObjeto(estado) && estado.charla) otros.push('charla=' + encodeURIComponent(estado.charla));
     return otros.length ? '?' + otros.join('&') : '';
@@ -182,8 +208,10 @@
     normalizar: normalizar,
     coincideBusqueda: coincideBusqueda,
     filtrarPorTema: filtrarPorTema,
-    opcionesDeChips: opcionesDeChips,
+    opcionesDeTema: opcionesDeTema,
     filtrar: filtrar,
+    anioDe: anioDe,
+    aniosDisponibles: aniosDisponibles,
     ordenarPorFecha: ordenarPorFecha,
     paginaDe: paginaDe,
     numerosDePagina: numerosDePagina,

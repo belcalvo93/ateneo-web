@@ -67,7 +67,7 @@ ateneo-web/
 Del mockup: hero azul AAC con etiqueta amarilla, botones rojos para la acción principal (Inscribirme), azules para secundarias, tarjetas blancas con borde superior azul/rojo, pie negro, barra superior negra.
 
 ## Accesibilidad (obligatoria)
-Base 18 px, contraste AA (revisar texto sobre `--aac-llama` y gris sobre blanco), foco visible, `alt` en imágenes, navegación con teclado en menú/chips/fichas, objetivos táctiles ≥ 44 px, menú hamburguesa accesible en celular.
+Base 18 px, contraste AA (revisar texto sobre `--aac-llama` y gris sobre blanco), foco visible, `alt` en imágenes, navegación con teclado en menú/desplegables/fichas, objetivos táctiles ≥ 44 px, menú hamburguesa accesible en celular.
 
 ## Seguridad
 - Autenticación/autorización: no aplica.
