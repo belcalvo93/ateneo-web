@@ -11,7 +11,7 @@ Todo lo que cambia en el sitio (charlas, próxima charla, temas, redes) vive en 
 | `proxima-charla.js` | Los datos de la próxima charla (título, disertante, fecha, hora…) | **Sí**, cada semana |
 | `correcciones.js` | Tus correcciones a las charlas ya cargadas: título, disertante, tema, año, enlaces, «destacada»… | **Sí**: es el lugar para corregir |
 | `charlas-nuevas.js` | Las charlas que se agregan de ahora en más | **Sí**: es el lugar para agregar |
-| `sitio.js` | Los datos generales: correo de contacto, redes, link de Zoom del semestre, video de presentación, fotos de «Quiénes somos», formulario «Sumate al Ateneo», Mesa Organizadora (con `mostrar: true/false`), entrevistas de radio y PDF de la Declaración | Muy de vez en cuando |
+| `sitio.js` | Los datos generales: correo de contacto, redes, link de Zoom del semestre, video de presentación, fotos de «Quiénes somos», formulario «Sumate al Ateneo», Mesa Organizadora por cargo (con `mostrar: true/false`), entrevistas de radio, PDF de la Declaración (`url` y `tamano`; en Elementor, la URL de la biblioteca de medios) y aviso de receso (`receso`: `activo`, `titulo`, `texto`) | Muy de vez en cuando |
 | `temas.js` | Los temas (Geología, IA, etc.), sus nombres cortos y el enlace a su lista de reproducción de YouTube | Casi nunca: cuando Agustina cree una lista nueva, se agrega su tema con el enlace (`playlist_url`) |
 | `charlas.js` | El catálogo de las 186 charlas (con sus videos de YouTube) | **No**: lo genera un script y se pisa cada vez que se regenera |
 | `archivo-charlas.js` | Fecha exacta, disertante y título de las charlas que coinciden con seguridad con el archivo 2020–2026 del sitio viejo | **No**: lo genera `scripts/cruzar-archivo.js`; lo que escribas en `correcciones.js` manda sobre él |

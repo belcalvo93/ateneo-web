@@ -675,3 +675,62 @@ test('textoDeTemas: etiquetas de todos los temas de la charla separadas por « �
   assert.equal(L.textoDeTemas(charla('c1', { tema: ['quimica'] }), etiquetas), null);
   assert.equal(L.textoDeTemas(charla('c1', { tema: ['agua'] }), null), null);
 });
+
+// ---- C-04e: receso, PDF de la Declaración y Mesa por cargo ----
+
+const RECESO = { activo: true, titulo: 'Receso de verano', texto: 'Las charlas vuelven en marzo de 2027, después de la Vendimia.' };
+
+test('recesoVisible: solo activo y con textos reales', () => {
+  assert.deepEqual(L.recesoVisible({ receso: RECESO }), { titulo: 'Receso de verano', texto: 'Las charlas vuelven en marzo de 2027, después de la Vendimia.' });
+  assert.equal(L.recesoVisible({ receso: { ...RECESO, activo: false } }), null);
+  assert.equal(L.recesoVisible({ receso: { ...RECESO, activo: 'si' } }), null);
+  assert.equal(L.recesoVisible({ receso: { ...RECESO, texto: '[Texto del receso]' } }), null);
+  assert.equal(L.recesoVisible({ receso: { ...RECESO, titulo: '' } }), null);
+  assert.equal(L.recesoVisible({}), null);
+  assert.equal(L.recesoVisible(null), null);
+});
+
+test('enReceso: con receso visible, solo si la charla terminó o no hay una con fecha', () => {
+  const sitio = { receso: RECESO };
+  assert.equal(L.enReceso({ tipo: 'terminada' }, sitio), true);
+  assert.equal(L.enReceso({ tipo: 'sin-fecha' }, sitio), true);
+  for (const tipo of ['faltan', 'hoy', 'pronto', 'en-vivo']) assert.equal(L.enReceso({ tipo }, sitio), false, tipo);
+  assert.equal(L.enReceso({ tipo: 'terminada' }, { receso: { ...RECESO, activo: false } }), false);
+  assert.equal(L.enReceso(null, sitio), true); // sin estado = sin fecha
+});
+
+test('enReceso con la fecha real: la charla del 04/12/2026 ya terminó el sábado', () => {
+  const proxima = { titulo: 'Última charla', fecha: '04/12/2026', hora: '18:00' };
+  const viernes1730 = Date.UTC(2026, 11, 4, 20, 30); // 17:30 en Argentina (UTC-3)
+  const sabado = Date.UTC(2026, 11, 5, 15, 0);
+  assert.equal(L.enReceso(L.estadoProxima(viernes1730, proxima, 90), { receso: RECESO }), false);
+  assert.equal(L.enReceso(L.estadoProxima(sabado, proxima, 90), { receso: RECESO }), true);
+});
+
+test('enlaceDeclaracion: texto con formato y tamaño; acepta un texto suelto; null si no hay', () => {
+  assert.deepEqual(L.enlaceDeclaracion({ url: 'archivos/declaracion-de-principios-2026.pdf', tamano: '160 KB' }),
+    { url: 'archivos/declaracion-de-principios-2026.pdf', texto: 'Descargar la Declaración de Principios (PDF, 160 KB)' });
+  assert.deepEqual(L.enlaceDeclaracion({ url: 'https://frm.utn.edu.ar/wp-content/uploads/2026/12/declaracion.pdf', tamano: null }),
+    { url: 'https://frm.utn.edu.ar/wp-content/uploads/2026/12/declaracion.pdf', texto: 'Descargar la Declaración de Principios (PDF)' });
+  assert.deepEqual(L.enlaceDeclaracion('archivos/d.pdf'), { url: 'archivos/d.pdf', texto: 'Descargar la Declaración de Principios (PDF)' });
+  assert.equal(L.enlaceDeclaracion(null), null);
+  assert.equal(L.enlaceDeclaracion({ url: '[enlace]' }), null);
+  assert.equal(L.enlaceDeclaracion({ url: 'javascript:alert(1)' }), null);
+});
+
+test('mesaPorCargo: cargos en el orden de los datos, por apellido dentro de cada uno, sin vacíos', () => {
+  const mesa = { mostrar: true, nombre: 'Mesa Organizadora', cargos: [
+    { cargo: 'Coordinador general', integrantes: [{ nombre: 'Raúl', apellido: 'Pía' }] },
+    { cargo: 'Secretarios', integrantes: [{ nombre: 'Luis P.', apellido: 'Tittarelli' }, { nombre: 'Eduardo', apellido: 'Serdoch' }] },
+    { cargo: 'Vocales', integrantes: [{ nombre: 'Victorio', apellido: 'Sonzogni' }, { nombre: 'Adolfo', apellido: 'Anunziata' }, { nombre: 'Luis', apellido: 'Blanco' }, { nombre: 'Alberto', apellido: 'Salassa' }] },
+    { cargo: 'Vacío', integrantes: [] },
+    { cargo: '[Cargo]', integrantes: [{ nombre: 'X', apellido: 'Y' }] }
+  ] };
+  assert.deepEqual(L.mesaPorCargo(mesa), [
+    { cargo: 'Coordinador general', nombres: ['Raúl Pía'] },
+    { cargo: 'Secretarios', nombres: ['Eduardo Serdoch', 'Luis P. Tittarelli'] },
+    { cargo: 'Vocales', nombres: ['Adolfo Anunziata', 'Luis Blanco', 'Alberto Salassa', 'Victorio Sonzogni'] }
+  ]);
+  assert.deepEqual(L.mesaPorCargo({ ...mesa, mostrar: false }), []);
+  assert.deepEqual(L.mesaPorCargo(null), []);
+});

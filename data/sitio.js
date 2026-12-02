@@ -47,19 +47,26 @@ window.AAC_SITIO = {
   // FORMULARIO para hacerse miembro (botón «Sumate al Ateneo» en «Quiénes somos»). Con null no se muestra el botón.
   formulario_inscripcion: "https://docs.google.com/forms/d/e/1FAIpQLSc1mJHPDX0IZ7EGemwlh3mX4J7Xj3QHYpgxd9cv1wj4PL7hKQ/viewform",
 
-  // MESA ORGANIZADORA: se muestra en «Quiénes somos» con mostrar: true. Solo nombre y apellido
-  // (sin cargos, fotos ni datos de contacto); la página las ordena sola por apellido.
-  // Confirmado por Eduardo Serdoch (17/11/2026): se llama Mesa Organizadora, son 6 y quieren aparecer.
+  // MESA ORGANIZADORA: se muestra en «Quiénes somos» con mostrar: true, agrupada por cargo en este orden.
+  // Solo nombre y apellido (sin fotos ni datos de contacto); dentro de cada cargo la página ordena por apellido.
+  // Actualizada por Eduardo Serdoch (01/12/2026): son 7 (se suma Victorio Sonzogni). Va por fuera de la Declaración.
   mesa_organizadora: {
     mostrar: true,
     nombre: "Mesa Organizadora",
-    integrantes: [
-      { nombre: "Raúl", apellido: "Pía" },
-      { nombre: "Luis P.", apellido: "Tittarelli" },
-      { nombre: "Adolfo", apellido: "Anunziata" },
-      { nombre: "Alberto", apellido: "Salassa" },
-      { nombre: "Luis", apellido: "Blanco" },
-      { nombre: "Eduardo", apellido: "Serdoch" }
+    cargos: [
+      { cargo: "Coordinador general", integrantes: [
+        { nombre: "Raúl", apellido: "Pía" }
+      ] },
+      { cargo: "Secretarios", integrantes: [
+        { nombre: "Luis P.", apellido: "Tittarelli" },
+        { nombre: "Eduardo", apellido: "Serdoch" }
+      ] },
+      { cargo: "Vocales", integrantes: [
+        { nombre: "Adolfo", apellido: "Anunziata" },
+        { nombre: "Alberto", apellido: "Salassa" },
+        { nombre: "Victorio", apellido: "Sonzogni" },
+        { nombre: "Luis", apellido: "Blanco" }
+      ] }
     ]
   },
 
@@ -68,8 +75,18 @@ window.AAC_SITIO = {
   // (la fecha es opcional: con null o sin el campo no se muestra).
   entrevistas_radio: [],
 
-  // DECLARACIÓN DE PRINCIPIOS en PDF (botón «Descargar en PDF»). null = no se muestra el botón.
-  // El Ateneo la va a reescribir (17/11/2026): cuando llegue la nueva, se cambia el texto de la página y se carga
-  // acá la ruta o, en Elementor, la URL del PDF subido.
-  declaracion_pdf: null
+  // DECLARACIÓN DE PRINCIPIOS en PDF (enlace «Descargar la Declaración de Principios (PDF, 160 KB)»).
+  // url: la ruta del archivo o, en Elementor, la URL del PDF subido a la biblioteca de medios de WordPress.
+  // tamano: el peso que se muestra en el enlace (o null para no mostrarlo). null en vez del objeto = no hay enlace.
+  // Versión 2026, entregada por Eduardo Serdoch (01/12/2026); la de 2020 queda en docs/fuentes/ como fuente histórica.
+  declaracion_pdf: { url: "archivos/declaracion-de-principios-2026.pdf", tamano: "160 KB" },
+
+  // RECESO: con activo: true, cuando la última charla ya terminó y no hay otra cargada con fecha, la portada
+  // muestra este aviso en lugar de la cuenta regresiva y del botón de Zoom. Con activo: false no se muestra.
+  // Cuando se sepa la fecha de vuelta, se actualiza el texto (o se carga la próxima charla: con fecha, manda la charla).
+  receso: {
+    activo: true,
+    titulo: "Receso de verano",
+    texto: "Las charlas vuelven en marzo de 2027, después de la Vendimia. Mientras tanto, mirá las charlas anteriores en la videoteca."
+  }
 };

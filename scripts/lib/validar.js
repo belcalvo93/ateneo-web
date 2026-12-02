@@ -50,9 +50,12 @@ const CAMPOS_SITIO = ['correo', 'canal_youtube', 'conferencias', 'direccion', 'm
 const CAMPOS_RED = ['nombre', 'url'];
 const CAMPOS_FOTO = ['archivo', 'alt'];
 // Opcionales (C-02b): si faltan, la página no muestra esa parte.
-const CAMPOS_SITIO_OPCIONALES = ['formulario_inscripcion', 'mesa_organizadora', 'declaracion_pdf', 'foto_principal', 'zoom_url_semestre', 'entrevistas_radio', 'duracion_charla_min', 'video_presentacion'];
+const CAMPOS_SITIO_OPCIONALES = ['formulario_inscripcion', 'mesa_organizadora', 'declaracion_pdf', 'foto_principal', 'zoom_url_semestre', 'entrevistas_radio', 'duracion_charla_min', 'video_presentacion', 'receso'];
 const CAMPOS_ENTREVISTA = ['titulo', 'url', 'fecha'];
-const CAMPOS_MESA = ['mostrar', 'nombre', 'integrantes'];
+const CAMPOS_MESA = ['mostrar', 'nombre', 'cargos'];
+const CAMPOS_CARGO = ['cargo', 'integrantes'];
+const CAMPOS_RECESO = ['activo', 'titulo', 'texto'];
+const CAMPOS_PDF = ['url', 'tamano'];
 const CAMPOS_INTEGRANTE = ['nombre', 'apellido'];
 
 const RE_ID_TEMA = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -445,21 +448,28 @@ function validar(datos, opciones) {
     if ('mesa_organizadora' in s) {
       const m = s.mesa_organizadora;
       const ref = 'Mesa Organizadora';
-      if (!esObjeto(m)) errS(ref, 'mesa_organizadora', 'tiene que ser { mostrar, nombre, integrantes }');
+      if (!esObjeto(m)) errS(ref, 'mesa_organizadora', 'tiene que ser { mostrar, nombre, cargos }');
       else {
         for (const k of Object.keys(m)) {
-          if (!CAMPOS_MESA.includes(k)) errS(ref, k, 'campo desconocido (solo mostrar, nombre e integrantes; sin cargos ni datos de contacto)');
+          if (!CAMPOS_MESA.includes(k)) errS(ref, k, 'campo desconocido (solo mostrar, nombre y cargos; sin fotos ni datos de contacto)');
         }
         if (typeof m.mostrar !== 'boolean') errS(ref, 'mostrar', 'tiene que ser true o false (sin comillas)');
         if (!esTextoNoVacio(m.nombre)) errS(ref, 'nombre', 'falta el nombre del órgano entre comillas (por ejemplo "Mesa Organizadora")');
-        if (!Array.isArray(m.integrantes)) errS(ref, 'integrantes', 'tiene que ser una lista de { nombre: "…", apellido: "…" }');
-        else m.integrantes.forEach((x, i) => {
-          const refI = 'integrante #' + (i + 1);
-          if (!esObjeto(x)) return errS(refI, 'integrantes', 'cada integrante tiene que ser { nombre: "…", apellido: "…" }');
-          for (const k of Object.keys(x)) {
-            if (!CAMPOS_INTEGRANTE.includes(k)) errS(refI, k, 'campo desconocido (solo nombre y apellido: sin cargos, correos ni teléfonos)');
-          }
-          for (const k of CAMPOS_INTEGRANTE) if (!esTextoNoVacio(x[k])) errS(refI, k, 'falta el ' + k + ' entre comillas');
+        if (!Array.isArray(m.cargos)) errS(ref, 'cargos', 'tiene que ser una lista de { cargo: "…", integrantes: [ { nombre: "…", apellido: "…" } ] }');
+        else m.cargos.forEach((c, j) => {
+          const refC = 'cargo #' + (j + 1);
+          if (!esObjeto(c)) return errS(refC, 'cargos', 'cada cargo tiene que ser { cargo: "…", integrantes: [ … ] }');
+          for (const k of Object.keys(c)) if (!CAMPOS_CARGO.includes(k)) errS(refC, k, 'campo desconocido (solo cargo e integrantes)');
+          if (!esTextoNoVacio(c.cargo)) errS(refC, 'cargo', 'falta el nombre del cargo entre comillas (por ejemplo "Vocales")');
+          if (!Array.isArray(c.integrantes) || c.integrantes.length === 0) return errS(refC, 'integrantes', 'tiene que ser una lista con al menos un { nombre: "…", apellido: "…" }');
+          c.integrantes.forEach((x, i) => {
+            const refI = refC + ', integrante #' + (i + 1);
+            if (!esObjeto(x)) return errS(refI, 'integrantes', 'cada integrante tiene que ser { nombre: "…", apellido: "…" }');
+            for (const k of Object.keys(x)) {
+              if (!CAMPOS_INTEGRANTE.includes(k)) errS(refI, k, 'campo desconocido (solo nombre y apellido: sin correos ni teléfonos)');
+            }
+            for (const k of CAMPOS_INTEGRANTE) if (!esTextoNoVacio(x[k])) errS(refI, k, 'falta el ' + k + ' entre comillas');
+          });
         });
       }
     }
@@ -484,7 +494,27 @@ function validar(datos, opciones) {
       });
     }
     if ('declaracion_pdf' in s && s.declaracion_pdf !== null && !esTextoNoVacio(s.declaracion_pdf)) {
-      errS(null, 'declaracion_pdf', 'tiene que ser la ruta o el enlace del PDF entre comillas, o null');
+      const p = s.declaracion_pdf;
+      const ref = 'Declaración en PDF';
+      if (!esObjeto(p)) errS(null, 'declaracion_pdf', 'tiene que ser { url: "…", tamano: "160 KB" }, la ruta o el enlace del PDF entre comillas, o null');
+      else {
+        for (const k of Object.keys(p)) if (!CAMPOS_PDF.includes(k)) errS(ref, k, 'campo desconocido (solo url y tamano)');
+        if (!esTextoNoVacio(p.url)) errS(ref, 'url', 'falta la ruta o el enlace del PDF entre comillas');
+        if ('tamano' in p && p.tamano !== null && !esTextoNoVacio(p.tamano)) errS(ref, 'tamano', 'tiene que ser el tamaño entre comillas (por ejemplo "160 KB") o null');
+      }
+    }
+    if ('receso' in s) {
+      const r = s.receso;
+      const ref = 'Receso';
+      if (!esObjeto(r)) errS(ref, 'receso', 'tiene que ser { activo: true o false, titulo: "…", texto: "…" }');
+      else {
+        for (const k of Object.keys(r)) if (!CAMPOS_RECESO.includes(k)) errS(ref, k, 'campo desconocido (solo activo, titulo y texto)');
+        if (typeof r.activo !== 'boolean') errS(ref, 'activo', 'tiene que ser true o false (sin comillas)');
+        for (const k of ['titulo', 'texto']) {
+          if (!esTextoNoVacio(r[k])) errS(ref, k, 'falta el ' + (k === 'titulo' ? 'título' : 'texto') + ' del aviso de receso entre comillas');
+          else if (r.activo === true && esPlaceholder(r[k])) aviso('placeholder', ARCHIVO_SITIO, ref, null, k, 'el aviso de receso está activo pero el ' + (k === 'titulo' ? 'título' : 'texto') + ' es un placeholder: no se muestra');
+        }
+      }
     }
     if ('foto_principal' in s && s.foto_principal !== null) {
       const f = s.foto_principal;

@@ -7,7 +7,7 @@
 > ## ✅ Roadmap validado tras la reunión del 11/11/2026
 > El Ateneo validó los mockups, las secciones y la plataforma (web de la UTN FRM, WordPress + Elementor; Google Sites descartado). El 16/11/2026 Agustina confirmó las 8 categorías de la videoteca y avisó que sumará 2 más. Fuente: reunión con el Ateneo del 11/11/2026 y documentos entregados por el Ateneo, `docs/PRD.md` v1.2 y `knowledge-base/09_decisiones_y_supuestos.md` (DD-13 a DD-20).
 >
-> - **C-01 a C-04d están cerrados** (incluidos C-02b, C-02c, C-03b y C-03c). Los temas salen de las listas de reproducción del canal (`npm run temas`). Sigue **C-05** (`responsive-a11y-carga-completa`).
+> - **C-01 a C-04e están cerrados** (incluidos C-02b, C-02c, C-03b y C-03c). Los temas salen de las listas de reproducción del canal (`npm run temas`). Sigue **C-05** (`responsive-a11y-carga-completa`).
 > - **C-03 a C-06 ya no están sujetos a validación**: se pueden proponer respetando las dependencias.
 > - **Pendientes externos que no bloquean**: los nombres de las 2 categorías nuevas (no aparecieron en las listas de reproducción: `data/temas.js` sigue con 8), el enlace de Instagram (placeholder; el del Canal de Difusión de WhatsApp ya está, DD-14), y el alta de Belén como editora en la web de la FRM (afecta C-06).
 > - **Privacidad**: el repo es público. El listado interno de miembros del Ateneo nunca se copia ni se commitea, ni ningún correo o teléfono personal (DD-17).
@@ -39,7 +39,7 @@ Siguen abiertas (ninguna bloquea C-03):
 1. **Nombres de las 2 categorías nuevas** (los pasa Agustina). Afecta `data/temas.js`, la grilla de temas de C-03 y los chips de C-04: ambos se arman desde los datos, sin fijar la cantidad de temas.
 2. **Administrador web de la FRM**: alta de Belén como editora y si se pueden hospedar archivos o se inlinea todo. Afecta C-06.
 3. **Enlace de Instagram** (placeholder en la lista de redes de C-03). El del Canal de Difusión de WhatsApp ya se tiene (DD-14).
-4. Menos bloqueantes: validar el logo con el nexo (DD-18), quiénes de la Mesa Organizadora o de los fundadores aparecen en «Quiénes somos», aviso semanal de quien sube las charlas al canal.
+4. Menos bloqueantes: aviso semanal de quien sube las charlas al canal. (Logo definitivo y Mesa Organizadora confirmados el 01/12/2026.)
 
 ---
 
@@ -266,6 +266,13 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
 - **Governance**: BAJO
 - **Leer antes**: `openspec/changes/archive/2026-12-01-c-04d-foco-al-subir/`
 
+### [C-04e] `declaracion-mesa-y-receso`
+- **Estado**: `[x]` completado y archivado (2026-12-01)
+- **Scope**: «Quiénes somos» con la Declaración de Principios 2026 resumida (Misión y visión, Objetivos, Cómo trabajamos, Quién puede participar) y enlace al PDF (`declaracion_pdf { url, tamano }`, URL configurable para Elementor); Mesa Organizadora por cargo (7 integrantes); logo definitivo; aviso de receso configurable en la portada (`receso` en `data/sitio.js`) cuando terminó la última charla y no hay otra con fecha. TDD.
+- **Dependencias**: `C-04c`
+- **Governance**: MEDIO
+- **Leer antes**: `openspec/changes/archive/2026-12-01-c-04e-declaracion-mesa-y-receso/`
+
 ### [C-05] `responsive-a11y-carga-completa`
 - **Estado**: `[ ]` pendiente — **validado el 11/11**
 - **Scope**:
@@ -293,7 +300,7 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
   - Variante inlineada (HTML con CSS/JS/datos embebidos) si los archivos externos no se pueden hospedar (Mediateca de WP), con aislamiento CSS bajo contenedor.
   - Prueba de integración en un entorno equivalente: interferencia de estilos del tema, carga de tipografías, miniaturas de YouTube (SU-03).
   - Guía de uso para el Ateneo (entregable del 18/12), en lenguaje simple para no programadores y pensada para que **varios integrantes** (no una sola persona) carguen la próxima charla (pedido del 11/11, DD-20); probarla con miembros del Ateneo antes de la entrega. Contenido: cargar una charla, editar la próxima charla (incluidos los enlaces de Calendar y Zoom), agregar o quitar una red, validar el archivo de datos, publicar/pegar el código actualizado, qué hacer si algo falla.
-  - Lista de insumos pendientes al momento de la entrega (enlace de Instagram, validación del logo con el nexo, categorías nuevas si todavía faltan).
+  - Lista de insumos pendientes al momento de la entrega (enlace de Instagram, categorías nuevas si todavía faltan, URL del PDF de la Declaración en la biblioteca de medios de WordPress, fecha de vuelta del receso).
   - Revisión de privacidad antes de publicar: ningún correo o teléfono personal en el código ni en los datos (DD-17).
 - **Dependencias**: `C-05`
 - **Governance**: ALTO
@@ -321,6 +328,7 @@ Proyecto chico, pensado para una sola desarrolladora; la tabla indica qué se po
 | C-04b | `temas-desde-playlists` | 2 | C-04 | MEDIO | `[x]` | Cerrado |
 | C-04c | `paginacion-y-titulos` | 2 | C-04b | MEDIO | `[x]` | Cerrado |
 | C-04d | `foco-al-subir` | 2 | — | BAJO | `[x]` | Cerrado |
+| C-04e | `declaracion-mesa-y-receso` | 2 | C-04c | MEDIO | `[x]` | Cerrado |
 | C-05 | `responsive-a11y-carga-completa` | 3 | C-03, C-04 | MEDIO | `[ ]` | Validado 11/11 |
 | C-06 | `integracion-y-guia` | 3 | C-05 | ALTO | `[ ]` | Validado 11/11 |
 

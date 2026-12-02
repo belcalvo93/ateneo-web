@@ -92,38 +92,41 @@
       </div>
     </section>
 
-    <!-- Valores -->
-    <section class="seccion seccion-banda" aria-labelledby="titulo-valores">
+    <!-- Declaración de Principios 2026 (resumen fiel; el texto completo está en el PDF de data/sitio.js) -->
+    <section class="seccion seccion-banda" aria-labelledby="titulo-mision" id="declaracion">
       <div class="wrap">
-        <h2 id="titulo-valores">Nuestros valores</h2>
+        <h2 id="titulo-mision">Misión y visión</h2>
         <ul class="valores">
           <li>
-            <h3>Sin fines de lucro</h3>
-            <p>No cobramos entrada ni pagamos honorarios: las charlas son gratuitas y abiertas a todo público.</p>
+            <h3>Misión</h3>
+            <p>Formar y mantener unido a un grupo de personas que compartan el deseo y el placer de aprender, estudiar, intercambiar y divulgar conocimientos científicos, con el más alto nivel que las facultades humanas de este Ateneo puedan alcanzar.</p>
           </li>
           <li>
-            <h3>Trato horizontal</h3>
-            <p>Nos tratamos por el nombre, sin jerarquías ni solemnidades, en un clima de amistad y ganas de aprender.</p>
-          </li>
-          <li>
-            <h3>Rigor científico</h3>
-            <p>Todo tema tiene bases científicas sólidas o desarrollos tecnológicos comprobados.</p>
-          </li>
-          <li>
-            <h3>Sin proselitismo ni publicidad</h3>
-            <p>No se tratan ideologías políticas ni religión, y no se admiten charlas con fines comerciales.</p>
+            <h3>Visión</h3>
+            <p>El AAC pretende ser considerado por la Comunidad como una agrupación reconocida por su aporte en la divulgación de la ciencia y la cultura general, en permanente interés por la mejora de los conocimientos de sus integrantes y de los destinatarios de su labor.</p>
           </li>
         </ul>
+        <h2 id="titulo-objetivos" class="subseccion">Objetivos</h2>
+        <ol class="objetivos" aria-labelledby="titulo-objetivos">
+          <li>Mantener una actualización constante de conocimientos científicos de sus integrantes y destinatarios.</li>
+          <li>Profundizar estudios relacionados con la Ciencia y toda otra disciplina que muestre ser un cuerpo de ideas caracterizado por un conocimiento racional, sistemático, exacto, verificable y fiable, congruente con el método científico.</li>
+          <li>Propiciar la divulgación de la Cultura General y la mejora de la Educación.</li>
+          <li>Generar lazos de intercambio con entidades similares, organizaciones, foros, etc.</li>
+        </ol>
+        <p class="nota fuente-declaracion">Fuente: Declaración de Principios del Ateneo Amigos de la Ciencia (2026).</p>
+        <!-- Enlace al PDF: sale de data/sitio.js (declaracion_pdf); sin PDF no se muestra -->
+        <div class="fila" data-aac="lugar-pdf" hidden></div>
       </div>
     </section>
 
-    <!-- Cómo funcionamos -->
+    <!-- Cómo trabajamos -->
     <section class="seccion" aria-labelledby="titulo-como">
       <div class="wrap">
         <div class="panel panel-como">
-          <h2 id="titulo-como">Cómo funcionamos</h2>
-          <p>Todos los viernes a las 18 hs, con el receso del calendario académico, una persona idónea comparte un tema de ciencia, tecnología o cultura por Zoom.</p>
-          <p>La entrada es libre y gratuita, y no hace falta ser de la universidad para participar. Funcionamos en el Departamento de Ingeniería Electrónica, con el apoyo de la Dirección de Graduadas y Graduados.</p>
+          <h2 id="titulo-como">Cómo trabajamos</h2>
+          <p>Mediante charlas y exposiciones públicas y de libre acceso, a cargo de miembros e invitados sobre diferentes especialidades, con bases científicas sólidas o avances probados de desarrollos tecnológicos, en forma presencial o virtual.</p>
+          <p class="regla"><strong>Una regla importante:</strong> en las actividades del Ateneo no se tratan temas relacionados con ideologías políticas, religiosas o étnicas, ni asociados con violencia o discriminación, y no se permite ningún tipo de publicidad con intención comercial.</p>
+          <p>Todos los viernes a las 18 hs, con el receso del calendario académico. La entrada es libre y gratuita, y no hace falta ser de la universidad para participar. Funcionamos en el Departamento de Ingeniería Electrónica, con el apoyo de la Dirección de Graduadas y Graduados.</p>
           <div class="fila">
             <a class="btn btn-azul" href="index.html#proxima-charla">Ver la próxima charla</a>
             <a class="btn btn-contorno" href="videoteca.html">Ver la videoteca</a>
@@ -138,7 +141,7 @@
       <div class="wrap">
         <h2 id="titulo-mesa" data-aac="mesa-nombre">Mesa Organizadora</h2>
         <p data-aac="mesa-intro">La Mesa Organizadora está integrada por:</p>
-        <ul class="mesa" data-aac="mesa-integrantes"></ul>
+        <div class="mesa-cargos" data-aac="mesa-cargos"></div>
       </div>
     </section>
 
@@ -156,7 +159,7 @@
       <div class="wrap sumate">
         <div>
           <h2 id="titulo-sumate">Sumate al Ateneo</h2>
-          <p>Puede ser miembro toda persona que comparta los objetivos del Ateneo y acepte su <a href="#proponer">Declaración de Principios</a>. Es gratis, no implica ninguna obligación y podés darte de baja cuando quieras.</p>
+          <p>«Toda persona que tenga inquietudes como las contenidas en los objetivos puede ser miembro», dice la <a href="#declaracion">Declaración de Principios</a>. Es gratis, no implica ninguna obligación y podés darte de baja cuando quieras.</p>
         </div>
         <!-- El enlace sale de data/sitio.js (formulario_inscripcion); sin enlace no se muestra -->
         <div class="fila" data-aac="sumate" hidden></div>
@@ -178,65 +181,10 @@
           </ul>
           <h3>Qué temas se aceptan</h3>
           <ul>
-            <li>Temas con bases científicas sólidas o desarrollos tecnológicos comprobados.</li>
-            <li>No se admiten charlas sobre ideologías políticas, religión, cuestiones étnicas, ni que impliquen violencia o discriminación.</li>
-            <li>No se admiten charlas con fines comerciales o publicitarios.</li>
+            <li>Temas con bases científicas sólidas o avances probados de desarrollos tecnológicos.</li>
+            <li>No se admiten temas relacionados con ideologías políticas, religiosas o étnicas, ni asociados con violencia o discriminación.</li>
+            <li>No se admite ningún tipo de publicidad con intención comercial.</li>
           </ul>
-          <details class="declaracion">
-            <summary>Leer la Declaración de Principios completa</summary>
-            <div class="declaracion-texto">
-              <p class="nota">Texto de la Declaración de Principios del Ateneo Amigos de la Ciencia, versión 2.4.</p>
-              <h4>Fundación e historia</h4>
-              <p>El Ateneo Amigos de la Ciencia nace en agosto de 2015, entre un grupo de amigos, ingenieros y médicos, que tenían en común el deseo de aprender, por placer mismo de aprender, sobre Teoría de la Relatividad y Mecánica Cuántica y también sobre Astronomía. En esos días, nos reuníamos todos los miércoles y el aprendizaje se realizaba mediante intercambio de libros y luego comentando lo leído con el fin de aclarar dudas y ampliar conocimientos. Luego se introdujo el desarrollo de charlas y exposiciones entre sus miembros sobre temas específicos de los que tenían buena información. Las primeras actividades se desarrollaban en las aulas de la UTN FRM y luego en otros ámbitos como las casas particulares de los miembros. El buen clima entre ellos potenció el desarrollo de las actividades, llegando a trascender al pequeño grupo y lograr el cobijo de la UTN, quien nos asignó un aula específica los días viernes de 17 a 19 hs, facilitándonos medios audiovisuales para desarrollar nuestras actividades. Al principio el grupo no tenía nombre ni estructura organizativa, pero con el correr del tiempo se hizo necesario algún tipo de organización y pasamos a llamarnos Ateneo Amigos de la Ciencia. No hay entre sus miembros ninguna jerarquía, y el trato personal se desarrolla sin solemnidades, particularidad a la que siempre dio primordial importancia para facilitar la buena relación mutua, amistosa y fraternal. Existe desde un principio una apertura intelectual que permite mejorar conocimientos. Este Ateneo no posee organización jurídica y carece de objetivos de lucro. Tampoco maneja presupuestos monetarios ni posee ningún bien. Si bien entre los participantes hay personas muy destacadas profesionalmente y con valiosos antecedentes, se los refiere por su nombre o sobrenombre para mantener el ámbito de amistad, curiosidad y ganas de aprender en un clima de franqueza y distensión.</p>
-              <h4>Misión del Ateneo Amigos de la Ciencia</h4>
-              <p>Formar y mantener unido a un grupo de personas que compartan el deseo y el placer de aprender, estudiar, intercambiar y divulgar conocimientos científicos, con el más alto nivel que las facultades humanas de este Ateneo puedan alcanzar.</p>
-              <h4>Visión</h4>
-              <p>AAC pretende ser considerado por la FRM-UTN y por la Comunidad en general como una agrupación reconocida por su aporte y calidad de sus estudios, en permanente interés por la mejora propia y de los destinatarios de su labor.</p>
-              <h4>Objetivos</h4>
-              <p>Son objetivos del AAC:</p>
-              <ul>
-                <li>Propender a un mejoramiento humano que permita un alto rendimiento “físico-intelectual”.</li>
-                <li>Mantener una actualización constante de conocimientos científicos de sus integrantes.</li>
-                <li>Profundizar estudios relacionados con las ciencias exactas, físicas y naturales, ciencias de la educación, neurociencias, astronomía y filosofía de las ciencias, y toda otra disciplina que muestre ser un cuerpo de ideas caracterizado por un conocimiento racional, sistemático, exacto, verificable y falible, congruente con el método científico, con la finalidad de hallar estructuras generales (principios y leyes) con capacidad predictiva y comprobable, y su finalidad sea el enriquecimiento del conocimiento objetivo de la humanidad.</li>
-                <li>Fomentar la divulgación científica dentro de la sociedad, de los rubros mencionados en el apartado anterior.</li>
-                <li>Generar lazos de intercambio con entidades similares, organizaciones, foros, etc.</li>
-                <li>Mejorar la educación en general como elemento básico del buen desarrollo y mejoramiento social.</li>
-                <li>Aumentar su potencial fomentando su desarrollo científico y la actualización del conocimiento de sus miembros.</li>
-              </ul>
-              <h4>De los miembros</h4>
-              <p>Toda persona que tenga inquietudes como las contenidas en los objetivos puede ser miembro de AAC.</p>
-              <h4>Ambiente interno</h4>
-              <p>La diversidad de las extracciones técnicas y profesionales hizo de la heterogeneidad, una magnífica oportunidad de enriquecimiento por el intercambio de ideas que espontáneamente se producen.</p>
-              <p>El clima de amistad y tolerancia en sus actividades, generan un espacio en el que, libre de tensiones y antagonismos, se potencia el deseo de aprender con alegría y compartir y divulgar los conocimientos científicos.</p>
-              <p>La sociedad necesita del desarrollo de las ciencias en su medio, y la mejor forma de hacerlo es difundiendo conocimientos científicos haciéndolos accesibles a todos. Estas divulgaciones potencian su penetración social si logran sinergia con otras instituciones afines.</p>
-              <h4>De las actividades</h4>
-              <p>Para cumplir con sus objetivos, el AAC desarrollará sus actividades de la siguiente forma:</p>
-              <ul>
-                <li>Mediante charlas y exposiciones públicas y de libre acceso a cargo de sus miembros sobre las especialidades de cada uno.</li>
-                <li>Mediante charlas y exposiciones públicas y de libre acceso a cargo de expositores invitados externos al AAC, que posean acreditado prestigio e idoneidad o conocimiento científico sobre el tema que a aquéllos involucre.</li>
-                <li>Las exposiciones y charlas deberán poseer bases científicas sólidas o probados desarrollos tecnológicos como pueden ser la actividad industrial o la informática, u otros que sobrevengan conforme al desarrollo del conocimiento y las ciencias aplicadas.</li>
-                <li>Mesas redondas de discusión de temas especiales organizadas por la MO.</li>
-                <li>Producir, publicar y divulgar informes o trabajos técnicos relacionados con sus objetivos previamente aprobados por la MO.</li>
-                <li>Cualquier otra actividad no prevista aquí y que cumpla con la misión y los objetivos del grupo o que la Mesa Organizadora apruebe.</li>
-              </ul>
-              <h4>De la organización</h4>
-              <p>El AAC está guiado por una Mesa Organizadora (MO) compuesta por siete miembros nombrados por consenso y por un periodo de tres años. Son sus tareas:</p>
-              <ul>
-                <li>Planificar el desarrollo de las actividades.</li>
-                <li>Informar sobre la agenda de charlas, exposiciones, mesas redondas y en general sobre todas las actividades del AAC.</li>
-                <li>Resolver sobre el cumplimiento y adaptación de las actividades propuestas a los objetivos y principios del AAC.</li>
-                <li>Evaluar permanentemente el desarrollo de las actividades.</li>
-                <li>Introducir los cambios que sean necesarios conforme la dinámica de la Ciencia y de la Sociedad.</li>
-              </ul>
-              <h4>Ámbito físico</h4>
-              <p>El AAC desarrollará sus actividades en cualquier ámbito establecido por la MO y a través de medios presenciales o virtuales idóneos.</p>
-              <h4>Particularidades</h4>
-              <p>Se aclara fehacientemente que el AAC no permite en sus actividades discurrir sobre temas relacionados con ideologías políticas, religiosos, étnicos o que comulguen con cualquier tipo y nivel de violencia o discriminación, y otros que atenten contra la Moral, la ley y buenas costumbres, como tampoco aquellos que carezcan de bases científicas o tecnológicas debidamente probadas.</p>
-              <p>En resguardo de lo expresado, la MO se reserva la admisión de propuestas temáticas que puedan ser inconvenientes a los objetivos y ambiente de este Ateneo.</p>
-              <h4>Frecuencia de las actividades</h4>
-              <p>La frecuencia de las actividades será semanal, según lo establezca la MO de acuerdo con las posibilidades y conveniencias del conjunto de miembros del Ateneo Amigos de la Ciencia.</p>
-            </div>
-          </details>
           <div class="fila" data-aac="acciones-propuesta"><a class="btn btn-azul" href="mailto:ateneoac.mo@gmail.com?subject=Propuesta%20de%20charla" data-aac="correo-propuesta">Enviar mi propuesta</a></div>
         </article>
       </div>

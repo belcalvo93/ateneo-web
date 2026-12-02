@@ -2,9 +2,9 @@
   Página «Quiénes somos». Lo que sale de los datos (data/sitio.js):
   - foto_principal           → la foto junto al título (sin foto, no se muestra).
   - fotos                    → la galería (vacía, no se muestra).
-  - mesa_organizadora           → la sección de la Mesa, solo con mostrar: true; nombres ordenados por apellido.
+  - mesa_organizadora           → la sección de la Mesa, solo con mostrar: true; por cargo y, dentro de cada uno, por apellido.
   - formulario_inscripcion   → el botón «Sumate al Ateneo» (sin enlace seguro, no se muestra).
-  - declaracion_pdf          → el botón «Descargar en PDF» (null, no se muestra).
+  - declaracion_pdf          → el enlace «Descargar la Declaración de Principios (PDF, tamaño)» (null, no se muestra).
   - entrevistas_radio        → la sección «En la radio» (vacía, no se muestra).
   - video_presentacion       → la sección del video de presentación con la cita de Palas Atenea (null, no se muestra).
   El resto (el nombre, historia, valores, cómo funcionamos, proponer una charla) está escrito en el HTML.
@@ -71,24 +71,36 @@
     if (seccion) seccion.hidden = contenedor.children.length === 0;
   }
 
+  // Mesa Organizadora agrupada por cargo (C-04e): un subtítulo por cargo y sus integrantes por apellido.
   function mesa(sitio) {
     var seccion = buscar('mesa');
-    var lista = buscar('mesa-integrantes');
-    if (!seccion || !lista) return;
+    var contenedor = buscar('mesa-cargos');
+    if (!seccion || !contenedor) return;
     var m = sitio.mesa_organizadora;
-    var nombres = esObjeto(m) && m.mostrar === true ? L.integrantesOrdenados(m.integrantes) : [];
+    var cargos = L.mesaPorCargo(m);
     var nombreOrgano = esObjeto(m) ? L.textoVisible(m.nombre) : null;
-    vaciar(lista);
-    if (nombres.length === 0 || nombreOrgano === null) {
+    vaciar(contenedor);
+    if (cargos.length === 0 || nombreOrgano === null) {
       seccion.hidden = true;
       return;
     }
     buscar('mesa-nombre').textContent = nombreOrgano;
     buscar('mesa-intro').textContent = 'La ' + nombreOrgano + ' está integrada por:';
-    nombres.forEach(function (n) {
-      var li = document.createElement('li');
-      li.textContent = n;
-      lista.appendChild(li);
+    cargos.forEach(function (c) {
+      var grupo = document.createElement('div');
+      grupo.className = 'mesa-cargo';
+      var titulo = document.createElement('h3');
+      titulo.textContent = c.cargo;
+      grupo.appendChild(titulo);
+      var lista = document.createElement('ul');
+      lista.className = 'mesa';
+      c.nombres.forEach(function (n) {
+        var li = document.createElement('li');
+        li.textContent = n;
+        lista.appendChild(li);
+      });
+      grupo.appendChild(lista);
+      contenedor.appendChild(grupo);
     });
     seccion.hidden = false;
   }
@@ -106,18 +118,22 @@
     fila.hidden = url === null;
   }
 
+  // Enlace al PDF de la Declaración (C-04e): en la sección de la Declaración y en «Proponer una charla»,
+  // con el formato y el tamaño en el texto. La URL sale de data/sitio.js (en Elementor, la biblioteca de medios).
   function declaracionPdf(sitio) {
+    var enlace = L.enlaceDeclaracion(sitio.declaracion_pdf);
+    var lugar = buscar('lugar-pdf');
     var fila = buscar('acciones-propuesta');
-    if (!fila) return;
-    var viejo = buscar('declaracion-pdf');
-    if (viejo) viejo.remove();
-    var pdf = sitio.declaracion_pdf;
-    var url = rutaLocal(pdf) || L.enlaceSeguro(pdf);
-    if (url === null) return;
-    var a = boton('btn-contorno', url, 'Descargar la Declaración (PDF)');
-    a.setAttribute('data-aac', 'declaracion-pdf');
-    if (/^https:/i.test(url)) a.rel = 'noopener noreferrer';
-    fila.appendChild(a);
+    Array.prototype.forEach.call(document.querySelectorAll('.aac-web [data-aac="declaracion-pdf"]'), function (viejo) { viejo.remove(); });
+    if (lugar) lugar.hidden = enlace === null;
+    if (enlace === null) return;
+    [lugar, fila].forEach(function (destino) {
+      if (!destino) return;
+      var a = boton('btn-contorno', enlace.url, enlace.texto);
+      a.setAttribute('data-aac', 'declaracion-pdf');
+      if (/^https?:/i.test(enlace.url)) a.rel = 'noopener noreferrer';
+      destino.appendChild(a);
+    });
   }
 
   function video(sitio) {

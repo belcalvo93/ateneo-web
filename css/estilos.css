@@ -355,14 +355,17 @@
 .aac-web .sumate p { margin: 0; max-width: var(--ancho-lectura); }
 
 /* Declaración de Principios (desplegable, sin caja propia) */
-.aac-web .declaracion { margin-top: var(--esp-5); border-top: var(--filete); border-bottom: var(--filete); max-width: 56rem; }
-.aac-web .declaracion summary { display: flex; align-items: center; gap: var(--esp-2); min-height: var(--objetivo-minimo); padding: var(--esp-3) 0; font-weight: 700; color: var(--aac-azul); cursor: pointer; list-style: none; }
-.aac-web .declaracion summary::-webkit-details-marker { display: none; }
-.aac-web .declaracion summary::before { content: ""; flex: none; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; transition: transform var(--transicion); }
-.aac-web .declaracion[open] summary::before { transform: rotate(90deg); }
-.aac-web .declaracion summary:hover { color: var(--aac-azul-hover); }
-.aac-web .declaracion-texto { padding: 0 0 var(--esp-5); }
-.aac-web .declaracion-texto h4 { margin: var(--esp-5) 0 var(--esp-2); }
+/* Declaración de Principios 2026 (C-04e): objetivos con letras, como en el documento; la regla de las actividades,
+   destacada sin borde de color; la Mesa agrupada por cargo. */
+.aac-web .subseccion { margin-top: var(--esp-7); }
+.aac-web .objetivos { margin: 0; padding-left: var(--esp-6); max-width: var(--ancho-lectura); list-style: lower-alpha; }
+.aac-web .objetivos li { padding-left: var(--esp-2); margin-bottom: var(--esp-3); }
+.aac-web .objetivos li::marker { color: var(--aac-azul); font-weight: 700; }
+.aac-web .fuente-declaracion { margin: var(--esp-5) 0 0; }
+.aac-web [data-aac="lugar-pdf"] { margin-top: var(--esp-4); }
+.aac-web .regla { background: var(--superficie-suave); border-radius: var(--radio-chico); padding: var(--esp-4); }
+.aac-web .mesa-cargos { display: grid; gap: var(--esp-5) var(--esp-7); grid-template-columns: minmax(0, 1fr); }
+.aac-web .mesa-cargo h3 { margin: 0 0 var(--esp-2); }
 
 /* ===== Pie ===== */
 .aac-web .pie { background: var(--utn-negro); color: var(--utn-blanco); padding: var(--esp-7) 0 var(--esp-6); }
@@ -402,7 +405,7 @@
   .aac-web .linea-tiempo li > * { grid-column: 2; }
   .aac-web .linea-tiempo .hito-anio { grid-column: 1; grid-row: 1 / span 2; }
   .aac-web .valores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .aac-web .mesa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aac-web .mesa-cargos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .aac-web .sumate { grid-template-columns: minmax(0, 1fr) auto; }
 }
 @media (min-width: 1024px) {

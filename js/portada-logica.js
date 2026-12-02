@@ -366,6 +366,52 @@
       .map(function (x) { return x.nombre + ' ' + x.apellido; });
   }
 
+  // ---- C-04e: Mesa por cargo, PDF de la Declaración y receso ----
+
+  // Mesa Organizadora por cargo: [{ cargo, nombres }] en el orden de los datos, por apellido dentro de cada cargo.
+  // Sin mostrar: true, o sin cargos con integrantes reales, devuelve [].
+  function mesaPorCargo(mesa) {
+    if (!esObjeto(mesa) || mesa.mostrar !== true || !Array.isArray(mesa.cargos)) return [];
+    return mesa.cargos
+      .filter(function (c) { return esObjeto(c) && textoVisible(c.cargo) !== null; })
+      .map(function (c) { return { cargo: textoVisible(c.cargo), nombres: integrantesOrdenados(c.integrantes) }; })
+      .filter(function (c) { return c.nombres.length > 0; });
+  }
+
+  // Ruta local (sin esquema, como "archivos/x.pdf") o enlace http(s); null si no es ninguno de los dos.
+  function enlaceODocumento(x) {
+    var limpio = textoVisible(x);
+    if (limpio === null) return null;
+    if (RE_HTTP.test(limpio)) return limpio;
+    return /^[a-z][a-z0-9+.-]*:|^\/\//i.test(limpio) ? null : limpio;
+  }
+
+  // PDF de la Declaración: { url, tamano } (o la URL sola) -> { url, texto } con el formato y el tamaño en el texto.
+  function enlaceDeclaracion(pdf) {
+    var url = enlaceODocumento(esObjeto(pdf) ? pdf.url : pdf);
+    if (url === null) return null;
+    var tamano = esObjeto(pdf) ? textoVisible(pdf.tamano) : null;
+    var extension = /\.([a-z0-9]{2,5})(?:[?#].*)?$/i.exec(url);
+    var formato = extension ? extension[1].toUpperCase() : 'PDF'; // sin extensión (biblioteca de medios), PDF
+    return { url: url, texto: 'Descargar la Declaración de Principios (' + formato + (tamano ? ', ' + tamano : '') + ')' };
+  }
+
+  // Receso (data/sitio.js): { titulo, texto } solo con activo: true y textos reales; si no, null.
+  function recesoVisible(sitio) {
+    var r = esObjeto(sitio) ? sitio.receso : null;
+    if (!esObjeto(r) || r.activo !== true) return null;
+    var titulo = textoVisible(r.titulo);
+    var texto = textoVisible(r.texto);
+    return titulo !== null && texto !== null ? { titulo: titulo, texto: texto } : null;
+  }
+
+  // La tarjeta muestra el receso si está activo y la última charla ya terminó o no hay una próxima con fecha.
+  function enReceso(estado, sitio) {
+    if (recesoVisible(sitio) === null) return false;
+    var tipo = esObjeto(estado) ? estado.tipo : 'sin-fecha';
+    return tipo === 'terminada' || tipo === 'sin-fecha';
+  }
+
   // "09/10/2026" -> "9 de octubre de 2026"; null si la fecha no es válida.
   function textoFecha(texto) {
     var f = partesDeFecha(texto);
@@ -447,6 +493,10 @@
     entrevistasVisibles: entrevistasVisibles,
     videoDePresentacion: videoDePresentacion,
     integrantesOrdenados: integrantesOrdenados,
+    mesaPorCargo: mesaPorCargo,
+    enlaceDeclaracion: enlaceDeclaracion,
+    recesoVisible: recesoVisible,
+    enReceso: enReceso,
     fechaDeCharla: fechaDeCharla,
     horaCorta: horaCorta,
     proximaAnunciada: proximaAnunciada,

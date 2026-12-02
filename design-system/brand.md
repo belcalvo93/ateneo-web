@@ -3,7 +3,7 @@
 | Elemento | Valor | Fuente |
 |---|---|---|
 | Nombre | Ateneo Amigos de la Ciencia (AAC) | PRD |
-| Logo | `assets/logo.png` (copia de `docs/mockups/logo-aac.png`): «AAC» azul/rojo con antorcha y leyenda «Ateneo Amigos de la Ciencia». Fondo transparente. | Mockups aprobados |
+| Logo | `assets/logo.png` (copia de `docs/mockups/logo-aac.png`): «AAC» azul/rojo con antorcha y leyenda «Ateneo Amigos de la Ciencia». Fondo transparente. **Definitivo** | Mesa Organizadora (01/12/2026) |
 | Logo UTN | https://frm.utn.edu.ar/wp-content/uploads/2021/05/UTN_marca-negro-transparente2026.png | PRD |
 | Tono | Divulgación científica y cultural abierta, cercana, para toda la comunidad. Voseo rioplatense en llamados a la acción («Explorá», «Proponé»). | Mockups |
 | Etiqueta hero | Sin rótulo encima del título desde la revisión 2: el nombre está en el logo y «UTN FRM» en la línea del horario (amarillo llama sobre azul) | Rev. 2 (17/11/2026) |

@@ -235,7 +235,7 @@ test('validar: gancho vacío o que no es texto es un error en ese tema', () => {
 const mesa = (extra) => ({
   mostrar: false,
   nombre: 'Mesa Organizadora',
-  integrantes: [{ nombre: 'Adolfo', apellido: 'Anunziata' }, { nombre: 'Luis', apellido: 'Blanco' }],
+  cargos: [{ cargo: 'Vocales', integrantes: [{ nombre: 'Adolfo', apellido: 'Anunziata' }, { nombre: 'Luis', apellido: 'Blanco' }] }],
   ...extra
 });
 
@@ -266,16 +266,51 @@ test('validar: formulario de inscripción sin https es error y el placeholder es
 
 test('validar: Mesa Organizadora con campos de contacto, sin apellido o con mostrar mal escrito', () => {
   const d = datosValidos();
-  d.sitio.mesa_organizadora = mesa({ mostrar: 'no', integrantes: [{ nombre: 'Ana', apellido: 'Paz', correo: 'a@b.com' }, { nombre: 'Juan' }] });
+  d.sitio.mesa_organizadora = mesa({ mostrar: 'no', cargos: [{ cargo: 'Vocales', integrantes: [{ nombre: 'Ana', apellido: 'Paz', correo: 'a@b.com' }, { nombre: 'Juan' }] }] });
   const campos = delSitio(validar(d, OPC)).map((e) => e.campo).sort();
   assert.deepEqual(campos, ['apellido', 'correo', 'mostrar']);
 });
 
-test('validar: Mesa Organizadora sin nombre del órgano o con integrantes que no son lista', () => {
+test('validar: Mesa Organizadora sin nombre del órgano, con cargos que no son lista o con un campo de más', () => {
   const d = datosValidos();
-  d.sitio.mesa_organizadora = { mostrar: true, nombre: '', integrantes: 'Ana Paz', cargo: 'x' };
+  d.sitio.mesa_organizadora = { mostrar: true, nombre: '', cargos: 'Ana Paz', integrantes: [] };
   const campos = delSitio(validar(d, OPC)).map((e) => e.campo).sort();
-  assert.deepEqual(campos, ['cargo', 'integrantes', 'nombre']);
+  assert.deepEqual(campos, ['cargos', 'integrantes', 'nombre']);
+});
+
+test('validar: un cargo de la Mesa sin nombre de cargo o sin integrantes es error', () => {
+  const d = datosValidos();
+  d.sitio.mesa_organizadora = mesa({ cargos: [{ cargo: '', integrantes: [{ nombre: 'Ana', apellido: 'Paz' }] }, { cargo: 'Vocales' }, { cargo: 'Secretarios', integrantes: [] }] });
+  const e = delSitio(validar(d, OPC));
+  assert.deepEqual(e.map((x) => [x.charla, x.campo]), [['cargo #1', 'cargo'], ['cargo #2', 'integrantes'], ['cargo #3', 'integrantes']]);
+});
+
+// ---- C-04e: receso y Declaración en PDF con tamaño ----
+
+test('validar: receso y declaracion_pdf { url, tamano } válidos', () => {
+  const d = datosValidos();
+  d.sitio.receso = { activo: true, titulo: 'Receso de verano', texto: 'Las charlas vuelven en marzo de 2027.' };
+  d.sitio.declaracion_pdf = { url: 'archivos/declaracion-de-principios-2026.pdf', tamano: '160 KB' };
+  assert.deepEqual(delSitio(validar(d, OPC)), []);
+  d.sitio.receso.activo = false;
+  d.sitio.declaracion_pdf = { url: 'https://frm.utn.edu.ar/wp-content/uploads/declaracion.pdf', tamano: null };
+  assert.deepEqual(delSitio(validar(d, OPC)), []);
+});
+
+test('validar: receso mal escrito es error; activo con un placeholder en el texto es aviso', () => {
+  const d = datosValidos();
+  d.sitio.receso = { activo: 'si', titulo: '', texto: 'x', hasta: 'marzo' };
+  assert.deepEqual(delSitio(validar(d, OPC)).map((x) => x.campo).sort(), ['activo', 'hasta', 'titulo']);
+  d.sitio.receso = { activo: true, titulo: 'Receso', texto: '[Texto del receso]' };
+  const r = validar(d, OPC);
+  assert.deepEqual(delSitio(r), []);
+  assert.ok(r.avisos.some((a) => a.campo === 'texto' && /receso/i.test(a.mensaje)));
+});
+
+test('validar: declaracion_pdf como objeto sin url o con un campo de más', () => {
+  const d = datosValidos();
+  d.sitio.declaracion_pdf = { url: '', tamano: '160 KB', peso: 1 };
+  assert.deepEqual(delSitio(validar(d, OPC)).map((x) => x.campo).sort(), ['peso', 'url']);
 });
 
 test('validar: declaracion_pdf y foto_principal mal escritos', () => {

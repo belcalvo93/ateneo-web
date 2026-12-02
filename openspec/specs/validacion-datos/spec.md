@@ -185,3 +185,14 @@ El validador SHALL tratar como error en `data/correcciones.js`: un `unir` que no
 #### Scenario: Corrección a una absorbida
 - **WHEN** se une c052 en c051 y además hay `c052: { titulo: "…" }`
 - **THEN** el validador informa que `c052` fue unida a `c051` y que la corrección va en `c051`
+
+### Requirement: Validación del receso, la Declaración y la Mesa por cargo
+El validador SHALL tratar como error: `receso` que no sea `{ activo, titulo, texto }` con `activo` booleano y textos no vacíos; `declaracion_pdf` que no sea `null`, un texto, ni `{ url, tamano }` con `url` no vacía; y en `mesa_organizadora`, `cargos` que no sea una lista de `{ cargo, integrantes }` con integrantes `{ nombre, apellido }`. Un `receso` activo con un placeholder en el texto SHALL ser un aviso.
+
+#### Scenario: Receso mal escrito
+- **WHEN** `receso.activo` es `"si"`
+- **THEN** el validador informa `receso` y el campo `activo` como error y termina con código 1
+
+#### Scenario: Cargo sin integrantes
+- **WHEN** un cargo de la Mesa no tiene `integrantes`
+- **THEN** el validador informa ese cargo como error

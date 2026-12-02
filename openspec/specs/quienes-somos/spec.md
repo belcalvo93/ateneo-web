@@ -27,19 +27,16 @@ La página SHALL contar la historia del Ateneo en cuatro hitos ordenados, cada u
 - **WHEN** se revisa el texto de la historia
 - **THEN** no aparece el nombre de ningún fundador ni integrante
 
-### Requirement: Valores del Ateneo
-La página SHALL presentar cuatro valores, cada uno con un título y una frase: sin fines de lucro, trato horizontal, rigor científico, y sin proselitismo ni publicidad.
-
-#### Scenario: Cuatro valores
-- **WHEN** se abre la página
-- **THEN** se ven los cuatro valores con su título y su frase, sin necesidad de desplegar nada
-
 ### Requirement: Cómo funcionamos
-La página SHALL indicar el día y la hora habituales de las charlas, que se hacen por Zoom (presencial solo por excepción) y que la entrada es libre y gratuita, con un enlace a la próxima charla de la portada.
+La sección «Cómo trabajamos» SHALL resumir, según la Declaración 2026, que las charlas son públicas y de libre acceso, con bases científicas sólidas, presenciales o virtuales; destacar la regla sobre ideologías, violencia, discriminación y publicidad comercial; indicar el día y la hora habituales y la entrada libre, y enlazar a la próxima charla de la portada.
 
 #### Scenario: Modalidad
-- **WHEN** se lee «Cómo funcionamos»
-- **THEN** el texto dice que las charlas son por Zoom y no las ubica en el Salón de Actos
+- **WHEN** se lee «Cómo trabajamos»
+- **THEN** el texto dice que las charlas son presenciales o virtuales y no las ubica en el Salón de Actos
+
+#### Scenario: Regla de las actividades
+- **WHEN** se lee «Cómo trabajamos»
+- **THEN** se ve la regla sobre ideologías políticas, religiosas y étnicas, violencia, discriminación y publicidad comercial
 
 #### Scenario: Enlace a la próxima charla
 - **WHEN** se activa «Ver la próxima charla»
@@ -57,23 +54,23 @@ La página SHALL mostrar una galería con las fotos listadas en la configuració
 - **THEN** la galería muestra esas dos fotos con ese texto alternativo
 
 ### Requirement: Proponer una charla
-La página SHALL tener una sección identificable por enlace directo con qué enviar para proponer una charla, qué temas se aceptan, el texto completo de la Declaración de Principios v2.4 en un bloque desplegable, un botón «Descargar en PDF» cuando `declaracion_pdf` tiene valor, y un botón «Enviar mi propuesta» que abre un correo al Ateneo. MUST NOT enlazar a `bit.ly`.
+La página SHALL tener una sección identificable por enlace directo con qué enviar para proponer una charla, qué temas se aceptan (según la regla de la Declaración 2026), un enlace para descargar la Declaración de Principios cuando `declaracion_pdf` tiene valor, y un botón «Enviar mi propuesta» que abre un correo al Ateneo. MUST NOT enlazar a `bit.ly` ni mostrar el texto de versiones anteriores de la Declaración.
 
 #### Scenario: Enlace directo a la sección
 - **WHEN** se abre `quienes-somos.html#proponer`
 - **THEN** la página se muestra en la sección «Proponer una charla»
 
 #### Scenario: Leer la Declaración
-- **WHEN** se activa el bloque desplegable con el mouse o con el teclado
-- **THEN** se muestra el texto completo de la Declaración de Principios sin salir de la página
+- **WHEN** se quiere leer la Declaración completa
+- **THEN** el texto completo está en el PDF descargable (la página muestra el resumen fiel, sin desplegar versiones anteriores)
 
 #### Scenario: Enviar una propuesta
 - **WHEN** se activa «Enviar mi propuesta»
 - **THEN** se abre un correo dirigido al correo de contacto del Ateneo
 
 #### Scenario: Descargar la Declaración
-- **WHEN** `declaracion_pdf` tiene valor y se activa «Descargar en PDF»
-- **THEN** se descarga o abre el PDF, y el texto del botón indica que es un PDF
+- **WHEN** `declaracion_pdf` tiene `url` y `tamano: "160 KB"`
+- **THEN** el enlace dice «Descargar la Declaración de Principios (PDF, 160 KB)» y abre el PDF
 
 ### Requirement: Contenido útil sin datos ni JavaScript
 La historia, los valores, cómo funcionamos y la sección para proponer una charla SHALL estar escritos en la página, de modo que se lean aunque los archivos de datos no carguen o el navegador no ejecute JavaScript.
@@ -109,15 +106,15 @@ La página SHALL tener, antes de la historia, una sección con el video de prese
 - **THEN** la cita del origen de «ateneo» se anuncia como cita y su texto es el mismo que se ve
 
 ### Requirement: Mesa Organizadora ocultable
-La página SHALL mostrar, si `mesa_organizadora.mostrar` es `true`, una sección con el nombre del órgano tomado de `data/sitio.js` y sus integrantes en orden alfabético por apellido (sin distinguir tildes), sin fotos ni cargos, con los nombres insertados como texto. Si es `false` o falta el dato, la sección MUST NOT verse ni quedar en el árbol de accesibilidad.
+La página SHALL mostrar, si `mesa_organizadora.mostrar` es `true`, una sección con el nombre del órgano tomado de `data/sitio.js` y sus integrantes agrupados por cargo, en el orden de los cargos de los datos y, dentro de cada cargo, por apellido (sin distinguir tildes), sin fotos ni datos de contacto, con los nombres insertados como texto. Si es `false` o falta el dato, la sección MUST NOT verse ni quedar en el árbol de accesibilidad.
 
 #### Scenario: Orden alfabético
 - **WHEN** la sección se muestra
-- **THEN** se ven los 6 integrantes de la Mesa Organizadora, el primero «Adolfo Anunziata» y el último «Luis P. Tittarelli»
+- **THEN** se ven los 7 integrantes: «Coordinador general»: Raúl Pía; «Secretarios»: Eduardo Serdoch y Luis P. Tittarelli; «Vocales»: Adolfo Anunziata, Luis Blanco, Alberto Salassa y Victorio Sonzogni
 
 #### Scenario: Orden por apellido
-- **WHEN** se ordena la lista
-- **THEN** queda Anunziata, Blanco, Pía, Salassa, Serdoch y Tittarelli
+- **WHEN** se ordena un cargo con varios integrantes
+- **THEN** queda por apellido: Anunziata, Blanco, Salassa y Sonzogni
 
 #### Scenario: Sección oculta
 - **WHEN** `mesa_organizadora.mostrar` es `false`
@@ -155,3 +152,18 @@ La página SHALL tener una sección «En la radio» con las entrevistas de `entr
 #### Scenario: Con una entrevista
 - **WHEN** `entrevistas_radio` tiene `{ titulo, url, fecha: "10/11/2026" }`
 - **THEN** la sección muestra el título como enlace y «10 de noviembre de 2026»
+
+### Requirement: Declaración de Principios 2026 en la página
+La página SHALL presentar un resumen fiel de la Declaración de Principios 2026, sin agregar contenido que no esté en ella: «Misión y visión» con los dos textos tal cual, y «Objetivos» con los cuatro objetivos (a–d) en una lista. La historia SHALL coincidir con la Declaración (nace en agosto de 2015).
+
+#### Scenario: Misión textual
+- **WHEN** se lee «Misión y visión»
+- **THEN** la misión dice «Formar y mantener unido a un grupo de personas que compartan el deseo y el placer de aprender, estudiar, intercambiar y divulgar conocimientos científicos, con el más alto nivel que las facultades humanas de este Ateneo puedan alcanzar.»
+
+#### Scenario: Cuatro objetivos
+- **WHEN** se lee «Objetivos»
+- **THEN** hay una lista de cuatro objetivos, el último «Generar lazos de intercambio con entidades similares, organizaciones, foros, etc.»
+
+#### Scenario: Quién puede participar
+- **WHEN** se lee «Sumate al Ateneo»
+- **THEN** dice «Toda persona que tenga inquietudes como las contenidas en los objetivos puede ser miembro»

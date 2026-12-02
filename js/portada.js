@@ -71,7 +71,32 @@
 
   // estado: el del contador (L.estadoProxima). Terminada la charla, la tarjeta vuelve a «se anunciará pronto»
   // hasta que se cargue la siguiente; en vivo, «Entrar por Zoom» pasa a ser el botón principal.
+  // Receso (C-04e): título y texto de data/sitio.js y un enlace a la videoteca; sin contador, «Cuándo», Zoom ni Calendar.
+  function dibujarReceso(contenedor, sitio) {
+    var receso = L.recesoVisible(sitio);
+    var redes = typeof sitio === 'object' && sitio !== null ? sitio.redes : undefined;
+    vaciar(contenedor);
+    var info = crear('div');
+    info.appendChild(crear('span', 'etiqueta', 'Receso'));
+    var titulo = crear('h2', '', receso.titulo);
+    titulo.id = 'titulo-proxima';
+    info.appendChild(titulo);
+    info.appendChild(crear('p', 'meta receso-texto', receso.texto));
+    contenedor.appendChild(info);
+
+    var datos = crear('div', 'datos');
+    var fila = crear('div', 'fila');
+    var videoteca = crear('a', 'btn btn-rojo', 'Ver la videoteca');
+    videoteca.href = 'videoteca.html';
+    fila.appendChild(videoteca);
+    datos.appendChild(fila);
+    var whatsapp = L.enlaceAvisoWhatsApp(redes);
+    if (whatsapp) datos.appendChild(enlaceExterno('btn btn-contorno aviso-whatsapp', 'Recibí el aviso de cada charla por WhatsApp', whatsapp, true));
+    contenedor.appendChild(datos);
+  }
+
   function dibujarProxima(contenedor, proxima, sitio, estado) {
+    if (L.enReceso(estado, sitio)) return dibujarReceso(contenedor, sitio);
     var redes = typeof sitio === 'object' && sitio !== null ? sitio.redes : undefined;
     var tipo = estado ? estado.tipo : 'sin-fecha';
     var anunciada = L.proximaAnunciada(proxima) && tipo !== 'terminada';

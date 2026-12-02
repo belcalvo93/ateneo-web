@@ -57,8 +57,8 @@ Fuente: reunión con el Ateneo del 11/11/2026 y documentos entregados por el Ate
 ### DD-17 — Privacidad: el listado de miembros no entra al repo
 **Decisión**: el repositorio es público, así que el listado interno de miembros del Ateneo (Excel con nombres, correos y algunos teléfonos) **nunca se copia ni se commitea**, y ningún correo o teléfono personal se guarda en el repo. **Uso permitido**: como diccionario para cruzar disertantes (IN-07); el script lo lee desde su carpeta original fuera del repo y solo se guardan nombres que **ya figuran públicamente** en los títulos o descripciones de YouTube. No se publica como padrón.
 
-### DD-18 — Logo: «AAC» con la llama (confirmado por archivos; validar con el nexo)
-**Decisión**: se toma como oficial el logo «AAC» con la llama (azul, rojo y amarillo), que es el que ya usan el design system y los mockups. **Contexto**: en la reunión del 11/11 **no se habló del logo**; se toma como oficial porque es el que el Ateneo entregó en sus archivos (logo patrón y video institucional de 2022). **Estado**: confirmado por archivos; **falta validarlo con el nexo** de la Mesa Organizadora.
+### DD-18 — Logo: «AAC» con la llama (definitivo)
+**Decisión**: el logo oficial es el «AAC» con la llama (azul, rojo y amarillo), el que ya usan el design system y los mockups. **Contexto**: se tomó primero de los archivos del Ateneo (logo patrón y video institucional de 2022). **Estado**: **definitivo**, confirmado por la Mesa Organizadora (Eduardo Serdoch, 01/12/2026). Queda solo conseguir una versión en alta calidad o SVG, que no bloquea nada.
 
 ### DD-19 — Un nexo único de validación
 **Decisión**: la Mesa Organizadora designó el 11/11 a 1 o 2 integrantes como canal único de validación con Belén y Agustina, para evitar mensajes cruzados. Las consultas de contenido pasan por ese nexo.
@@ -98,7 +98,7 @@ Fuente: reunión con el Ateneo del 11/11/2026 y documentos entregados por el Ate
 - **Disertantes sin títulos** (Dr., Ing., Lic.): salvo una eminencia que el Ateneo indique, cargada a mano en `data/correcciones.js`. La derivación del catálogo los quita (`quitarTitulos`).
 - **Radio**: lista `entrevistas_radio` y sección «En la radio» que aparece solo con entrevistas.
 - **Fotos**: la del Salón de Actos no se usa; `foto_principal` en `null` hasta tener una actual. La de los siete integrantes (2019) queda, pendiente de confirmar.
-- **Pendientes**: Declaración reescrita (el texto actual queda hasta entonces, sin PDF) y validación del logo.
+- **Pendientes**: ninguno de estos dos. La Declaración 2026 llegó el 01/12/2026 y reemplazó la v2.4 en la página (C-04e; ver DD-26), y el logo quedó definitivo (DD-18).
 
 ## Supuestos inferidos
 
@@ -116,3 +116,8 @@ Fuente: reunión con el Ateneo del 11/11/2026 y documentos entregados por el Ate
 
 ### SU-05 — Los años del borrador (`anio_aprox`, `anio` en `charlas.js`) son aproximados
 **Origen**: borrador («hace X años» al 06/11/2026). **Riesgo**: años incorrectos en fichas. **Validar**: revisión con el Ateneo.
+
+### DD-26 — Declaración de Principios 2026, Mesa por cargo y receso (C-04e, 01/12/2026)
+**Decisión**: la Declaración de Principios 2026 (`docs/fuentes/declaracion-de-principios-2026.pdf`, entregada por Eduardo Serdoch) reemplaza la v2.4 y la de 2020, que queda como fuente histórica. «Quiénes somos» la resume **sin agregar contenido**: Misión y Visión textuales, los 4 objetivos, «Cómo trabajamos» (actividades públicas y de libre acceso, bases científicas sólidas, presencial o virtual, y la regla sobre ideologías, violencia, discriminación y publicidad comercial) y «Quién puede participar» (cita textual). El texto completo se ofrece en PDF (`declaracion_pdf: { url, tamano }`; en Elementor, la URL de la biblioteca de medios). Se quitaron «Nuestros valores» y el desplegable v2.4.
+**Mesa Organizadora** (por fuera de la Declaración): 7 integrantes por cargo. Coordinador general: Raúl Pía. Secretarios: Luis P. Tittarelli y Eduardo Serdoch. Vocales: Adolfo Anunziata, Alberto Salassa, Victorio Sonzogni y Luis Blanco.
+**Receso de verano**: la última charla del año es el viernes 04/12/2026; vuelven en la segunda semana de marzo de 2027, después de la Vendimia (sin fecha exacta). Con `receso.activo: true`, cuando la última charla terminó o no hay una próxima con fecha, la portada muestra el aviso en lugar del contador y del botón de Zoom. Con una charla con fecha, manda la charla.
